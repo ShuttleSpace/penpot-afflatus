@@ -1,0 +1,37 @@
+{
+  "phase": 7,
+  "task_id": "P7-03",
+  "title": "Install, update, backup and disaster recovery",
+  "objective": "实现桌面与 CLI 分发、升级、数据目录迁移、自动备份和恢复手册。",
+  "dependencies": [
+    "P1-03",
+    "P7-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/**",
+    "{{PROJECT_ROOT}}/packaging/**",
+    "docs/design-intelligence-workbench/operations/**",
+    "{{PROJECT_ROOT}}/tests/recovery/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "核心无需 Docker/Node/Bun/独立 DB",
+    "升级前备份且校验；失败可以恢复",
+    "签名/校验和、版本与兼容说明存在",
+    "数据目录移动需 dry-run + path validation",
+    "备份恢复后项目/资产/IR/Handoff hash 一致"
+  ],
+  "required_tests": [
+    "upgrade integration",
+    "backup restore",
+    "corrupt backup rejection",
+    "installer smoke test"
+  ],
+  "rollback": "升级失败恢复 verified backup；禁止静默删除用户数据。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

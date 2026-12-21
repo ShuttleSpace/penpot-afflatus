@@ -1,0 +1,37 @@
+{
+  "phase": 1,
+  "task_id": "P1-04",
+  "title": "Asset Store and safe ingestion primitives",
+  "objective": "实现 content-addressed asset store、安全文件解析、ZIP traversal 防护与原子写入。",
+  "dependencies": [
+    "P1-01",
+    "P1-03"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/asset-store/**",
+    "{{PROJECT_ROOT}}/crates/ingestion/**",
+    "{{PROJECT_ROOT}}/tests/assets/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "MIME sniff 与扩展名双校验；限制大小/深度/文件数",
+    "路径 canonicalize + allowlist + symlink escape 防护",
+    "SHA-256 去重需校验 rights namespace",
+    "staging/commit/cleanup 对崩溃安全",
+    "多父 lineage API 防环"
+  ],
+  "required_tests": [
+    "zip slip test",
+    "symlink escape test",
+    "large file quota test",
+    "hash consistency test",
+    "crash injection"
+  ],
+  "rollback": "只清理未提交 staging；已提交资产由显式删除用例处理。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

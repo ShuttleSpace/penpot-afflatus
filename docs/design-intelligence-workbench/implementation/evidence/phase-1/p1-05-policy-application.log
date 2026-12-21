@@ -1,0 +1,22 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: variable does not need to be mutable
+  --> crates/application/tests/policy.rs:96:9
+   |
+96 |     let mut store = FakeStore::default();
+   |         ----^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (test "policy") generated 1 warning (run `cargo fix --test "policy" -p di-application` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/policy.rs (target/debug/build/di-application/5204537a09b74d5e/out/policy-5204537a09b74d5e)
+
+running 3 tests
+test lineage_intersection_tests ... ok
+test revocation_integration ... ok
+test secret_redaction_test ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,36 @@
+{
+  "phase": 6,
+  "task_id": "P6-03",
+  "title": "CLI diagnostics and workflow commands",
+  "objective": "实现 `diw` CLI 的项目查询、导入验证、备份/恢复、任务诊断和 Handoff 校验。",
+  "dependencies": [
+    "P1-03",
+    "P1-06",
+    "P6-02"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/cli/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/tests/cli/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "CLI 不直接 SQL；调用同一 Application Facade",
+    "命令参数不接受秘密和任意文件系统路径",
+    "输出可机器解析 JSON 与人类可读文本",
+    "破坏性命令需显式确认且可审计"
+  ],
+  "required_tests": [
+    "CLI integration tests",
+    "help/parse snapshot",
+    "path safety",
+    "backup restore command tests"
+  ],
+  "rollback": "CLI 可单独移除；底层数据与 API 不受影响。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

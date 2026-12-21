@@ -1,0 +1,54 @@
+{
+  "manifest_version": "di-bundle/v1",
+  "bundle_id": "sample-health-ui-001",
+  "created_at": "2026-12-19T00:00:00Z",
+  "rights_declaration": "user_created",
+  "source": {
+    "name": "Personal Design Capture",
+    "source_type": "first_party",
+    "url": null,
+    "license": "user_created",
+    "attribution": "Created by user"
+  },
+  "apps": [
+    {
+      "app_id": "health-sample",
+      "name": "Health Sample",
+      "publisher": "Personal project",
+      "platforms": [
+        "ios"
+      ],
+      "category": "health"
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "health-home",
+      "app_id": "health-sample",
+      "name": "Dashboard",
+      "platform": "ios",
+      "screen_type": "dashboard",
+      "state": "default",
+      "asset_ids": [
+        "asset-home-001"
+      ],
+      "metadata": {
+        "locale": "en-US"
+      }
+    }
+  ],
+  "flows": [],
+  "assets": [
+    {
+      "asset_id": "asset-home-001",
+      "path": "assets/health-home.png",
+      "mime_type": "image/png",
+      "sha256": null,
+      "role": "screen_capture",
+      "screen_id": "health-home",
+      "metadata": {
+        "capture_method": "manual"
+      }
+    }
+  ]
+}

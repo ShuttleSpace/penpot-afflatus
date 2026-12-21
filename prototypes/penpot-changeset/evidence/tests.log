@@ -1,0 +1,13 @@
+test_approval_binding_invalidates_on_content_change (__main__.T.test_approval_binding_invalidates_on_content_change) ... ok
+test_crash_after_send_inconclusive_needs_reconciliation_then_restart (__main__.T.test_crash_after_send_inconclusive_needs_reconciliation_then_restart) ... ok
+test_crash_after_send_reconciles_by_readback (__main__.T.test_crash_after_send_reconciles_by_readback) ... ok
+test_duplicate_operation_and_ledger_conflict (__main__.T.test_duplicate_operation_and_ledger_conflict) ... ok
+test_manual_edit_conflict_partial_execution (__main__.T.test_manual_edit_conflict_partial_execution) ... ok
+test_real_penpot_changeset_safety (__main__.T.test_real_penpot_changeset_safety) ... ok
+test_stale_snapshot_rejects_before_any_write (__main__.T.test_stale_snapshot_rejects_before_any_write) ... ok
+test_user_node_is_never_overwritten (__main__.T.test_user_node_is_never_overwritten) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.615s
+
+OK

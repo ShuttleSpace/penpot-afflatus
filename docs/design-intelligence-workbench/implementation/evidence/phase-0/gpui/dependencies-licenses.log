@@ -1,0 +1,67 @@
+=== prototype gpui
+workspace_root: /Users/humphrey/Project/Combine/penpot-afflatus/prototypes/gpui
+package_count: 342
+direct_dependencies: gpui-platform-gpui-unofficial, gpui-unofficial
+license_distribution:
+  150  MIT OR Apache-2.0
+   59  MIT
+   30  Apache-2.0 OR MIT
+   22  Unicode-3.0
+   15  Zlib OR Apache-2.0 OR MIT
+   13  MIT/Apache-2.0
+   12  Apache-2.0
+    7  BSD-3-Clause
+    4  BSD-2-Clause
+    4  MIT OR Apache-2.0 OR Zlib
+    4  Unlicense OR MIT
+    3  Zlib
+    2  Apache-2.0/MIT
+    2  BSD-2-Clause OR Apache-2.0 OR MIT
+    2  BSD-3-Clause OR Apache-2.0
+    2  MIT OR Zlib OR Apache-2.0
+    2  MPL-2.0
+    2  Unlicense/MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  0BSD OR MIT OR Apache-2.0
+    1  Apache-2.0 OR BSL-1.0
+    1  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+    1  BSD-2-Clause OR MIT OR Apache-2.0
+    1  CC0-1.0 OR Apache-2.0
+    1  MIT / Apache-2.0
+crates_without_spdx_license:
+  (total 0)
+
+=== prototype gpuikit
+workspace_root: /Users/humphrey/Project/Combine/penpot-afflatus/prototypes/gpuikit
+package_count: 412
+direct_dependencies: gpui-platform-gpui-unofficial, gpui-unofficial, gpuikit
+license_distribution:
+  180  MIT OR Apache-2.0
+   75  MIT
+   45  Apache-2.0 OR MIT
+   19  Apache-2.0
+   18  MIT/Apache-2.0
+   18  Unicode-3.0
+    9  BSD-3-Clause
+    8  Zlib OR Apache-2.0 OR MIT
+    5  Apache-2.0/MIT
+    4  BSD-2-Clause
+    4  MIT OR Apache-2.0 OR Zlib
+    4  Unlicense OR MIT
+    3  MIT / Apache-2.0
+    3  Zlib
+    2  BSD-2-Clause OR Apache-2.0 OR MIT
+    2  BSD-3-Clause OR Apache-2.0
+    2  MIT OR Zlib OR Apache-2.0
+    2  MPL-2.0
+    2  Unlicense/MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  0BSD OR MIT OR Apache-2.0
+    1  Apache-2.0 OR BSL-1.0
+    1  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+    1  BSD-2-Clause OR MIT OR Apache-2.0
+    1  CC0-1.0 OR Apache-2.0
+    1  ISC
+crates_without_spdx_license:
+  (total 0)
+

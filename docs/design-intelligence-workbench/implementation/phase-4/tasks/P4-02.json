@@ -1,0 +1,34 @@
+{
+  "phase": 4,
+  "task_id": "P4-02",
+  "title": "Project Design System and token lifecycle",
+  "objective": "实现项目 Token、Style Direction、组件规则及平台差异管理。",
+  "dependencies": [
+    "P4-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/tests/tokens/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "Token 类型、值、alias 和状态可校验",
+    "alias 不可成环；消费者类型匹配",
+    "平台变体明确，不隐式跨平台复制",
+    "Token 更新产出差异与影响清单"
+  ],
+  "required_tests": [
+    "token schema tests",
+    "alias cycle tests",
+    "platform variant tests"
+  ],
+  "rollback": "保留上个批准的 token 版本；新草稿可废弃。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

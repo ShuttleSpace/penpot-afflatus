@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "ir_id": "diw-mobile-sample",
+  "generated_at": "2026-12-20T14:41:54Z",
+  "global_checks": {
+    "at_least_3_ir_pages_present": true,
+    "all_screens_found": true,
+    "tokens_resolved_match_ir": true,
+    "components_present": true
+  },
+  "screens": [
+    {
+      "screenId": "scr-welcome",
+      "screenName": "Welcome",
+      "page": "Onboarding",
+      "png": "prototypes/penpot-ir/evidence/renders/scr-welcome.png",
+      "pngBytes": 13819,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "checks": {
+        "png_exported": true,
+        "png_dimensions": true,
+        "readback_board_exists": true,
+        "board_is_editable_board": true,
+        "hierarchy_matches_ir": true,
+        "geometry_style_matches_ir": true,
+        "text_nodes_editable": true,
+        "component_instances_real": true,
+        "no_bitmap_screens": true,
+        "interactions_match_ir": true,
+        "no_extra_engine_nodes": true
+      },
+      "manual_review": [
+        "compare exported PNG typography/alignment/spacing against approved design intent",
+        "confirm component instance label overrides read naturally in the rendered PNG"
+      ]
+    },
+    {
+      "screenId": "scr-permissions",
+      "screenName": "Permissions",
+      "page": "Onboarding",
+      "png": "prototypes/penpot-ir/evidence/renders/scr-permissions.png",
+      "pngBytes": 2743,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "checks": {
+        "png_exported": true,
+        "png_dimensions": true,
+        "readback_board_exists": true,
+        "board_is_editable_board": true,
+        "hierarchy_matches_ir": true,
+        "geometry_style_matches_ir": true,
+        "text_nodes_editable": true,
+        "component_instances_real": true,
+        "no_bitmap_screens": true,
+        "interactions_match_ir": true,
+        "no_extra_engine_nodes": true
+      },
+      "manual_review": [
+        "compare exported PNG typography/alignment/spacing against approved design intent",
+        "confirm component instance label overrides read naturally in the rendered PNG"
+      ]
+    },
+    {
+      "screenId": "scr-home",
+      "screenName": "Home",
+      "page": "Home",
+      "png": "prototypes/penpot-ir/evidence/renders/scr-home.png",
+      "pngBytes": 6533,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "checks": {
+        "png_exported": true,
+        "png_dimensions": true,
+        "readback_board_exists": true,
+        "board_is_editable_board": true,
+        "hierarchy_matches_ir": true,
+        "geometry_style_matches_ir": true,
+        "text_nodes_editable": true,
+        "component_instances_real": true,
+        "no_bitmap_screens": true,
+        "interactions_match_ir": true,
+        "no_extra_engine_nodes": true
+      },
+      "manual_review": [
+        "compare exported PNG typography/alignment/spacing against approved design intent",
+        "confirm component instance label overrides read naturally in the rendered PNG"
+      ]
+    },
+    {
+      "screenId": "scr-empty",
+      "screenName": "Empty state",
+      "page": "Home",
+      "png": "prototypes/penpot-ir/evidence/renders/scr-empty.png",
+      "pngBytes": 2743,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "checks": {
+        "png_exported": true,
+        "png_dimensions": true,
+        "readback_board_exists": true,
+        "board_is_editable_board": true,
+        "hierarchy_matches_ir": true,
+        "geometry_style_matches_ir": true,
+        "text_nodes_editable": true,
+        "component_instances_real": true,
+        "no_bitmap_screens": true,
+        "interactions_match_ir": true,
+        "no_extra_engine_nodes": true
+      },
+      "manual_review": [
+        "compare exported PNG typography/alignment/spacing against approved design intent",
+        "confirm component instance label overrides read naturally in the rendered PNG"
+      ]
+    },
+    {
+      "screenId": "scr-profile",
+      "screenName": "Profile",
+      "page": "Profile",
+      "png": "prototypes/penpot-ir/evidence/renders/scr-profile.png",
+      "pngBytes": 8002,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "checks": {
+        "png_exported": true,
+        "png_dimensions": true,
+        "readback_board_exists": true,
+        "board_is_editable_board": true,
+        "hierarchy_matches_ir": true,
+        "geometry_style_matches_ir": true,
+        "text_nodes_editable": true,
+        "component_instances_real": true,
+        "no_bitmap_screens": true,
+        "interactions_match_ir": true,
+        "no_extra_engine_nodes": true
+      },
+      "manual_review": [
+        "compare exported PNG typography/alignment/spacing against approved design intent",
+        "confirm component instance label overrides read naturally in the rendered PNG"
+      ]
+    }
+  ],
+  "automated_checks_passed": true,
+  "manual_review_note": "Automated checklist verifies structure/geometry/tokens/interactions/PNG dimensions; visual polish (typography, spacing, composition) still requires human review of exported PNGs."
+}

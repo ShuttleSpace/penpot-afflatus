@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "phase": 0,
+  "state": "in_progress",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "clean build",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "manual smoke test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "keyboard/accessibility checklist",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-02",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "prototype component tests",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "license audit",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "manual keyboard and resize tests",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-03",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "real Penpot integration tests",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "capability snapshot tests",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "credential redaction test",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-04",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "stale snapshot test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "duplicate operation test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "crash-after-send test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "manual-edit conflict test",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-05",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "IR schema validation",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "real Penpot roundtrip test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "render comparison checklist",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-06",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "schema validation",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "coordinate conversion tests",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "annotated evaluation",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "rights policy tests",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-07",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "concurrent writer test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "crash injection",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "backup restore test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "PRAGMA foreign_key_check",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "asset integrity test",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "P0-08",
+      "state": "in_progress",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 1,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 2,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 3,
+          "state": "not_run",
+          "evidence": []
+        },
+        {
+          "index": 4,
+          "state": "not_run",
+          "evidence": []
+        }
+      ],
+      "tests": [
+        {
+          "name": "MCP contract test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "CLI integration test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "authorization boundary test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "idempotency test",
+          "state": "not_run",
+          "output": null
+        },
+        {
+          "name": "secret scanning",
+          "state": "not_run",
+          "output": null
+        }
+      ],
+      "evidence": [],
+      "notes": ""
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-0/PHASE-REPORT.md"
+}

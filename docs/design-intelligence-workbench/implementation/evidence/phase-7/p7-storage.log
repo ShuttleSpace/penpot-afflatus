@@ -1,0 +1,57 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `set`
+   --> crates/application/src/phase4.rs:203:13
+    |
+203 |         let set = self
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_set`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 2 warnings (run `cargo fix --lib -p di-application` to apply 2 suggestions)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+   Compiling di-storage v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/storage.rs (target/debug/build/di-storage/c5edfd908f363d36/out/storage-c5edfd908f363d36)
+
+running 7 tests
+test fresh_migration_test ... ok
+test v4_fixture_upgrades_through_003_and_004_with_legacy_lineage ... ok
+test foreign_keys_and_asset_digest_uniqueness_are_enforced ... ok
+test rights_lineage_intersection_and_revocation_are_atomic ... ok
+test failed_migration_rolls_back_atomically ... ok
+test changed_migration_is_rejected_by_checksum ... ok
+test single_writer_lock_backup_and_restore ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+

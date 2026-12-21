@@ -1,0 +1,34 @@
+{
+  "phase": 2,
+  "task_id": "P2-04",
+  "title": "Reference entities and manual curation",
+  "objective": "实现 App/Screen/Flow/Pattern/Style 人工编辑、标签和证据关联。",
+  "dependencies": [
+    "P2-03"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/tests/knowledge/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "机器 Observation 与人工确认字段独立",
+    "状态不得由模型自动升级为 verified",
+    "编辑记录版本和操作者",
+    "删除关系时保留必要审计与外键一致性"
+  ],
+  "required_tests": [
+    "entity lifecycle tests",
+    "verification separation tests",
+    "CRUD integration"
+  ],
+  "rollback": "新编辑可通过版本恢复；审计记录不可静默删除。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

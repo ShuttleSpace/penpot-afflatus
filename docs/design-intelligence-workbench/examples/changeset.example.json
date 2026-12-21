@@ -1,0 +1,29 @@
+{
+  "id": "changeset-demo-001",
+  "project_id": "project-demo-001",
+  "penpot_link_id": "penpot-link-demo-001",
+  "session_ref": "session-demo-001",
+  "file_ref": "file-demo-001",
+  "base_snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "operations": [
+    {
+      "operation_id": "op-create-page-001",
+      "type": "create_page",
+      "target_ref": "file-demo-001",
+      "payload": {
+        "name": "01 - Dashboard"
+      },
+      "precondition": {
+        "page_name_not_exists": true
+      },
+      "expected_result": {
+        "page_exists": true
+      },
+      "risk": "low"
+    }
+  ],
+  "impact_summary": "Create a new Dashboard page without modifying existing page content.",
+  "status": "draft",
+  "created_at": "2026-12-20T00:00:00Z"
+}

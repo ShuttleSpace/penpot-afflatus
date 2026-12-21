@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/source-policy.schema.json",
+  "title": "Source Policy Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "can_discover",
+    "can_display",
+    "can_analyze_transiently",
+    "can_store_source_url",
+    "can_store_metadata",
+    "can_persist_binary",
+    "can_cache",
+    "can_store_ocr",
+    "can_store_derived_summary",
+    "can_embed",
+    "can_index",
+    "can_export",
+    "requires_attribution",
+    "retention_ttl_seconds"
+  ],
+  "properties": {
+    "can_discover": {
+      "type": "boolean"
+    },
+    "can_display": {
+      "type": "boolean"
+    },
+    "can_analyze_transiently": {
+      "type": "boolean"
+    },
+    "can_store_source_url": {
+      "type": "boolean"
+    },
+    "can_store_metadata": {
+      "type": "boolean"
+    },
+    "can_persist_binary": {
+      "type": "boolean"
+    },
+    "can_cache": {
+      "type": "boolean"
+    },
+    "can_store_ocr": {
+      "type": "boolean"
+    },
+    "can_store_derived_summary": {
+      "type": "boolean"
+    },
+    "can_embed": {
+      "type": "boolean"
+    },
+    "can_index": {
+      "type": "boolean"
+    },
+    "can_index_text": {
+      "type": "boolean",
+      "deprecated": true
+    },
+    "can_export": {
+      "type": "boolean"
+    },
+    "requires_attribution": {
+      "type": "boolean"
+    },
+    "retention_ttl_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "policy_status": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "restricted",
+        "unknown",
+        "needs_review"
+      ]
+    },
+    "terms_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

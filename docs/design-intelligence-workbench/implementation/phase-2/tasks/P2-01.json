@@ -1,0 +1,36 @@
+{
+  "phase": 2,
+  "task_id": "P2-01",
+  "title": "Project and Design Brief lifecycle",
+  "objective": "实现项目 CRUD、Brief 版本、项目状态和可恢复工作区查询。",
+  "dependencies": [
+    "P1-05",
+    "P1-06"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/crates/api/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/tests/project/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "新建/重命名/归档/恢复项目完整持久化",
+    "Brief 的事实/假设/未知分离",
+    "If-Match/version 冲突不覆盖新版本",
+    "用户确认前不自动开始 Penpot 写入"
+  ],
+  "required_tests": [
+    "project use-case integration",
+    "brief version conflict",
+    "API contract tests"
+  ],
+  "rollback": "DB 迁移向前兼容；UI 可回滚至只读状态。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

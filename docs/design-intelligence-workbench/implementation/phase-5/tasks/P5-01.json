@@ -1,0 +1,35 @@
+{
+  "phase": 5,
+  "task_id": "P5-01",
+  "title": "Penpot Gateway session and capability adapter",
+  "objective": "实现官方 MCP adapter、会话选择、能力探测、文件/页面只读检查。",
+  "dependencies": [
+    "P0-03",
+    "P1-02",
+    "P1-05"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/penpot/**",
+    "{{PROJECT_ROOT}}/crates/mcp/**",
+    "{{PROJECT_ROOT}}/tests/penpot/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "只暴露能力矩阵已验证的操作",
+    "session ref 非凭据；token 用系统凭据库",
+    "目标 Penpot 版本不支持时返回 CAPABILITY_UNAVAILABLE",
+    "只读检查不写回 Penpot"
+  ],
+  "required_tests": [
+    "real Penpot contract tests",
+    "capability version fixture",
+    "secret storage/redaction tests"
+  ],
+  "rollback": "断开 Adapter 不影响 Engine 知识功能。",
+  "blocking_conditions": "没有可用真实 Penpot 时只能完成 Adapter unit tests，Phase gate 保持 blocked。"
+}

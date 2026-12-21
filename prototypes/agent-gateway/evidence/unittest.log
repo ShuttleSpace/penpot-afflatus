@@ -1,0 +1,10 @@
+test_authorization_boundary (__main__.T.test_authorization_boundary) ... ok
+test_cli_integration_and_loopback_only (__main__.T.test_cli_integration_and_loopback_only) ... ok
+test_idempotency_replay_and_conflict (__main__.T.test_idempotency_replay_and_conflict) ... ok
+test_mcp_contract_and_shared_use_case (__main__.T.test_mcp_contract_and_shared_use_case) ... ok
+test_secret_scanning_and_log_redaction (__main__.T.test_secret_scanning_and_log_redaction) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.567s
+
+OK

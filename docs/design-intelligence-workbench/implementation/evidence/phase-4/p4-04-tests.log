@@ -1,0 +1,11 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/screen_spec.rs (target/debug/build/di-design-ir/637edf5dbd40b86b/out/screen_spec-637edf5dbd40b86b)
+
+running 3 tests
+test missing_assets_fonts_and_platform_capabilities_are_reported ... ok
+test screen_spec_interactions_and_accessibility_are_resolved ... ok
+test screen_specs_cover_required_states_and_platforms ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

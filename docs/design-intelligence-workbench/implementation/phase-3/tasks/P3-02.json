@@ -1,0 +1,38 @@
+{
+  "phase": 3,
+  "task_id": "P3-02",
+  "title": "Observation, region and human verification",
+  "objective": "实现结构化 Observation、坐标转换、Region 树及独立 VerifyEvent。",
+  "dependencies": [
+    "P3-01",
+    "P2-04"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/vision/**",
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/crates/storage/**",
+    "{{PROJECT_ROOT}}/tests/observations/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "每个 bbox 记录坐标空间与原图尺寸",
+    "confidence 0..1 且 reject NaN",
+    "verify/reject append-only",
+    "父 Region 无循环，层级深度有限",
+    "审核后的结构化事实引用来源 Observation"
+  ],
+  "required_tests": [
+    "schema validation",
+    "coordinate roundtrip tests",
+    "region cycle test",
+    "verify append-only test"
+  ],
+  "rollback": "观察结果可标 rejected/superseded；已审核记录不可覆盖。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

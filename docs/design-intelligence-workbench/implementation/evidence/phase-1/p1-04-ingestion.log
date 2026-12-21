@@ -1,0 +1,26 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+   Compiling di-asset-store v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/asset-store)
+   Compiling di-ingestion v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/ingestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running unittests src/lib.rs (target/debug/build/di-ingestion/2ff9090541b32099/out/di_ingestion-2ff9090541b32099)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ingestion.rs (target/debug/build/di-ingestion/cf0a586141b53c69/out/ingestion-cf0a586141b53c69)
+
+running 4 tests
+test zip_slip_test ... ok
+test symlink_escape_test ... ok
+test large_file_quota_test ... ok
+test depth_file_count_and_extension_limits_are_enforced ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests di_ingestion
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

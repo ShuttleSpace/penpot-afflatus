@@ -1,0 +1,40 @@
+# Phase 5 live token rotation + page cleanup
+# date: 2026-12-21T08:02:22Z
+
+## token rotation (stale token on disk replaced from get-access-tokens)
+before: 18 bytes of a deliberately stale value
+after : 355-byte mcp JWT, mode 0600, DIW_LIVE run connected to penpot 2.18.7
+
+## leftover shape cleanup
+{
+  "ok": true,
+  "result": {
+    "removed": [
+      "live-frame-71937",
+      "live-rect-71937"
+    ],
+    "left": [
+      "frame-p5-1",
+      "rect-p5-1",
+      "text-p5-1"
+    ]
+  },
+  "log": ""
+}
+
+## post-run cleanup (live apply leaves live-frame-<pid> / live-rect-<pid>)
+{
+  "ok": true,
+  "result": {
+    "removed": [
+      "live-frame-24825",
+      "live-rect-24825"
+    ],
+    "left": [
+      "frame-p5-1",
+      "rect-p5-1",
+      "text-p5-1"
+    ]
+  },
+  "log": ""
+}

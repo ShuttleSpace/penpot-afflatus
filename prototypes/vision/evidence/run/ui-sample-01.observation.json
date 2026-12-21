@@ -1,0 +1,73 @@
+{
+  "confidence": 1.0,
+  "coordinate_system": "pixel-top-left-origin",
+  "image": "ui-sample-01.png",
+  "kind": "ExtractionObservation",
+  "model": "apple-vision-text-3-Version 26.7 (Build 25G229)",
+  "observation_id": "obs-28f11e4c36c9",
+  "policy": {
+    "can_analyze_transiently": true,
+    "can_store_metadata": true
+  },
+  "prompt_version": "none:VNRecognizeTextRequest.accurate",
+  "regions": [
+    {
+      "confidence": 1.0,
+      "h": 28.0,
+      "text": "-Design Intelligence",
+      "w": 252.0,
+      "x": 20.0,
+      "y": 26.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 20.0,
+      "text": "Library",
+      "w": 64.0,
+      "x": 38.0,
+      "y": 100.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 20.0,
+      "text": "Research Board",
+      "w": 140.0,
+      "x": 38.0,
+      "y": 138.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 18.0,
+      "text": "Checkout Flow",
+      "w": 130.0,
+      "x": 218.0,
+      "y": 98.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 22.0,
+      "text": "Review Changes",
+      "w": 144.0,
+      "x": 508.0,
+      "y": 98.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 23.914,
+      "text": "Approve",
+      "w": 80.505,
+      "x": 519.747,
+      "y": 467.043
+    },
+    {
+      "confidence": 1.0,
+      "h": 18.0,
+      "text": "Cancel",
+      "w": 66.0,
+      "x": 648.0,
+      "y": 468.0
+    }
+  ],
+  "revision": 3,
+  "sha256": "b1ae07bb9640882c513ddbf326804cb7f60d0a8a27690f333c1044964059e00b"
+}

@@ -1,0 +1,23 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/di-contracts/79e9e905ebccbc50/out/di_contracts-79e9e905ebccbc50)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (target/debug/build/di-contracts/2ef63a7592f9a2b1/out/contracts-2ef63a7592f9a2b1)
+
+running 3 tests
+test snake_case_enum_dates_hash_confidence_validation ... ok
+test jsonschema_positive_negative_fixtures ... ok
+test schema_generation_diff ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests di_contracts
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

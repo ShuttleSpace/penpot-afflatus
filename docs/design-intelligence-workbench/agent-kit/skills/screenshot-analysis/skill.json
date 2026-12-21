@@ -1,0 +1,41 @@
+{
+  "skill_id": "screenshot-analysis",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Create structured screenshot observations without upgrading them to facts.",
+  "inputs": [
+    "asset_ref",
+    "analysis_profile",
+    "policy_context"
+  ],
+  "outputs": [
+    "analysis_task_ref",
+    "observation_refs",
+    "confidence",
+    "region_coordinates",
+    "limitations"
+  ],
+  "capability_allowlist": [
+    "asset.read",
+    "analysis_task.create",
+    "analysis_task.read",
+    "observation.submit"
+  ],
+  "mutating_tools": [
+    "analysis_task.create",
+    "observation.submit"
+  ],
+  "human_approval": "Human-only verification; task must pass current SourcePolicy.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/design-brief.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "content": true,
+    "project_id": {
+      "$ref": "#/definitions/Id"
+    },
+    "version": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "content",
+    "project_id",
+    "version"
+  ],
+  "title": "DesignBriefDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

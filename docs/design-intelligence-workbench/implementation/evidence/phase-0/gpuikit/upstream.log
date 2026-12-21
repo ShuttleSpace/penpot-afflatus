@@ -1,0 +1,24 @@
+name: gpui-platform-gpui-unofficial
+version: 1.18.0
+license: Apache-2.0
+repository: https://github.com/iamnbutler/gpui-unofficial
+source: registry+https://github.com/rust-lang/crates.io-index
+manifest_path: /Users/humphrey/.cargo/registry/src/rsproxy.cn-e3de039b2554c837/gpui-platform-gpui-unofficial-1.18.0/Cargo.toml
+features: {"bench-support": ["gpui/bench-support", "gpui_macos/bench-support"], "default": [], "font-kit": ["gpui_macos/font-kit"], "runtime_shaders": ["gpui_macos/runtime_shaders"], "screen-capture": ["gpui/screen-capture", "gpui_macos/screen-capture", "gpui_windows/screen-capture", "gpui_linux/screen-capture"], "test-support": ["gpui/test-support", "gpui_macos/test-support", "gpui_windows/test-support"], 
+
+name: gpui-unofficial
+version: 1.18.0
+license: Apache-2.0
+repository: https://github.com/iamnbutler/gpui-unofficial
+source: registry+https://github.com/rust-lang/crates.io-index
+manifest_path: /Users/humphrey/.cargo/registry/src/rsproxy.cn-e3de039b2554c837/gpui-unofficial-1.18.0/Cargo.toml
+features: {"backtrace": ["dep:backtrace"], "bench": ["bench-support"], "bench-support": ["profiler", "dep:criterion"], "default": ["font-kit", "wayland", "x11", "windows-manifest"], "font-kit": ["dep:font-kit"], "leak-detection": ["backtrace"], "objc2": ["dep:objc2"], "objc2-metal": ["dep:objc2-metal"], "profiler": ["dep:hdrhistogram"], "proptest": ["dep:proptest"], "scap": ["dep:scap"], "screen-capture": [
+
+name: gpuikit
+version: 0.9.0
+license: MIT OR Apache-2.0
+repository: https://github.com/iamnbutler/gpuikit
+source: git+https://github.com/iamnbutler/gpuikit?rev=03006cfbfacdecbc1804e09048ffcd2ecf21f09e#03006cfbfacdecbc1804e09048ffcd2ecf21f09e
+manifest_path: /Users/humphrey/.cargo/git/checkouts/gpuikit-1339a59e14f7f943/03006cf/Cargo.toml
+features: {"default": [], "editor": ["dep:syntect"], "examples": [], "runtime_shaders": ["gpui_platform/runtime_shaders"], "schema": ["dep:schemars"], "stitch": ["dep:mdstitch"]}
+

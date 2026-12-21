@@ -1,0 +1,8 @@
+test_ir_schema_validation (__main__.T.test_ir_schema_validation) ... ok
+test_real_penpot_roundtrip (__main__.T.test_real_penpot_roundtrip) ... ok
+test_render_comparison_checklist (__main__.T.test_render_comparison_checklist) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 25.684s
+
+OK

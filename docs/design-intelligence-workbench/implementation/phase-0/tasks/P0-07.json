@@ -1,0 +1,33 @@
+{
+  "phase": 0,
+  "task_id": "P0-07",
+  "title": "Storage, single-writer and recovery proof",
+  "objective": "验证 SQLite 迁移、单写者锁、资产原子写入、派生 lineage、备份与崩溃恢复。",
+  "dependencies": [],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/storage/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage-recovery.md"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "两 Engine 同目录时第二写者启动失败",
+    "资产写入采用临时文件+校验+原子 rename",
+    "事务崩溃后 DB/文件状态可 reconciliate",
+    "备份恢复后 FK/checksum/资产哈希一致",
+    "来源撤销能定位所有 FTS/embedding/derivatives"
+  ],
+  "required_tests": [
+    "concurrent writer test",
+    "crash injection",
+    "backup restore test",
+    "PRAGMA foreign_key_check",
+    "asset integrity test"
+  ],
+  "rollback": "使用隔离临时目录；恢复测试不覆盖用户目录。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

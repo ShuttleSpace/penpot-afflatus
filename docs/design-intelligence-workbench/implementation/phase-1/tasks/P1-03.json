@@ -1,0 +1,37 @@
+{
+  "phase": 1,
+  "task_id": "P1-03",
+  "title": "SQLite migrations and repository layer",
+  "objective": "按 001–004 顺序建立校验和迁移账本、SQLx repositories、单写者锁及备份接口。",
+  "dependencies": [
+    "P1-01",
+    "P1-02",
+    "P0-07"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/storage/**",
+    "docs/design-intelligence-workbench/database/migrations/**",
+    "{{PROJECT_ROOT}}/tests/storage/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "001/002 历史文件字节不变",
+    "003/004 事务执行且 checksum 固定",
+    "migration runner 拒绝 checksum mismatch",
+    "FK、unique、索引、回滚备份和二次启动锁测试通过"
+  ],
+  "required_tests": [
+    "fresh migration test",
+    "upgrade from V4 fixture",
+    "schema checksum test",
+    "foreign_key_check",
+    "single-writer integration"
+  ],
+  "rollback": "迁移前备份；升级失败停止并恢复备份，不做手工降级。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

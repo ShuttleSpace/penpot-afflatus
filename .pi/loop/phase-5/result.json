@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0",
+  "phase": 5,
+  "state": "passed",
+  "updated_at": "2026-12-21T08:05:31.362536+00:00",
+  "tasks": [
+    {
+      "task_id": "P5-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01-live.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01-live.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01-live.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01-live.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-live-rotation.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "real Penpot contract tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log"
+        },
+        {
+          "name": "capability version fixture",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log"
+        },
+        {
+          "name": "secret storage/redaction tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_01_gateway.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-01-live.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-live-rotation.log"
+      ]
+    },
+    {
+      "task_id": "P5-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "ChangeSet schema tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+        },
+        {
+          "name": "IR diff tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+        },
+        {
+          "name": "ownership protection tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+        },
+        {
+          "name": "operation compiler fixtures",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-02.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_02_changeset.log"
+      ]
+    },
+    {
+      "task_id": "P5-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log"
+          ]
+        },
+        {
+          "index": 5,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-live-rotation.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "approval hash binding tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log"
+        },
+        {
+          "name": "crash boundary tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log"
+        },
+        {
+          "name": "partial apply recovery",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log"
+        },
+        {
+          "name": "real read-back visual/structural tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_03_apply.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-03-live.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-live-rotation.log"
+      ]
+    },
+    {
+      "task_id": "P5-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "review workflow E2E",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+        },
+        {
+          "name": "manual edit conflict tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+        },
+        {
+          "name": "localized update test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-04.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_04_review.log"
+      ]
+    },
+    {
+      "task_id": "P5-05",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "baseline uniqueness tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+        },
+        {
+          "name": "hash mismatch tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+        },
+        {
+          "name": "rights revalidation tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5-05.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-5/p5_05_baseline.log"
+      ]
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-5/PHASE-REPORT.md"
+}

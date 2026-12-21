@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/source.schema.json",
+  "title": "SourceDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "base_url": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "access_mode": {
+      "enum": [
+        "local",
+        "public",
+        "authenticated",
+        "licensed",
+        "manual"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "policy_status": {
+      "enum": [
+        "unknown",
+        "pending_review",
+        "approved",
+        "restricted",
+        "denied",
+        "expired",
+        "revoked"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "source_type",
+    "access_mode",
+    "enabled",
+    "policy_status",
+    "created_at",
+    "updated_at"
+  ],
+  "x-contract-version": "1.0.0"
+}

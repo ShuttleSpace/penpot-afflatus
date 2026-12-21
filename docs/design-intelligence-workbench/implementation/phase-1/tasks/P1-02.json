@@ -1,0 +1,33 @@
+{
+  "phase": 1,
+  "task_id": "P1-02",
+  "title": "Canonical Rust DTO and schema generation",
+  "objective": "实现 DTO newtypes、serde/schemars、error/envelope/page DTO 并生成 Schema 快照。",
+  "dependencies": [
+    "P1-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/contracts/**",
+    "docs/design-intelligence-workbench/contracts/schemas/**",
+    "{{PROJECT_ROOT}}/tests/contracts/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "DTO 与 DB row 分离",
+    "schema snapshot 全部由代码生成并与本包契约一致",
+    "snake_case、枚举、日期、哈希、confidence 验证覆盖",
+    "CI schema drift test 能发现未经批准差异"
+  ],
+  "required_tests": [
+    "cargo test -p contracts",
+    "schema generation diff",
+    "jsonschema positive/negative fixtures"
+  ],
+  "rollback": "恢复上次 Schema 快照和兼容版本；不得在未升级 API 时破坏字段。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

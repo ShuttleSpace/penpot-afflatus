@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/design-ir/component.schema.json",
+  "title": "DesignComponentDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "component_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "root_node": {
+      "$ref": "https://schemas.design-intelligence.local/v1/design-ir/node.schema.json"
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "property_values": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "variant_id",
+          "name",
+          "property_values"
+        ]
+      },
+      "maxItems": 200
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "type": {
+            "enum": [
+              "text",
+              "number",
+              "boolean",
+              "color",
+              "enum",
+              "asset",
+              "slot"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "default_value": {},
+          "allowed_values": {
+            "type": "array",
+            "items": {},
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "property_id",
+          "name",
+          "type",
+          "required"
+        ]
+      },
+      "maxItems": 200
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "accepted_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "slot_id",
+          "name",
+          "required",
+          "accepted_kinds"
+        ]
+      },
+      "maxItems": 100
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "maxItems": 12
+    },
+    "usage_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "component_id",
+    "name",
+    "category",
+    "root_node",
+    "variants",
+    "properties",
+    "slots",
+    "platforms",
+    "usage_rules",
+    "evidence_refs"
+  ],
+  "x-contract-version": "1.0.0"
+}

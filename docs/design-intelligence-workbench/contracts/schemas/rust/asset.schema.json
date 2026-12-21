@@ -1,0 +1,89 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/asset.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "PolicyStatusDto": {
+      "enum": [
+        "pending_review",
+        "active",
+        "revoked",
+        "expired",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "Sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "SourceOriginDto": {
+      "enum": [
+        "user_owned",
+        "open_licensed",
+        "authorized_external",
+        "transient_external",
+        "unknown"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "origin_kind": {
+      "$ref": "#/definitions/SourceOriginDto"
+    },
+    "policy_snapshot_id": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rights_state": {
+      "$ref": "#/definitions/PolicyStatusDto"
+    },
+    "sha256": {
+      "$ref": "#/definitions/Sha256"
+    },
+    "size_bytes": {
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "created_at",
+    "id",
+    "mime_type",
+    "origin_kind",
+    "rights_state",
+    "sha256",
+    "size_bytes"
+  ],
+  "title": "AssetDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

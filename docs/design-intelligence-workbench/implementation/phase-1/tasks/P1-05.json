@@ -1,0 +1,39 @@
+{
+  "phase": 1,
+  "task_id": "P1-05",
+  "title": "Source policy and capability enforcement",
+  "objective": "实现 per-operation rights evaluation、grants、审计、撤销和派生数据继承。",
+  "dependencies": [
+    "P1-02",
+    "P1-03",
+    "P1-04"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/crates/storage/**",
+    "docs/design-intelligence-workbench/security/**",
+    "{{PROJECT_ROOT}}/tests/policy/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "缺失/unknown/expired/revoked 一律 deny",
+    "权限按父来源交集，所有祖先均检查",
+    "同一授权不能由 UI/MCP 绕过",
+    "撤销产生 purge/invalidation 工作项和审计",
+    "密钥不落库/日志"
+  ],
+  "required_tests": [
+    "policy matrix tests",
+    "lineage intersection tests",
+    "revocation integration",
+    "secret redaction test"
+  ],
+  "rollback": "只回滚新权限代码，不得恢复已撤销授权。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

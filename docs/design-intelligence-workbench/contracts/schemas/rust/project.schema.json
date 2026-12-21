@@ -1,0 +1,83 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/project.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "PlatformDto": {
+      "enum": [
+        "ios",
+        "android",
+        "web",
+        "desktop",
+        "harmonyos",
+        "other"
+      ],
+      "type": "string"
+    },
+    "ProjectStatusDto": {
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "archived_at": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "platforms": {
+      "items": {
+        "$ref": "#/definitions/PlatformDto"
+      },
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/definitions/ProjectStatusDto"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "version": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "created_at",
+    "id",
+    "name",
+    "platforms",
+    "status",
+    "updated_at",
+    "version"
+  ],
+  "title": "ProjectDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

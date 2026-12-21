@@ -1,0 +1,38 @@
+# P5-01 live Penpot contract — real Docker stack
+# date: 2026-12-21T08:02:34Z
+
+## docker compose ps
+penpot-stack-penpot-admin-console-1 penpot-admin-console running
+penpot-stack-penpot-backend-1 penpot-backend running
+penpot-stack-penpot-exporter-1 penpot-exporter running
+penpot-stack-penpot-frontend-1 penpot-frontend running
+penpot-stack-penpot-mailpit-1 penpot-mailpit running
+penpot-stack-penpot-mcp-1 penpot-mcp running
+penpot-stack-penpot-postgres-1 penpot-postgres running
+penpot-stack-penpot-valkey-1 penpot-valkey running
+
+## fixture seed on page DIW P5
+{
+  "ok": true,
+  "result": {
+    "created_page": false,
+    "created": [],
+    "page": "DIW P5",
+    "node_ids": [
+      "frame-p5-1",
+      "rect-p5-1",
+      "text-p5-1"
+    ]
+  },
+  "log": ""
+}
+
+## DIW_LIVE_PENPOT=1 cargo test -p di-penpot --test p5_01_gateway
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/p5_01_gateway.rs (target/debug/build/di-penpot/80f089c7e80f528d/out/p5_01_gateway-80f089c7e80f528d)
+running 3 tests
+test capability_version_fixture ... ok
+test secret_storage_redaction_tests ... ok
+test real_penpot_contract_tests ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.36s

@@ -1,0 +1,48 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/workflow-run.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "context_version": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "current_stage": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "project_id": {
+      "$ref": "#/definitions/Id"
+    },
+    "status": {
+      "type": "string"
+    },
+    "workflow_type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "context_version",
+    "current_stage",
+    "id",
+    "project_id",
+    "status",
+    "workflow_type"
+  ],
+  "title": "WorkflowRunDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

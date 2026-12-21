@@ -1,0 +1,47 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+fmt exit=0
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1164:5
+     |
+1158 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1164 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1920:8
+     |
+1919 | impl SqliteStore {
+     | ---------------- method in this implementation
+1920 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: unused dependency `di-contracts`
+  --> apps/workbench/Cargo.toml:18:1
+   |
+18 | di-contracts = { path = "../../crates/contracts" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `di-contracts`
+warning: unused dependency `di-jobs`
+  --> apps/workbench/Cargo.toml:20:1
+   |
+20 | di-jobs = { path = "../../crates/jobs" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `di-jobs`
+warning: unused dependency `di-storage`
+  --> apps/workbench/Cargo.toml:19:1
+   |
+19 | di-storage = { path = "../../crates/storage" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `di-storage`
+warning: `di-workbench` (manifest) generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s

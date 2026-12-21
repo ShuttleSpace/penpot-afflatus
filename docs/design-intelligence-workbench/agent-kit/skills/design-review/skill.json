@@ -1,0 +1,41 @@
+{
+  "skill_id": "design-review",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Evaluate design quality, consistency, usability and evidence coverage.",
+  "inputs": [
+    "project_id",
+    "design_ir_ref",
+    "review_criteria"
+  ],
+  "outputs": [
+    "review_report",
+    "issues",
+    "severity",
+    "evidence_refs",
+    "acceptance_status"
+  ],
+  "capability_allowlist": [
+    "project.read",
+    "design_ir.read",
+    "research.read",
+    "evidence.read",
+    "review_issue.create"
+  ],
+  "mutating_tools": [
+    "review_issue.create"
+  ],
+  "human_approval": "Cannot self-approve final baseline; findings distinguish observed from inferred.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "phase": 3,
+  "task_id": "P3-03",
+  "title": "Evidence-aware retrieval and provenance",
+  "objective": "实现 FTS + 可选向量混合检索、排序解释和来源策略过滤。",
+  "dependencies": [
+    "P2-03",
+    "P3-02",
+    "P1-05"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/retrieval/**",
+    "{{PROJECT_ROOT}}/crates/intelligence/**",
+    "{{PROJECT_ROOT}}/crates/storage/**",
+    "{{PROJECT_ROOT}}/tests/retrieval/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "结果至少含 entity/source/policy/evidence/confidence/limitations",
+    "vector 只用于 can_embed=true 内容",
+    "当前策略撤销后搜索立即过滤，索引异步清理",
+    "排序 breakdown 可复现"
+  ],
+  "required_tests": [
+    "policy filtering tests",
+    "ranking fixtures",
+    "vector rights denial test",
+    "revocation index invalidation"
+  ],
+  "rollback": "可关闭向量 Provider，退化到 FTS，不丢知识实体。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

@@ -1,0 +1,34 @@
+{
+  "phase": 5,
+  "task_id": "P5-04",
+  "title": "Penpot review issue and incremental iteration",
+  "objective": "把用户评论/选区映射为 ReviewIssue，并生成局部修订提案。",
+  "dependencies": [
+    "P5-03"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/penpot/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/tests/review-loop/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "ReviewIssue 有来源、锚点、验收条件和状态",
+    "只更新选中范围；报告相邻布局副作用",
+    "同字段冲突时要求人工解决",
+    "关闭 Issue 需要验证证据"
+  ],
+  "required_tests": [
+    "review workflow E2E",
+    "manual edit conflict tests",
+    "localized update test"
+  ],
+  "rollback": "可 reopen issue；不覆盖历史评论/事件。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

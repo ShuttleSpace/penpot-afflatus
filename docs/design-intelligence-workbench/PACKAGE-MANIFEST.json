@@ -1,0 +1,1925 @@
+{
+  "package": "Design Intelligence Workbench Specification Package",
+  "version": "6.6",
+  "workspace_root": "penpot-afflatus",
+  "spec_directory": "docs/design-intelligence-workbench",
+  "product_directory_pattern": "fixed workspace-relative setting in workspace-layout.json; canonical project_root is .",
+  "root_bootstrap_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".cursor/rules/*.mdc",
+    ".claude/rules/*.md"
+  ],
+  "runtime_state_directory": ".pi/loop",
+  "files": [
+    {
+      "path": ".claude/rules/contracts.md",
+      "size": 502,
+      "sha256": "5622dcc17391b913f60965c199ee929bee44018694422e54eed82b9d0a2200cb"
+    },
+    {
+      "path": ".claude/rules/product-ui.md",
+      "size": 470,
+      "sha256": "35e5d9cd8f91910b12357284db578c35d7a456abd4354dc027c82d47a0988e0c"
+    },
+    {
+      "path": ".claude/rules/quality.md",
+      "size": 457,
+      "sha256": "4879ac11c154a0dd7ecaa9139387a4343d72827d9c87bc3c0bc59fb8968da8ba"
+    },
+    {
+      "path": ".claude/rules/rust.md",
+      "size": 470,
+      "sha256": "eb4433a98f57ab53268bb8abfa503d5d92e27898670d833d6a1511fc466914fe"
+    },
+    {
+      "path": ".cursor/rules/00-workbench-quality.mdc",
+      "size": 630,
+      "sha256": "16e9aec92d2e854321c7e35729491975a5a16c5c4aaa0f4f450594e1b0fb4999"
+    },
+    {
+      "path": ".cursor/rules/10-rust-engineering.mdc",
+      "size": 594,
+      "sha256": "9444789ad047f68dcd183db4ca1581909865506258decaec5b11bcbd0dcfc3c5"
+    },
+    {
+      "path": ".cursor/rules/20-product-ui.mdc",
+      "size": 620,
+      "sha256": "ea5edc90fc5b48c89e5700e0bfa4f4a4bada1b53422257c1d47e11f12d8cd2cf"
+    },
+    {
+      "path": ".cursor/rules/30-contract-and-docs.mdc",
+      "size": 672,
+      "sha256": "758c6bcbcc2fcc9843f3cad846688b2c9eb067d5c70042d54a94aca64cc4c996"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 1013,
+      "sha256": "f9ab5221a57263f51fae1aa2365de5d7b8bb2faca2e850e88a6e57f9874db140"
+    },
+    {
+      "path": "CLAUDE.md",
+      "size": 454,
+      "sha256": "8210b1b6bcefa1442dabc1473f4dd2eabe0c16bcba29dd1f9fecb09223986eb4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/AGENTS.md",
+      "size": 7294,
+      "sha256": "98d00f34e7bfe450e6a981bdde22555cd2fad0d24739c77566031961985fdac2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/BUILD-SUMMARY.md",
+      "size": 551,
+      "sha256": "eee831a58e8b6bc8a06b4ddc297a438addda0ffb6b9b710e36198f0833e76d90"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/CHANGELOG.md",
+      "size": 1329,
+      "sha256": "e17eafd1b76ffb03b579acf0711a08998e6c97bfe2acde56e2788cb091d879b3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/CLAUDE.md",
+      "size": 362,
+      "sha256": "6a989dd5fb5336522dfc5cbbbd7e69efe3ab44802c75dcb5438b3ff8b81af775"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/PI-LOOP-MODE.md",
+      "size": 1059,
+      "sha256": "92dbe32cbfe734ce457ba86087d35275821d0a50e9845f4f9d8be19fe7dd10b2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/README.md",
+      "size": 6815,
+      "sha256": "87d1232affb1a5e1103d172ffcb6f84274f7bb2d4c0f8a5d28930187292af182"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/WORKSPACE-LAYOUT.md",
+      "size": 3544,
+      "sha256": "c92dee380c89f32a79303b71f2c5c05dd3cd4f7066bcc6ba8bfe3bdbf607d607"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/acceptance/end-to-end.md",
+      "size": 2995,
+      "sha256": "6c75b993e6163bf982683014689cbca1c52be33bf592bb230bf791761d2c8eab"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/acceptance/matrix.md",
+      "size": 2566,
+      "sha256": "7b9423b9780c899327bc3e5ec3473bdf65faf16e8db11de68f4adf26d6c6b016"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-integration/handoff.md",
+      "size": 629,
+      "sha256": "b1cf475f6053c57b6c419ac1690fd2a1f16ddfedde301d5964a0c685be8c690f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/README.md",
+      "size": 2443,
+      "sha256": "1b4d89a566ba882e532ab0b412c992ad59a772878b8949db9e55f17c4b5d030b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skill.schema.json",
+      "size": 2108,
+      "sha256": "7b59c4fb2d5b0f09e444a4800c513ddf4657ae77fd29d3e0e70388e039fa9eeb"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/anti-ai-design/SKILL.md",
+      "size": 5243,
+      "sha256": "55bcfdc1f4759e469088d45fab9ec6fc6669e41f685e2c94282d921dbf0c6150"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/anti-ai-design/skill.json",
+      "size": 987,
+      "sha256": "b354fb73cb88065e581b2c08403efa24d4cce5aab9ef66289cd1ffbc2bbe00a2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-direction/SKILL.md",
+      "size": 3152,
+      "sha256": "cac37c22949555eb20ee4ed4629ae41843aef80fdd7106a5d48cde8d887c547f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-direction/skill.json",
+      "size": 944,
+      "sha256": "7914ab0629f0a23df765535ea395b0b434e5bf5108d692f0cc6162211fd51cf4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-intake/SKILL.md",
+      "size": 2994,
+      "sha256": "d36303fa0b44f3f212b82794b8d2744668e953ff64d3ce2a09c78d6577a99a3e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-intake/skill.json",
+      "size": 911,
+      "sha256": "8c2e901c0155fb28da4a38e2e76efcac6036ddd338b6440f6d800a09944e6f30"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-research/SKILL.md",
+      "size": 3556,
+      "sha256": "ee58b34e2415a65a13fe39010299dc29ae7a9fbee6152ee2bcb4164b4da8e858"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-research/skill.json",
+      "size": 981,
+      "sha256": "56da7f7418fd52a76520431e41dcb03baa5b0da9a4b94cfa3c12d02c3cbb0bd2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-review/SKILL.md",
+      "size": 2972,
+      "sha256": "da697d9759839aa9d8a0234c484e00f951fa24b9c8a0c9c6e9c09bcc1e28a2a9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-review/skill.json",
+      "size": 931,
+      "sha256": "0eb49e6127cc345b5dffccd9916926e8bd2d89d9603a407d72d1095fa3d03020"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-to-code/SKILL.md",
+      "size": 3299,
+      "sha256": "3788421d5df577da7ee06ec218fc48a0e9575cf9bc5a13d24be0b4ece7157b0c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/design-to-code/skill.json",
+      "size": 915,
+      "sha256": "57c38a8f5437ad1d30738b75f5dea2e8e69527f5daf494703a4d8646b93761da"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/handoff/SKILL.md",
+      "size": 3030,
+      "sha256": "2df2e3c057ea497b9c40a5b113e0e5bcdd826bb7e53cd29c141013d9aa06ef78"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/handoff/skill.json",
+      "size": 939,
+      "sha256": "691ff0d935ae1f99acb8de73a24665973ce6039d1260358afe08602e59921b6e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/penpot-authoring/SKILL.md",
+      "size": 3459,
+      "sha256": "095f9434a4a87229efac19fb1f68f7131f31118c20e3f0d8c45c324db2f1482e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/penpot-authoring/skill.json",
+      "size": 1060,
+      "sha256": "d932efe0bad872a74423a551a515aa1def3c4b3da58e3754af569f6d9d031d31"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/penpot-review-loop/SKILL.md",
+      "size": 3001,
+      "sha256": "72d6e8ac351a94a848c1c5dd38e99665fedf7719abae81fed51b30feba303f92"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/penpot-review-loop/skill.json",
+      "size": 1015,
+      "sha256": "e30de9b4524f3564f42c150ba49807aaa63cfbaea8d5b22139fc422d545b15f9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/quality-preflight/SKILL.md",
+      "size": 1884,
+      "sha256": "18a2c06fe69ddda32accc9032f2a00671307e682eda18cbc6e472f2908d8cf79"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/quality-preflight/skill.json",
+      "size": 943,
+      "sha256": "7b7bb87177d79afd82af7c7119986359b6e6282811c498fe5fcf8129bdeb3562"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/quality-review/SKILL.md",
+      "size": 2451,
+      "sha256": "4bbc2c648555ec603186e8e65d8b6dceb4442bd4dd7d0f67bba31bd9fc0130eb"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/quality-review/skill.json",
+      "size": 1098,
+      "sha256": "b6bfed9eb04974294954e9a966b13dea6fa58d1965be85c654db9a09bbfc005c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/screenshot-analysis/SKILL.md",
+      "size": 3268,
+      "sha256": "b2ed56541731a2f3ec364c1a55a0443db88cace3533f8c3baaf89f33b5c4fe8f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/skills/screenshot-analysis/skill.json",
+      "size": 952,
+      "sha256": "2dcf620d19fd6dded241bba0d038b607429db4d345ba547bff86c32a221953b9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/agent-kit/tool-permissions.md",
+      "size": 1861,
+      "sha256": "73f216aad844ef6d3ce1165098841705c917a8f2863a36805e1c5960c015d1c1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/architecture/dependency-rules.md",
+      "size": 1111,
+      "sha256": "5a37fb05a231bbe80396c7c91a874cf098f0336952fe2998dd225496e835293c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/architecture/system.md",
+      "size": 4209,
+      "sha256": "34053c897d86cfd5e86495c38c806593b2b4711255449789188effd13944d8ac"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/README.md",
+      "size": 607,
+      "sha256": "2bd3454920b9725fac1536416da21f00276cc59e42d04a432c8df472ef76f5c7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/handoff-manifest.schema.json",
+      "size": 682,
+      "sha256": "2eb1019f3b21d341ee629ffeb3f9b253b7c46139177900161163b34da54c8ea5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/protocol.md",
+      "size": 7003,
+      "sha256": "e7ca9338dc2048ce8b385459555097673ee163455f4301f8e5e39f329ac55f25"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/rust-dto-map.md",
+      "size": 5692,
+      "sha256": "d19aefe63c4e7bf55d5fd4c647847ffd01875150a2600ab6fe45052ffbb0dcf3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/app.schema.json",
+      "size": 2084,
+      "sha256": "9f93e7e05d6ad28e4c9e2135599795b74493c6e1774cdc07f251fc5e2c767c78"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/asset-derivative.schema.json",
+      "size": 2220,
+      "sha256": "0e7635f26a8784cf15b77110b63ac9af3bc9990ba99a7be8374d6c29b3123d4d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/asset.schema.json",
+      "size": 1854,
+      "sha256": "4b9399af2e95a935fbb9142a8a40188d6898148e0b9e26c3404865da769783d7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/audit-event.schema.json",
+      "size": 1882,
+      "sha256": "019ebd0a72472321f6ea44063ffb93efbbefa06941af9501d4c76792ac47c4dd"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/changeset.schema.json",
+      "size": 2583,
+      "sha256": "ef8f157906c0369b7649584b7b83f74ac6d08f83a837efaecdaddceac5d076aa"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/design-brief.schema.json",
+      "size": 3154,
+      "sha256": "01fa1f738640b9d60c292bd31f00501442e899a00d1bc4b17cf3a207cd2ffdf7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/design-decision.schema.json",
+      "size": 2130,
+      "sha256": "8770ee4b54af25eced26efc9f369058c2f2cfd1dfc7c9fd35f91ab239cb5c0a5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/error.schema.json",
+      "size": 1387,
+      "sha256": "814e072297a299e49a6658371d0e1ad333030f9266102386cace6ece4ee1c546"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/evidence.schema.json",
+      "size": 1576,
+      "sha256": "3ced0dafd4796f74cf441760667a5a0db11f5baec13c8c3fae59dbef5341949a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/flow.schema.json",
+      "size": 2701,
+      "sha256": "08fd92f20c9bda298ce65ef9656cfca01156f338a3fbb7592e1afd2100a5177e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/handoff-manifest.schema.json",
+      "size": 4366,
+      "sha256": "613fc39be29443949e7541635860bbc4a99b77e411b46995b608fab37af1bf83"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/job.schema.json",
+      "size": 2054,
+      "sha256": "090b96bc78466dd1d02b4dfdfeeef0b8ee0d1d7fa8f6be0a949cacf306bac635"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/meta.schema.json",
+      "size": 772,
+      "sha256": "3a38d2d35441f1e656522bf2638570c75995bf88e893540d68685ae89529d40f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/motion-spec.schema.json",
+      "size": 2735,
+      "sha256": "d0c2aeb3355a0b936ad5dd1956440213990b94d7dd1c0a5331e0794af6561b80"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/observation.schema.json",
+      "size": 4732,
+      "sha256": "3b81f6a0b21f7378946661898346cd43b01a2c26f230d2640612aa714bc9f9ef"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/page.schema.json",
+      "size": 688,
+      "sha256": "03cedbb3d1b2ca5c4a092f85e62b4a59d57c9395445b7cee2e7f10a4b6f3ea76"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/pattern.schema.json",
+      "size": 2514,
+      "sha256": "c18f51944a26bee71e96145ef58328fbfed0367ff5544bd7e9dbc49e7288980e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/penpot-link.schema.json",
+      "size": 1974,
+      "sha256": "ee026d21e71636cc4694c3e72916ed8cf75cd6decaf4069b36765fbea85cd4a2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/penpot-mapping.schema.json",
+      "size": 2152,
+      "sha256": "40b7740629604b375727124fd3661257b12b9f63a3414bd02d2a8030a199daf0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/penpot-operation.schema.json",
+      "size": 20310,
+      "sha256": "c4ca74d7e3468c1959e5c6c691f5bbab1f052265e4024d72e5b4a38903b4174b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/primitive.schema.json",
+      "size": 577,
+      "sha256": "0ab4e02fdc2d81fbc153746b2d38d675fe98b46d3ce41efc7b5868f34e525ef6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/project.schema.json",
+      "size": 1308,
+      "sha256": "22b8fe1b47b16b1e621625aa9f70fa64e2118abd4c9977a3eeb115241b6fb371"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/reference-lock.schema.json",
+      "size": 2045,
+      "sha256": "c1759e26023f9afb122b0ce9cbd918af7ac988326032f0533d3d1b54c9bef4f1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/research-result.schema.json",
+      "size": 1813,
+      "sha256": "3146425662c5adbac1fa5a62d79664670bd890b5687f4159878497a20c016a3b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/research-run.schema.json",
+      "size": 1354,
+      "sha256": "845a1bac7f16cdd13663bbbad3b0fb51f62bfca0500d1ec10216a15bd643ec53"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/review-issue.schema.json",
+      "size": 2316,
+      "sha256": "d9695e739d55685751d3cb15bd7b1d3a9f20f7f995ef21c9da2a9bc862d67409"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/screen-region.schema.json",
+      "size": 2448,
+      "sha256": "61b9758ed4b8a94b30b8cb6684e1a0a0bfdda8e9c014572b1d2c55aa4cb793aa"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/screen.schema.json",
+      "size": 2199,
+      "sha256": "42e07d7460be2295f73fa8365a7bb74419c2abd583950678a3d5236fa187acad"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/source-item.schema.json",
+      "size": 2244,
+      "sha256": "ab706c1128939f5a417008ece7b1d09a758b6360ef3f2a80823122099ea5f94b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/source-policy.schema.json",
+      "size": 3274,
+      "sha256": "846bfb3919b2d64f790ba5bb9c04bafb33ca7f34ed61c4284ea3d81dff66abc9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/source.schema.json",
+      "size": 1469,
+      "sha256": "494bb7e270339ae1c471a723df9a19e4ea1f65d6eea134bef5834cc513374772"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/style-profile.schema.json",
+      "size": 2032,
+      "sha256": "caa9acedadcb0de307cb3498ccb354d63f5ae866c7a9d00db6daa6760b735662"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/success-envelope.schema.json",
+      "size": 447,
+      "sha256": "38b694a5e26838f2b9fdddd61a0531c56c44b255ab0b46b07ec2ce62723bb556"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/verification-event.schema.json",
+      "size": 1165,
+      "sha256": "90d1eb91889c0d0fad3e7f661468e3c2f1340381749e2aba17e2096cdb605bef"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/workflow-run.schema.json",
+      "size": 1613,
+      "sha256": "c00b83c037f279171f36e3f10c58913dfd363a08e61ab2a128c9f97385d5ba9a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/contracts/schemas/workflow-task.schema.json",
+      "size": 1951,
+      "sha256": "c891c18a1cc2468f8118592a8500c7dd5fb3eb182c7c110a71410c85c6053283"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/database/backfill-policy-permissions.md",
+      "size": 1585,
+      "sha256": "fe10dd5e2f486c8eeb26638d6f42e34d3cb53f46460a9d73bfc5dde819920d4d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/database/migrations/003_v6_rights_lineage.sql",
+      "size": 6553,
+      "sha256": "5ea42fc9f85acfbce58630e1a4aca04c558c1130e94f2a470ee2e56f754faf58"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/database/migrations/004_v6_ir_auth_idempotency.sql",
+      "size": 6096,
+      "sha256": "5f20f8a49bbbf12226c2a757bca11ce912be2bac1299a0ec9b4affb0d5323f70"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/database/migrations/README.md",
+      "size": 1143,
+      "sha256": "ff4adf48d237ea7ef514c3ee605c603a42da8b0b77539e2f4a34a299633ccebc"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/decisions/decision-register.md",
+      "size": 2677,
+      "sha256": "4e8a899446cdeb086c43010f717242e3b3860801dc8a98db61ddbf90b53fc4d6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/penpot-mapping.md",
+      "size": 3214,
+      "sha256": "da751e239179054ea925aec6e18d606d108d49fabe45cce24ebb537fc537712d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/schemas/component.schema.json",
+      "size": 4188,
+      "sha256": "e3f0c869120f3a9e738928c0ac81eb79dc9b5ae0274f2a314b2b12a250a2414b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/schemas/design-ir.schema.json",
+      "size": 4351,
+      "sha256": "0d7323de6cc4325bf98ae1db9cabf2f16df2f830ca5d24087932c9411cedae27"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/schemas/node.schema.json",
+      "size": 16717,
+      "sha256": "6088734076c8df2249457d4e738df7b4d3d8011747b91c57eec9c34ba7a2e525"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/schemas/page.schema.json",
+      "size": 1764,
+      "sha256": "348a103720ef36077d56459c39a06f0bf433496fe03e11897f6aa0de52983f92"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/schemas/token.schema.json",
+      "size": 5780,
+      "sha256": "5c07a67b2b8e286dca93996135f075672d3074d48e6eef9335c64b8c1693b109"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/design-ir/spec.md",
+      "size": 6438,
+      "sha256": "b47d8920aee3614d27e475c8d91cf3b0aefd93790a1c016078a52fec01c9ddf0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/desktop/workspace.md",
+      "size": 927,
+      "sha256": "94a2f8435797a2a44c9f2241a5faacfe11a8115cb49d1980dab506d1c58ff5d4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/domain/field-dictionary.md",
+      "size": 8636,
+      "sha256": "1460b9d288906c3215788760d0e2253cdb0110a75604cf43c48741cc782cc5e8"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/domain/model.md",
+      "size": 3650,
+      "sha256": "51b1696f82c23a51299c0d00034a7108266e716a1fd2aa0478e1e11bd71db260"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/examples/agent-skill-manifest.example.json",
+      "size": 911,
+      "sha256": "8c2e901c0155fb28da4a38e2e76efcac6036ddd338b6440f6d800a09944e6f30"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/examples/api-error.example.json",
+      "size": 257,
+      "sha256": "3bea2ebb8facda8f8687de4ff23423ae77a9327d4497fde716f7f614dca50d18"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/examples/changeset.example.json",
+      "size": 872,
+      "sha256": "741e45cb506acd171351909e9fefa0c8abe30f0c2b42350331b947cb2763ff31"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+      "size": 2429,
+      "sha256": "e7ce49dcf20135f9874b5954c9bbd857c4002c9b0ff50ee7b5ea4366e1764585"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/idempotency/contract.md",
+      "size": 2601,
+      "sha256": "0e4676acc8aeea4b8e5ca539408aa77121cb3a542a7fa873fa8bde7ca6b1599c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/PHASE-0-AGENT-PROMPT.md",
+      "size": 1840,
+      "sha256": "403b3fd629a8c1abd053915b5b87a80c3e77ee84ca4091f582bf1314faee1518"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/README.md",
+      "size": 2685,
+      "sha256": "eed2acd4118902ae0ce9dcc35fa390f13ac7053557f01144fd2c515ea67af560"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/README.md",
+      "size": 1473,
+      "sha256": "d9c81791874212bd9cd29b76f48b2d5481539faeac4a71202e3123400d52973c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-01.json",
+      "size": 1263,
+      "sha256": "d7c1ebf08b0efb14089352c6bf21095e08eef690fac0a4034b9b50e687829728"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-01.md",
+      "size": 1393,
+      "sha256": "10cfea2a6ee208fe2e84a829dc1c8a0cf2adaf4d9ba52582b0fa1ed368d0051c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-02.json",
+      "size": 1178,
+      "sha256": "6cb8d5936253c4a1562ae425e7e76c0460d3077c4ff31a0e71d73bdf1ae8a8ca"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-02.md",
+      "size": 1295,
+      "sha256": "4fa2bedfb84e53f62169f761727201ad0c048cf25ec6cae1f7710b12296a4462"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-03.json",
+      "size": 1299,
+      "sha256": "31c736dad27a788e3ced9965f698156066b3d392e2b388ca07e9f9f798153aa3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-03.md",
+      "size": 1430,
+      "sha256": "d7bc53b243a413e9838f78574aa5ad7216276bb19b97176dcbe64259310b6821"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-04.json",
+      "size": 1269,
+      "sha256": "361f03b0f43a6ad1b379b97a69a110c3a152c0fec7966f42797d9b16ae07bdec"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-04.md",
+      "size": 1384,
+      "sha256": "8c7b62342aaa983a2b4021f65f1145215ca36f74f1746093ec23b895715b58ab"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-05.json",
+      "size": 1242,
+      "sha256": "96aab4cc722856e85ac27df07651b552c9a32fd2c1ca79f5b151ec65c4e85d6d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-05.md",
+      "size": 1352,
+      "sha256": "9b47942fe15cff37a770273835eff03ca62e92686708d205a494a461380345bb"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-06.json",
+      "size": 1308,
+      "sha256": "b5f8c9059e108b36ab73f2b629c3136db81824d6ddadea23af2213320301fee5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-06.md",
+      "size": 1434,
+      "sha256": "a96bb291687db1e2ed187441f30cd0c618e3396bb2efa8c39604526934a3c6f1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-07.json",
+      "size": 1264,
+      "sha256": "01940075abc3d05f9f1cf09f17c90e1d7b14ea62e3968a782858c2e9fb645798"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-07.md",
+      "size": 1392,
+      "sha256": "46e471f35a2d3a8faea40849e31aa3846c3e227de88ca4190bd6ebf5feacb501"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-08.json",
+      "size": 1285,
+      "sha256": "4e3253c35165966203c7639998564efc27ca40934e435987961fd9f87d216254"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks/P0-08.md",
+      "size": 1413,
+      "sha256": "6c4df493b9119195f32ccb7591cbc0b5e50b7da122e67e79bbe36efe8eeaf3fb"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-0/tasks.md",
+      "size": 276,
+      "sha256": "79a812f98d7c29b0be9bae168a741bf4433cf29b73072b874098b69beb3c0e4f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/README.md",
+      "size": 1364,
+      "sha256": "2a263dde315001f168fdd77c7795cb28ba5a7aaad14935f1c5579495e7adf48e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-01.json",
+      "size": 1271,
+      "sha256": "403dc64e2927bf303b9fee4cea35e62c1f51697e6fbfcdcaae5860a52ebfd7f5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-01.md",
+      "size": 1364,
+      "sha256": "b4dbd735841027d2bb0348f6093e0669768d2b75689a3d0a1e1b54102b45489d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-02.json",
+      "size": 1206,
+      "sha256": "df24122342b061ea44d5738e3123bcd7d9f494173691d554da4c22320cfd9223"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-02.md",
+      "size": 1320,
+      "sha256": "430cbc8853aae7551c51bb208c59a303d72359a4e3c353dc4ae4d48457246cd6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-03.json",
+      "size": 1252,
+      "sha256": "45671a45203c6cdf92ff23ded56365bd15983ab41c4a874f7ca130f72f1af31e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-03.md",
+      "size": 1352,
+      "sha256": "a2f50366d0dbb5d28aa0dd647afd9febd5f49ef94bf93daed77336d0c80488dc"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-04.json",
+      "size": 1258,
+      "sha256": "241d3e65238c9196c9f49f39e8eeddf4569a1be4364368ea75bd63c3e8cab8d7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-04.md",
+      "size": 1363,
+      "sha256": "eb45a6e2eb3a54ee3f0633e5be94f60211a9f14feeb069b5245af6a9444564c2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-05.json",
+      "size": 1303,
+      "sha256": "5fba20ff37cd93cc6d6ab19f72fa58458c41a2fc51af246d97e8db6d16079177"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-05.md",
+      "size": 1397,
+      "sha256": "f3cac2102fffab6ec6e9d769242dfb2de8c3a77a86d409fee6c1c61e4f03d349"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-06.json",
+      "size": 1255,
+      "sha256": "ddced43623e35e830c54ae686e4d1ddb3eb07a3b74c2cd1f739e5b7e7522fa0c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks/P1-06.md",
+      "size": 1357,
+      "sha256": "6f640e2e3c84dc758e09c3618aa9daf919e21dcc74089aace68f11cb888a1041"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-1/tasks.md",
+      "size": 276,
+      "sha256": "3a3360914157c8dfeef50aa078a39b3b96c6b3cee4b9930b7b4b89143a0efa24"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/README.md",
+      "size": 951,
+      "sha256": "232e01fbe6bcd456c5a9ebff07c3c759f68e8df1e8cf1a72128fcd7cb90a8545"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-01.json",
+      "size": 1192,
+      "sha256": "dca3434b894641b0aeae4ce7f0e3a0eae740335c5d426a24c7df22e034725721"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-01.md",
+      "size": 1294,
+      "sha256": "a2d4333d59dfe73b822d0cbb931f1412773d4882aa788e2854209c9448a02004"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-02.json",
+      "size": 1327,
+      "sha256": "f84ec25ef2d8ba7f29e309382597d254b0a3d6e833887293298891feab1e5fdd"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-02.md",
+      "size": 1418,
+      "sha256": "d79a8f8560becbcc01172d822901a592b0ff3a5472d22c055057e76092de8a40"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-03.json",
+      "size": 1259,
+      "sha256": "d9bff3a88c661733555b1142698c0d6b40d7f66a8f9cf20f32b455235b7ea467"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-03.md",
+      "size": 1357,
+      "sha256": "f0593e3739a278bd0fe76f282c1c845b3328f5a9a8ba99bd7e150c09568809ae"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-04.json",
+      "size": 1158,
+      "sha256": "0171c1ed06e0de775ff270170948612f0101a1ab03b6bd59d45388351c1c4a69"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks/P2-04.md",
+      "size": 1269,
+      "sha256": "901c7bed55aad768307b6355152e7a4615681af38987e4fe9cd3002f8d00ce3e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-2/tasks.md",
+      "size": 276,
+      "sha256": "29883221419bc2de5662230e7c3a328c4e83d9006b9c2202b55e6a4ff919f51c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/README.md",
+      "size": 953,
+      "sha256": "9991f527f1e7549d687037b89829fc6a14938201c601c8b13ab86251c9d8cfc3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-01.json",
+      "size": 1266,
+      "sha256": "6970938c5b1ea048955e524c75987317a66c3dfaee780b72bb6587d0eb9d4c08"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-01.md",
+      "size": 1368,
+      "sha256": "364974e576a5323dae55f6f140f2967d91dcf31c51a094a85d5c95441b6fcbf9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-02.json",
+      "size": 1279,
+      "sha256": "ab8fd17119086611b957f753a44b1d0f71838fbcd5e23a7a14c1c3a85f264111"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-02.md",
+      "size": 1379,
+      "sha256": "e8c9278f9ea8048dd0adee43fea611f3d164bdbb483b8ada6badbb4a98fb51f3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-03.json",
+      "size": 1240,
+      "sha256": "61dcd35bee1d10c14bf2ba440f6f82047e237aa3a29cbf57ae53ef1da652763d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-03.md",
+      "size": 1338,
+      "sha256": "024175494041a6a71d9f6783d3bc65f749ab6686abbfdef1d9b185d7034374d1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-04.json",
+      "size": 1229,
+      "sha256": "b78a730b7681666702e196307559694f466eb08db64ef6b6026718e8421ec6ce"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks/P3-04.md",
+      "size": 1334,
+      "sha256": "eacf9fd4a90cb7b3d0eee7daaf4d1b3eb9f57dc1cb68b60bc304e64ccdda7739"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-3/tasks.md",
+      "size": 276,
+      "sha256": "d20469c02337cc7f481eff7229e8dc82df1619ac3fd8b1090b5d6b3d96d756a1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/README.md",
+      "size": 943,
+      "sha256": "aea4c0ce90d10c8ff6ff514be0b1d7dce2033121b57ce660cc3996219c1e5155"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-01.json",
+      "size": 1201,
+      "sha256": "b0c49e5209a2128a77423157bbe882dd39c2fab3ec680231828a53a2e43d6904"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-01.md",
+      "size": 1312,
+      "sha256": "e132bfa9d72b3bcf7f89178559065a615b5bf93c09919ae92f938f89f867c0f0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-02.json",
+      "size": 1138,
+      "sha256": "b5845ec659f483b28dd02757b1d62524803072828de1f1498b5c4766dd962551"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-02.md",
+      "size": 1249,
+      "sha256": "1d7b2e6406dee199315faa3b41c47304afb8059415ded26701fcd23252224a27"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-03.json",
+      "size": 1375,
+      "sha256": "1ad64f64b26f4c00685f65393ce0f651f58390231a2a273ecbc1e6bb3f8a8913"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-03.md",
+      "size": 1469,
+      "sha256": "b59739b672e6822c532400ce95c3670fa90cc465f13e53279af4cc3cad49d214"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-04.json",
+      "size": 1196,
+      "sha256": "e7ce02cc5e71f92dc244078ecc5b9d203e0be8fc8be1739acd04bbb5e14ab92a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks/P4-04.md",
+      "size": 1309,
+      "sha256": "a231841d83cdcd93c2f22366c4b1c6aa0a9165c973a774eaccd49695b33c48af"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-4/tasks.md",
+      "size": 276,
+      "sha256": "101cef10f143e1071522dcd170050875ff17e820676461d3c03fefcf39c1375b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/README.md",
+      "size": 1144,
+      "sha256": "889be1ea8faabf6311e09493a1ccbe736736033fb87dcb1ad6fcd3a988ca2997"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-01.json",
+      "size": 1189,
+      "sha256": "adcfbff322f30302449b8b469697695e11a5b01ddf6a30f72661be00d8444fe9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-01.md",
+      "size": 1291,
+      "sha256": "bcbcf2afedd7d268ba42ac5c1550f5616ba15706511767408b78f61291fb1a81"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-02.json",
+      "size": 1303,
+      "sha256": "05a211e6c6f695983788b122ca193280e521984417025e4ff337ee3279ee7b85"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-02.md",
+      "size": 1407,
+      "sha256": "752d2edd2c7acce3f879e6b9b62d5976d31e831f0f3f789c912ba556a13fd3f4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-03.json",
+      "size": 1338,
+      "sha256": "dc9d673a8b52372c7cb940ec35ad1a6afe3a4d4478e560956b052aa847c40b97"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-03.md",
+      "size": 1440,
+      "sha256": "baca7a16536596e2c76b2316147741a2068020f4d64b86afd6ec1e58b8faebf3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-04.json",
+      "size": 1150,
+      "sha256": "7e07351b3688bfcf721ee17b5cf2bcba06254db8f46f71dd74e54c9b939c5677"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-04.md",
+      "size": 1261,
+      "sha256": "450f2bdad965ac4a840aca3ba90226e86d262b645198059766c326b261cc2b47"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-05.json",
+      "size": 1197,
+      "sha256": "d3eeb9e287d7fece84fedff298d91929ac9756241920cd700e9a57a8e26859ff"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks/P5-05.md",
+      "size": 1302,
+      "sha256": "30239598b8a92551e2568463eeb84d1b713d09ee055e60394f40e1da20a96fc7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-5/tasks.md",
+      "size": 276,
+      "sha256": "bedb6ceac123e92407f22afac28f1ccfc6e9b12cbeeaffeee9e42529290b1c93"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/README.md",
+      "size": 979,
+      "sha256": "1de1fc5da25149c8911c7dc5db060fa52dbdc061f2c39d5b524c568b2ac1a08e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-01.json",
+      "size": 1267,
+      "sha256": "3ba1f166e558085ac0c02d33fd3bdfab205b9d1f4410f37b12741b05460bfda3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-01.md",
+      "size": 1374,
+      "sha256": "4a44cd3d359348e9ecd16256ddfcfa0529ef277e5704a91f74b39a532440ca87"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-02.json",
+      "size": 1263,
+      "sha256": "ae48bf778431daa2c88db0ae3aab5d95010a9f8d9feaee70ed99c22a37cecec4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-02.md",
+      "size": 1354,
+      "sha256": "7d37187b50d8c58dbf232a8c399a3a17f3821bd124f6c411039480f277cac3f0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-03.json",
+      "size": 1187,
+      "sha256": "6231d40b950ed4e9d0da0cd0e136a9e280a0cc8e2857e1b14ec7fa8ca722b0b3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-03.md",
+      "size": 1288,
+      "sha256": "32a815d5830f566edd304cf0b0e5f78f148b746ee4ddabf94479f31c0dd7f3b7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-04.json",
+      "size": 1188,
+      "sha256": "0aa1db2daa6c0d0ec6274b83a1181b8d151754422f6b712e3639fffb3c520faf"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks/P6-04.md",
+      "size": 1298,
+      "sha256": "f8b0a9bce7ba4a2bb090d7382b0508dee6169acee801d98b357ebc3915dd4d80"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-6/tasks.md",
+      "size": 276,
+      "sha256": "4c48a2f6dfee9fd999be2047eb200453943c629a47b84862db8db65447c21e62"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/README.md",
+      "size": 978,
+      "sha256": "02fee5c2c396a60f2f38783eb251015ed8575ba9a3696c90fd4af031a5863983"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-01.json",
+      "size": 1258,
+      "sha256": "1e50f151a2db3979ab71de6a48b9f0fac5707a354c6a12c6c7366bb082bcd385"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-01.md",
+      "size": 1359,
+      "sha256": "ec4694fbf63ef505c89af9ef274be47810756c69fab1c9226438ef15a078e6c6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-02.json",
+      "size": 1292,
+      "sha256": "f6e7415e7748719df94f8341da62edc7a0fcf751d7795b9bdeeda05ef4c86816"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-02.md",
+      "size": 1389,
+      "sha256": "f3edccaafd08591c1cdef3db28ef0bdb9a264cd4449de6a21a379d646b59dd65"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-03.json",
+      "size": 1271,
+      "sha256": "a3ee2217c09f1903216db05e90923a768268558eb8200986b56dc84bd2ba0b73"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-03.md",
+      "size": 1374,
+      "sha256": "00d182cba3bea1aa788f57145dcf9c6a3a32b7db9bbf84465ae7585d261583c5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-04.json",
+      "size": 1342,
+      "sha256": "0a953713b96bb1a78f9affce0525e1f3011fca8638e82e1e4058132a4367c436"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks/P7-04.md",
+      "size": 1438,
+      "sha256": "724c7f568f83b2b9187d576cbe0450559c8f9dd00ce4cea89867006ee11316fa"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/phase-7/tasks.md",
+      "size": 276,
+      "sha256": "babf984a75e32056fcddb88378d4cd8b7c9c0fce6b3f02848a56dfa4e05af3b1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/implementation/task.schema.json",
+      "size": 1987,
+      "sha256": "d39edba28ea3b54c9a010af39c2c4a2215e15ebd700bfa64cc01b2749c7240fb"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/intelligence/pipeline.md",
+      "size": 707,
+      "sha256": "839655d29954807270023f381a9fb396e7ad8e505421bfc08c82ad64e115ed37"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/knowledge/spec.md",
+      "size": 311,
+      "sha256": "ccbe47add7cf20083fa641a037ae19679b3dcb7a65e52cfed73ccc566b02be65"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/penpot/integration.md",
+      "size": 899,
+      "sha256": "0af3b968c231878490a578237f586a94bd22e48222db706e29c7594aea99fc77"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/performance/budgets.md",
+      "size": 302,
+      "sha256": "6e616025c9fb34791b0ad28f4a3129b64e4f058e0c925f8e6c554a6e23929891"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/product/non-goals.md",
+      "size": 501,
+      "sha256": "9e50eaebdcd5045f4575c53c5c5e01b61b6ecdd88fc50e89c545c7911570b181"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/product/spec.md",
+      "size": 1281,
+      "sha256": "8c390ae723db1914eb9730cdadd224a93b466db9e2500766c5d6141201836b14"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/product/workflows.md",
+      "size": 710,
+      "sha256": "e50a4fdb9c4b04e13713f10172b332e645e9ebdeb7856a31a497ee6e8bb7c088"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/AGENT-QUALITY-CONTRACT.md",
+      "size": 5058,
+      "sha256": "d10f6927d010d4789c54d01ce56b44120ae94b0a92c3c639fe50018a35e885e3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/ANTI-AI-SLOP-DESIGN.md",
+      "size": 4552,
+      "sha256": "16f4074fa79b85d414089c6ef3c3f09397cd7164d7f3ffa0e4376089a2b3a8c2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/HOST-RULE-MAPPING.md",
+      "size": 1499,
+      "sha256": "b3dcacbd32dd6a75dfbf01c2aaf3f21b9e420739155bc6fd2d9908dd7d0be170"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/PRODUCT-UX-STYLE.md",
+      "size": 5111,
+      "sha256": "149fbad8dd02cde44b3584481f68068eeed7796e6ea4c912d51137081864a625"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/QUALITY-GATES.md",
+      "size": 3242,
+      "sha256": "9917c81e55e9e8821d540acb7d00a64c1cb149a4017d125d497f95e4abfbeb26"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/README.md",
+      "size": 2129,
+      "sha256": "ac76c782c79f02bc79faa391a5baf7379e61043eca0a940ad2569e80666909f7"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/RUST-ENGINEERING-STYLE.md",
+      "size": 3937,
+      "sha256": "33ac49ea0da1a50e0212881486bf640fd76a2aa5dfa9add70b5d60b874d6b529"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/quality/VISUAL-REVIEW-CHECKLIST.md",
+      "size": 2340,
+      "sha256": "0564089c5c8206e79c9e2705ad7cc30d3d5c21b94db27f5faaf9f19268beff05"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/WORKSPACE-PATH-AND-PYTHON-FIX.md",
+      "size": 1824,
+      "sha256": "8aa46b33a81ecc52653fcb2dddd8bd08f0e4aa9644c0f62172618e4b47c67bba"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/audit.md",
+      "size": 3568,
+      "sha256": "2d70338171b83986a8c1b1c679366e97ac173310942bc40295f51f2c094c0f4e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/file-map.md",
+      "size": 2515,
+      "sha256": "3d38d4004155ad18170dc84af7c51d4c7a78481ce633ef0460b1957802c7e707"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/implementation-addendum.md",
+      "size": 1655,
+      "sha256": "c3423abadeffdf8749e6055dde7d44a9a33d0e5d6609d3232ed611dda44ab716"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/v4-v6-field-map.md",
+      "size": 6613,
+      "sha256": "d8e20f14c8d28d6d2a464ba3baf3988a33efd106ae0ab15e59813d4f90c7960b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reconciliation/validation.md",
+      "size": 2498,
+      "sha256": "dfffecf0d9b7aadd814153ef5928c1fd35c7371d4240e6b3b51a6b8a19c30522"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/AGENTS.md",
+      "size": 5849,
+      "sha256": "9102f6148364787e2990e580d4e1fef335e3ea892117fc6eb6d5127a2eb50c03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/MANIFEST.sha256",
+      "size": 4203,
+      "sha256": "5a0f8af81aacd547e8cec851a64e5c3eec64a539fe8e6c3fb62776c21a61d4f4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/README.md",
+      "size": 4250,
+      "sha256": "e83808ff2b2bd7c36f1c3564fe833e5e57c914f4a9e5c251dc8d6ec83d143b7f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/anti-ai-design/SKILL.md",
+      "size": 1701,
+      "sha256": "216066e110e608cbebdbe0799ef35f6c17c76cd388a23c5beb72b156dab145d4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/design-direction/SKILL.md",
+      "size": 1104,
+      "sha256": "6f42b42861725e49de937fc1fe6b4b666ce227a5ad8b1befd919a2c4dc5d5422"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/design-intake/SKILL.md",
+      "size": 966,
+      "sha256": "658df044e015d1ecaedef470db58e09162df8e3787625be51814135d1bbf0a03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/design-research/SKILL.md",
+      "size": 1470,
+      "sha256": "a15b5241413e5bcd726fc4fba1cdfabf958f6a2f2ef64ccd97ea574426c797a9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/design-review/SKILL.md",
+      "size": 924,
+      "sha256": "e8bb7c486d6efdce3d06a798cdef8f6aa42fc72cfb1c7174784a7f4496543076"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/design-to-code/SKILL.md",
+      "size": 1236,
+      "sha256": "dca2dbcee98565d40c05ec20847d7a9f07d4d9bfaa9fe2b10d8d31f002d9a6dc"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/handoff/SKILL.md",
+      "size": 974,
+      "sha256": "a20dd0bf51989a9e6eeabb503f69ec41f15338fe958b3d8b6fb004b079f55b3a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/penpot-authoring/SKILL.md",
+      "size": 1301,
+      "sha256": "a30d4d141da14488a0ef587d1c8ca8113e2f90ad36480438f9d5c47f600693f0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/penpot-review-loop/SKILL.md",
+      "size": 880,
+      "sha256": "8ad34e1448cfb08c72c31d3faabe422fbd65ef3a01f6ae4680928da69524b682"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/agents/skills/screenshot-analysis/SKILL.md",
+      "size": 1205,
+      "sha256": "c04e47ae309b7399a3034a0321f387793404c5284a0aac2191b29ab29ec670c5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/database/migrations/001_initial.sql",
+      "size": 9456,
+      "sha256": "502d8ddb66089b7d577e6f7646395a918574686b63b62fc9fdfcc3081258d24f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/database/migrations/002_engine_penpot_agent_extensions.sql",
+      "size": 6399,
+      "sha256": "ca3ce082741d38a496efe72db2c7a26f777b307de3fe9a0ac3f02406d9dee151"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/AGENT-INTEGRATION.md",
+      "size": 3659,
+      "sha256": "9ebe3831fd96e2dc1b122da18b759ce8d1e2921c8024a6c0d3fcdf5e2dca203b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/API-CONTRACTS.md",
+      "size": 6410,
+      "sha256": "42b10ca5899f637eaa89ddbe3b9e37daadd55592f47c8916f76b914f8fede39c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/ARCHITECTURE.md",
+      "size": 6869,
+      "sha256": "a2755c598b845ae809edae7bad1064df1ec561920c626ffd45d1fc0a77c872d8"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/DATA-MODEL.md",
+      "size": 3341,
+      "sha256": "d956303b3932e9a9081180fda824f390c97e6d98221838716b8322210c8140b2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/DECISIONS.md",
+      "size": 3626,
+      "sha256": "8b27f91c2f2df4190358af4353a868a77d4d6bbbf5a1c96ad189c20fcd42347d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/ENGINE-SPEC.md",
+      "size": 11391,
+      "sha256": "d76d9878b9efd26334780e5417433af06167014c92e61b842226f4d709097329"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/IMPLEMENTATION-PLAN.md",
+      "size": 6540,
+      "sha256": "2a865558173e070d168cf3b64d12c9c539ee192a7467c5b458b7b8fcae4dce26"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/LEARNING-DATA-BOOTSTRAP.md",
+      "size": 10797,
+      "sha256": "8ca9cbc71260bfe9d5b833a4946bf7cf2a9545318b4803a43bddcc399ef064a6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/PENPOT-INTEGRATION.md",
+      "size": 9339,
+      "sha256": "2ccd20ec33c2952ba1d1e0554fa8e2d7b3a57de5c4e448bc7f01721cf9d39f29"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/PENPOT-WORKFLOW.md",
+      "size": 2771,
+      "sha256": "9e3b321442be58c8ccf8a50f79bff0307f890351a27cb93907c5a322b779360f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/PRD.md",
+      "size": 7237,
+      "sha256": "a17d1c28d56d7a5780b293e2ae1c2d58fb6b1fc12af7519d39f039b1d751f4b2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/REFERENCE-RESEARCH.md",
+      "size": 3942,
+      "sha256": "f2147b0cee37253837034a14eee675fb17ae4d6a8645dd2e93e6a0f11d3c78e9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/SOURCE-POLICY.md",
+      "size": 6642,
+      "sha256": "ec131698aa385c65139692eee7a76305eb875616f082617e86cb5f95b87141d6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/SYSTEM-BOUNDARIES.md",
+      "size": 4517,
+      "sha256": "e66b5f863c26ac06500ca3d04d09f3571cf874891cf415b7fdedb1916fd0da03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/TECH-STACK-DECISION.md",
+      "size": 12345,
+      "sha256": "048d317e723f9518abceb0142479bf7c52720a8422d9f767b3a3cc3bf31a28af"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/TEST-PLAN.md",
+      "size": 2725,
+      "sha256": "49faecc0e77faac4b26ce0a18b52cc46ec0c9339b5103220f7c3a11717e19273"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/docs/VISION.md",
+      "size": 4986,
+      "sha256": "901b9142092704ff3cad72cab145b0d7bd6a541e140657a3aa0d4ea0705ee432"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/examples/di-bundle-example.json",
+      "size": 1165,
+      "sha256": "10eb5ad4fe1288c11df4ceae3ea143e8760a57bdc0837a0c8292cf7330af5c5e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/examples/learning-pack-manifest.example.json",
+      "size": 2104,
+      "sha256": "613fa944d0c842612838797a5551b7518e51c96d1a7df6ab7f307e49c14da3ff"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/analysis-observation.schema.json",
+      "size": 1672,
+      "sha256": "cf6d1bfcd646d7141c90404926637c017e970308cf5b829cd5345a342056410b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/design-brief.schema.json",
+      "size": 1468,
+      "sha256": "dbca29f73f5d2ed86092bef73181a7ba88050a3c6a081c03f59cc7a998979316"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/di-bundle.schema.json",
+      "size": 7924,
+      "sha256": "b98e7c75a2ab6e1333e052342a738254afaa08e07468813a7cf9f19bee8f898c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/evidence.schema.json",
+      "size": 1789,
+      "sha256": "5005eb1785516579538b9602efc9adcfd1ba8efe9582cd65c7257c8a35eb2930"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/flow.schema.json",
+      "size": 1979,
+      "sha256": "3fa358d057243eb7195e84fd0b579d41094dc3d8d99102b90cd7967cf5a2e27d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/motion.schema.json",
+      "size": 1767,
+      "sha256": "3ab108875c4ffb5607f4d0078ba1ef64fef4089f237956a4768f7574cbaa9d6f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/pattern.schema.json",
+      "size": 1569,
+      "sha256": "fe5ab87834d87150e1fe35a996f6169759fd0aafe393a9a1cd6b5ab34b84e0a3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/penpot-changeset.schema.json",
+      "size": 2394,
+      "sha256": "643911d4c1a224a474f5099a19a3998460cdb3d811fda917211a820ad5ccf364"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/screen.schema.json",
+      "size": 2428,
+      "sha256": "27d4e1d19005a2e7b94fdf73760ed134c8915909bd51a39a5da5357fbc019bb3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/source-policy.schema.json",
+      "size": 2006,
+      "sha256": "bbb325101cdb6b2d70f7134994b2f2f7e22e6d06c754e5c60133f05a2d7d7c94"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v4/schemas/style.schema.json",
+      "size": 1721,
+      "sha256": "f02b2f2b6ec67791b96ddaae0ca4fd830d1392058a7af5f263e8d77c200e0d13"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/AGENTS.md",
+      "size": 1461,
+      "sha256": "479e497d895115fda1967177cd497c8c89d12a8112bf60b947974e80bf7f8088"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/CHANGELOG.md",
+      "size": 257,
+      "sha256": "59c30d84989a7e20dd6e0af69e3e52ecb45c08b9ba9d56f9143744a1cc248177"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/README.md",
+      "size": 1113,
+      "sha256": "72f822bfdbfc246e3cf8da05e6e14461a1212e6fec90c2cca2a4a8eb82e62672"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/acceptance/end-to-end.md",
+      "size": 514,
+      "sha256": "99df40cfa112d8eb554551407e02dd65ab6c1d13c03181cef2a0c0956369b0a1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/acceptance/matrix.md",
+      "size": 964,
+      "sha256": "02514febcb2817e32ce8164cd7c0ac3f46325b82fc65b6c3b7bb93fc8434f874"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/agent-integration/handoff.md",
+      "size": 629,
+      "sha256": "b1cf475f6053c57b6c419ac1690fd2a1f16ddfedde301d5964a0c685be8c690f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/architecture/system.md",
+      "size": 1472,
+      "sha256": "54d1b87b51315e5377fcaacf5c60f40fcd5054f33a120d860fc9e74cc4b41eb0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/contracts/handoff-manifest.schema.json",
+      "size": 682,
+      "sha256": "2eb1019f3b21d341ee629ffeb3f9b253b7c46139177900161163b34da54c8ea5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/contracts/protocol.md",
+      "size": 1407,
+      "sha256": "54d9ba36d1aaf9a493606ed8411b88aa0fb9b884779badd36f9a848b79e5dbac"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/decisions/decision-register.md",
+      "size": 879,
+      "sha256": "a773aa260949cf9207f0a8edb638f8d6cf11189a0d3b548c6594c419a23d44ee"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/design-ir/spec.md",
+      "size": 824,
+      "sha256": "a0e1ad80b388621e8c8ecf745595ceb144d88ab4404c316117088f0f48f7d423"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/desktop/workspace.md",
+      "size": 360,
+      "sha256": "f891ecfbffd177eecbcdfcf008afbd0b9817ad0ed81e88578e08e536b2477359"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/domain/model.md",
+      "size": 1152,
+      "sha256": "c83b8e059dce96dbd852c2501e718e220088d282442d2c56d7f2d18dfb333ba6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-0/tasks.md",
+      "size": 3186,
+      "sha256": "6de258fc6dfd85abdaaaecd3ab3de354958dc8193321e0a3a5b6e7e8c1da797a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-1/tasks.md",
+      "size": 1715,
+      "sha256": "19eca59fa72b89d15f6e8db1348d2dce1b24394a6fbd37c84ebf73c8d9a24d07"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-2/tasks.md",
+      "size": 1340,
+      "sha256": "941bddfcc0a4552c88adb847500c200fc156d1afba596c9c050c91e4f6a50e7f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-3/tasks.md",
+      "size": 1325,
+      "sha256": "b78b14f5d06f86381e2668ed9086c0b31f3fd044cd62845560c8b6a4b624e7e8"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-4/tasks.md",
+      "size": 1318,
+      "sha256": "695b667f5641b1c82ca7a715a2a6df881f6eecfa53187359d05010774d11c1d1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-5/tasks.md",
+      "size": 1330,
+      "sha256": "b03bb76933804547da2f68c681cd2a369948ee4053fff00e1979693705245276"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-6/tasks.md",
+      "size": 1320,
+      "sha256": "19cd7d00f269f92e95de8e1f421016c99b51faa133fb9f04dd2f905f8596c41f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/implementation/phase-7/tasks.md",
+      "size": 1310,
+      "sha256": "044385975a2c77d481b479d8e2f1a58abc831de0385b3f26f0c720f2c33d03df"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/intelligence/pipeline.md",
+      "size": 707,
+      "sha256": "839655d29954807270023f381a9fb396e7ad8e505421bfc08c82ad64e115ed37"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/knowledge/spec.md",
+      "size": 311,
+      "sha256": "ccbe47add7cf20083fa641a037ae19679b3dcb7a65e52cfed73ccc566b02be65"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/penpot/integration.md",
+      "size": 899,
+      "sha256": "0af3b968c231878490a578237f586a94bd22e48222db706e29c7594aea99fc77"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/performance/budgets.md",
+      "size": 302,
+      "sha256": "6e616025c9fb34791b0ad28f4a3129b64e4f058e0c925f8e6c554a6e23929891"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/product/non-goals.md",
+      "size": 501,
+      "sha256": "9e50eaebdcd5045f4575c53c5c5e01b61b6ecdd88fc50e89c545c7911570b181"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/product/spec.md",
+      "size": 1281,
+      "sha256": "8c390ae723db1914eb9730cdadd224a93b466db9e2500766c5d6141201836b14"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/product/workflows.md",
+      "size": 710,
+      "sha256": "e50a4fdb9c4b04e13713f10172b332e645e9ebdeb7856a31a497ee6e8bb7c088"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reconciliation/audit.md",
+      "size": 2996,
+      "sha256": "906cce8f69d1a32ce888a71befedce111458c18587e2d62bf2f6ea15f8a5249a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reconciliation/file-map.md",
+      "size": 4381,
+      "sha256": "bcc9244eae52a7bfb89375fd0ff9f5f9e9ec9aecbd69158e49867109934bb66a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reconciliation/implementation-addendum.md",
+      "size": 3298,
+      "sha256": "3f7aa43015c988c29bb430cb58ce54de00ea6b2d868d29095ba9a5bf06da0011"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reconciliation/validation.md",
+      "size": 588,
+      "sha256": "adbf7e2a5cbb655f49e7e48c7c374287680631d61e7bb383d73e447b16583cfc"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/AGENTS.md",
+      "size": 5849,
+      "sha256": "9102f6148364787e2990e580d4e1fef335e3ea892117fc6eb6d5127a2eb50c03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/MANIFEST.sha256",
+      "size": 4203,
+      "sha256": "5a0f8af81aacd547e8cec851a64e5c3eec64a539fe8e6c3fb62776c21a61d4f4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/README.md",
+      "size": 4250,
+      "sha256": "e83808ff2b2bd7c36f1c3564fe833e5e57c914f4a9e5c251dc8d6ec83d143b7f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/anti-ai-design/SKILL.md",
+      "size": 1701,
+      "sha256": "216066e110e608cbebdbe0799ef35f6c17c76cd388a23c5beb72b156dab145d4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/design-direction/SKILL.md",
+      "size": 1104,
+      "sha256": "6f42b42861725e49de937fc1fe6b4b666ce227a5ad8b1befd919a2c4dc5d5422"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/design-intake/SKILL.md",
+      "size": 966,
+      "sha256": "658df044e015d1ecaedef470db58e09162df8e3787625be51814135d1bbf0a03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/design-research/SKILL.md",
+      "size": 1470,
+      "sha256": "a15b5241413e5bcd726fc4fba1cdfabf958f6a2f2ef64ccd97ea574426c797a9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/design-review/SKILL.md",
+      "size": 924,
+      "sha256": "e8bb7c486d6efdce3d06a798cdef8f6aa42fc72cfb1c7174784a7f4496543076"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/design-to-code/SKILL.md",
+      "size": 1236,
+      "sha256": "dca2dbcee98565d40c05ec20847d7a9f07d4d9bfaa9fe2b10d8d31f002d9a6dc"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/handoff/SKILL.md",
+      "size": 974,
+      "sha256": "a20dd0bf51989a9e6eeabb503f69ec41f15338fe958b3d8b6fb004b079f55b3a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/penpot-authoring/SKILL.md",
+      "size": 1301,
+      "sha256": "a30d4d141da14488a0ef587d1c8ca8113e2f90ad36480438f9d5c47f600693f0"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/penpot-review-loop/SKILL.md",
+      "size": 880,
+      "sha256": "8ad34e1448cfb08c72c31d3faabe422fbd65ef3a01f6ae4680928da69524b682"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/agents/skills/screenshot-analysis/SKILL.md",
+      "size": 1205,
+      "sha256": "c04e47ae309b7399a3034a0321f387793404c5284a0aac2191b29ab29ec670c5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/database/migrations/001_initial.sql",
+      "size": 9456,
+      "sha256": "502d8ddb66089b7d577e6f7646395a918574686b63b62fc9fdfcc3081258d24f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/database/migrations/002_engine_penpot_agent_extensions.sql",
+      "size": 6399,
+      "sha256": "ca3ce082741d38a496efe72db2c7a26f777b307de3fe9a0ac3f02406d9dee151"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/AGENT-INTEGRATION.md",
+      "size": 3659,
+      "sha256": "9ebe3831fd96e2dc1b122da18b759ce8d1e2921c8024a6c0d3fcdf5e2dca203b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/API-CONTRACTS.md",
+      "size": 6410,
+      "sha256": "42b10ca5899f637eaa89ddbe3b9e37daadd55592f47c8916f76b914f8fede39c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/ARCHITECTURE.md",
+      "size": 6869,
+      "sha256": "a2755c598b845ae809edae7bad1064df1ec561920c626ffd45d1fc0a77c872d8"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/DATA-MODEL.md",
+      "size": 3341,
+      "sha256": "d956303b3932e9a9081180fda824f390c97e6d98221838716b8322210c8140b2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/DECISIONS.md",
+      "size": 3626,
+      "sha256": "8b27f91c2f2df4190358af4353a868a77d4d6bbbf5a1c96ad189c20fcd42347d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/ENGINE-SPEC.md",
+      "size": 11391,
+      "sha256": "d76d9878b9efd26334780e5417433af06167014c92e61b842226f4d709097329"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/IMPLEMENTATION-PLAN.md",
+      "size": 6540,
+      "sha256": "2a865558173e070d168cf3b64d12c9c539ee192a7467c5b458b7b8fcae4dce26"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/LEARNING-DATA-BOOTSTRAP.md",
+      "size": 10797,
+      "sha256": "8ca9cbc71260bfe9d5b833a4946bf7cf2a9545318b4803a43bddcc399ef064a6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/PENPOT-INTEGRATION.md",
+      "size": 9339,
+      "sha256": "2ccd20ec33c2952ba1d1e0554fa8e2d7b3a57de5c4e448bc7f01721cf9d39f29"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/PENPOT-WORKFLOW.md",
+      "size": 2771,
+      "sha256": "9e3b321442be58c8ccf8a50f79bff0307f890351a27cb93907c5a322b779360f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/PRD.md",
+      "size": 7237,
+      "sha256": "a17d1c28d56d7a5780b293e2ae1c2d58fb6b1fc12af7519d39f039b1d751f4b2"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/REFERENCE-RESEARCH.md",
+      "size": 3942,
+      "sha256": "f2147b0cee37253837034a14eee675fb17ae4d6a8645dd2e93e6a0f11d3c78e9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/SOURCE-POLICY.md",
+      "size": 6642,
+      "sha256": "ec131698aa385c65139692eee7a76305eb875616f082617e86cb5f95b87141d6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/SYSTEM-BOUNDARIES.md",
+      "size": 4517,
+      "sha256": "e66b5f863c26ac06500ca3d04d09f3571cf874891cf415b7fdedb1916fd0da03"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/TECH-STACK-DECISION.md",
+      "size": 12345,
+      "sha256": "048d317e723f9518abceb0142479bf7c52720a8422d9f767b3a3cc3bf31a28af"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/TEST-PLAN.md",
+      "size": 2725,
+      "sha256": "49faecc0e77faac4b26ce0a18b52cc46ec0c9339b5103220f7c3a11717e19273"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/docs/VISION.md",
+      "size": 4986,
+      "sha256": "901b9142092704ff3cad72cab145b0d7bd6a541e140657a3aa0d4ea0705ee432"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/examples/di-bundle-example.json",
+      "size": 1165,
+      "sha256": "10eb5ad4fe1288c11df4ceae3ea143e8760a57bdc0837a0c8292cf7330af5c5e"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/examples/learning-pack-manifest.example.json",
+      "size": 2104,
+      "sha256": "613fa944d0c842612838797a5551b7518e51c96d1a7df6ab7f307e49c14da3ff"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/analysis-observation.schema.json",
+      "size": 1672,
+      "sha256": "cf6d1bfcd646d7141c90404926637c017e970308cf5b829cd5345a342056410b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/design-brief.schema.json",
+      "size": 1468,
+      "sha256": "dbca29f73f5d2ed86092bef73181a7ba88050a3c6a081c03f59cc7a998979316"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/di-bundle.schema.json",
+      "size": 7924,
+      "sha256": "b98e7c75a2ab6e1333e052342a738254afaa08e07468813a7cf9f19bee8f898c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/evidence.schema.json",
+      "size": 1789,
+      "sha256": "5005eb1785516579538b9602efc9adcfd1ba8efe9582cd65c7257c8a35eb2930"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/flow.schema.json",
+      "size": 1979,
+      "sha256": "3fa358d057243eb7195e84fd0b579d41094dc3d8d99102b90cd7967cf5a2e27d"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/motion.schema.json",
+      "size": 1767,
+      "sha256": "3ab108875c4ffb5607f4d0078ba1ef64fef4089f237956a4768f7574cbaa9d6f"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/pattern.schema.json",
+      "size": 1569,
+      "sha256": "fe5ab87834d87150e1fe35a996f6169759fd0aafe393a9a1cd6b5ab34b84e0a3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/penpot-changeset.schema.json",
+      "size": 2394,
+      "sha256": "643911d4c1a224a474f5099a19a3998460cdb3d811fda917211a820ad5ccf364"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/screen.schema.json",
+      "size": 2428,
+      "sha256": "27d4e1d19005a2e7b94fdf73760ed134c8915909bd51a39a5da5357fbc019bb3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/source-policy.schema.json",
+      "size": 2006,
+      "sha256": "bbb325101cdb6b2d70f7134994b2f2f7e22e6d06c754e5c60133f05a2d7d7c94"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/reference/v4/schemas/style.schema.json",
+      "size": 1721,
+      "sha256": "f02b2f2b6ec67791b96ddaae0ca4fd830d1392058a7af5f263e8d77c200e0d13"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/roadmap/milestones.md",
+      "size": 617,
+      "sha256": "7298a0863120ef245b39ca93661eb372019e9ac87c62c9b8bc7d966201f301d9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/security/policy.md",
+      "size": 794,
+      "sha256": "c0e99b508eeeae7a022e9dd6f4f353fe9ee8477954315115c25f3f7051da32e6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/reference/v5.1/testing/strategy.md",
+      "size": 741,
+      "sha256": "ee943b5e8dca5a300de0b068d008af804757bbba626baad7b15b434e29b513b3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/requirements-tools.txt",
+      "size": 41,
+      "sha256": "204eaf7850fae25d0f69bb45ff04d5ceba566b6922fc08cd84b6de140bee77b9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/roadmap/milestones.md",
+      "size": 617,
+      "sha256": "7298a0863120ef245b39ca93661eb372019e9ac87c62c9b8bc7d966201f301d9"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/__pycache__/init-pi-loop-phase.cpython-313.pyc",
+      "size": 5770,
+      "sha256": "4014f47e140da5b6b232cb18cee03a5dc7d1ae322eff9704d850aea4c65de24c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/__pycache__/pi-loop-phase-check.cpython-313.pyc",
+      "size": 14442,
+      "sha256": "539da581f6da021e4e317ffefd0d758205be56d7fbc58eecd59aee4f0ab2fe86"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/__pycache__/validate_workspace_layout.cpython-313.pyc",
+      "size": 10256,
+      "sha256": "ece3cc6d09b4c6b90edf47f85cae445e6bf9c8c0b78dc263fc10fdbc41467e9b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/__pycache__/workspace_paths.cpython-313.pyc",
+      "size": 9118,
+      "sha256": "7ef58c2ff143016c0eed50a853983dcf06e162e9aa4aa7259ff5841cccf39a6c"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/cargo-ohm.sh",
+      "size": 3051,
+      "sha256": "77bf1131188f29376a94a7a456cf689ecba5819a0f6454825902b43a879383a3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/diw-python",
+      "size": 1867,
+      "sha256": "3d39ec0352e42a2d3858ef4d2377e92386a59ab028ad9244e46d8792fdbcbfe4"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/init-pi-loop-phase.py",
+      "size": 3716,
+      "sha256": "1741e53e8832dc3c36801acecc8a34ed8fcc2060252255ae56d4b0c0c517b436"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/pi-loop-phase-check.py",
+      "size": 9348,
+      "sha256": "4c43f37e4398d1f37912a4321caae69869283431a19fff62ac3e9817c2487c96"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/run-validation.sh",
+      "size": 590,
+      "sha256": "eaf8fcc9f7c323c9b82eec07192c19c174bb4423d233e1dc2af06991f5291c2a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/validate_migrations.py",
+      "size": 6015,
+      "sha256": "2321405663b4a91bbe929367ddf19e21e0538b4979a12c38b82dbac20e8a1bad"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/validate_quality_rules.py",
+      "size": 3176,
+      "sha256": "71887bbadd4c930507a7405c3dcf2bea1b0a10e8d24e455d1ce7bd03f852e8cd"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/validate_specs.py",
+      "size": 5050,
+      "sha256": "18caa89add269226415ec76eac3471838999b8985350c3ff9d86bba227a5f8b1"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/validate_workspace_layout.py",
+      "size": 6794,
+      "sha256": "cbc15d18ec12cf34132a817f463b4733d0bb8c3ceda2fb15040b9738e1ff62fa"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/scripts/workspace_paths.py",
+      "size": 6177,
+      "sha256": "94f612f9e49aebae7cdb872a280de4e1b289bd9d4aed06d9b5b3499a93b68405"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/security/authorization-matrix.md",
+      "size": 3431,
+      "sha256": "4c0154315b7bfd49171fb7849496259d6df9b12d196e408fe375df68b6e1bb71"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/security/policy.md",
+      "size": 794,
+      "sha256": "c0e99b508eeeae7a022e9dd6f4f353fe9ee8477954315115c25f3f7051da32e6"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/security/source-rights.md",
+      "size": 2949,
+      "sha256": "120520b830b7e6061d6249def154904caf6ad7185a3cc6602154039b6de4185a"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/testing/strategy.md",
+      "size": 741,
+      "sha256": "ee943b5e8dca5a300de0b068d008af804757bbba626baad7b15b434e29b513b3"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/ohm/README.md",
+      "size": 7039,
+      "sha256": "6b36cd1c004eade4be43b607df3271eba1c12e0ad8db6ce070b07f4f24df8ca5"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/GOAL.template.md",
+      "size": 2665,
+      "sha256": "c4071b440e32504ec3d0297facb54a436d3251b677f8c018fe1ac9d6f81b6e34"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/PHASE-0-REQUEST.md",
+      "size": 5636,
+      "sha256": "7df44031ab0328985d9b7b5e534f7381c71354bac7246daae70753e231011b37"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/PHASE-REQUEST.template.md",
+      "size": 3469,
+      "sha256": "5fc6fab81848a89c73fbd132acf9fdd8b2e26ae90a534c194a021a9d8774fb1b"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/README.md",
+      "size": 8412,
+      "sha256": "4d191a89cf4bbc99bfc06a9b83b9ef2f241aa9ba0cdc95293d8a1fed62842434"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/phase-0-result.template.json",
+      "size": 8824,
+      "sha256": "fabeec0eed8489b039bcaba816292ba78183a655b27affe54fceb7b6a1d03251"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/phase-result.schema.json",
+      "size": 4386,
+      "sha256": "0484388a5b56cd6aa2e784d9b5fc52077477f33e442095bb3c33451ce63f2fea"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/tooling/pi-loop-mode/runtime-state.md",
+      "size": 237,
+      "sha256": "cad48b86f28e7717150f840be0e167dc9c726998abc0241b44f6c8615e3fdc12"
+    },
+    {
+      "path": "docs/design-intelligence-workbench/workspace-layout.json",
+      "size": 328,
+      "sha256": "eb52827b312fe2d887b92c27c0e377f591fac74c58754b9939ed5d8e227beebd"
+    }
+  ],
+  "python_requirement": "Python >=3.10 via scripts/diw-python; Python 3.14.10 is not required",
+  "file_count": 381,
+  "workspace_layout_file": "docs/design-intelligence-workbench/workspace-layout.json",
+  "project_root_default": "."
+}

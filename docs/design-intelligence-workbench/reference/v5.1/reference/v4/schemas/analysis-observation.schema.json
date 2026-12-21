@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/analysis-observation.schema.json",
+  "title": "Analysis Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "observation_type",
+    "extraction_method",
+    "verification_status",
+    "confidence",
+    "payload"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "analysis_task_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "observation_type": {
+      "type": "string",
+      "enum": [
+        "ocr",
+        "screen_classification",
+        "layout_regions",
+        "component_roles",
+        "style_profile",
+        "motion_observation",
+        "flow_observation"
+      ]
+    },
+    "extraction_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "machine_extracted",
+        "human_verified",
+        "rejected"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  }
+}

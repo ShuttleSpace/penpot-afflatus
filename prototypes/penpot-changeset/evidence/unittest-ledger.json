@@ -1,0 +1,12 @@
+{
+  "cs-1:op-1": {
+    "request_hash": "f69058a7e94e4b51fc0102d2af9c0084ebb364d377a3882a295b31e724e4b357",
+    "status": "applied",
+    "result": {
+      "shape_id": "shape-2"
+    },
+    "changeset_id": "cs-1",
+    "op_id": "op-1",
+    "updated_at": "2026-12-20T14:29:41Z"
+  }
+}

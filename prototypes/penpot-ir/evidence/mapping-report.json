@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "ir_id": "diw-mobile-sample",
+  "applied_at": "2026-12-20T14:41:35Z",
+  "pages": [
+    {
+      "name": "Onboarding",
+      "created": true
+    },
+    {
+      "name": "Home",
+      "created": true
+    },
+    {
+      "name": "Profile",
+      "created": true
+    },
+    {
+      "name": "DIW Mobile Sample Components",
+      "created": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "scr-welcome",
+      "name": "Welcome",
+      "page": "Onboarding",
+      "boardId": "75d9fab4-cc5d-80b2-8009-203dc11d4204",
+      "nodeIds": [
+        {
+          "id": "scr-welcome",
+          "type": "board",
+          "name": "Welcome"
+        },
+        {
+          "id": "w-kicker",
+          "type": "text",
+          "name": "Kicker"
+        },
+        {
+          "id": "w-title",
+          "type": "text",
+          "name": "Title"
+        },
+        {
+          "id": "w-sub",
+          "type": "text",
+          "name": "Subtitle"
+        },
+        {
+          "id": "w-hero",
+          "type": "rectangle",
+          "name": "Hero panel"
+        },
+        {
+          "id": "w-primary",
+          "type": "board",
+          "name": "Primary CTA"
+        }
+      ],
+      "created": [
+        "screen",
+        "w-kicker",
+        "w-title",
+        "w-sub",
+        "w-hero",
+        "w-primary"
+      ]
+    },
+    {
+      "id": "scr-permissions",
+      "name": "Permissions",
+      "page": "Onboarding",
+      "boardId": "75d9fab4-cc5d-80b2-8009-203dc133a895",
+      "nodeIds": [
+        {
+          "id": "scr-permissions",
+          "type": "board",
+          "name": "Permissions"
+        },
+        {
+          "id": "p-title",
+          "type": "text",
+          "name": "Title"
+        },
+        {
+          "id": "p-card",
+          "type": "board",
+          "name": "Info card"
+        },
+        {
+          "id": "p-note",
+          "type": "text",
+          "name": "Note"
+        }
+      ],
+      "created": [
+        "screen",
+        "p-title",
+        "p-card",
+        "p-note"
+      ]
+    },
+    {
+      "id": "scr-home",
+      "name": "Home",
+      "page": "Home",
+      "boardId": "75d9fab4-cc5d-80b2-8009-203dc1480c95",
+      "nodeIds": [
+        {
+          "id": "scr-home",
+          "type": "board",
+          "name": "Home"
+        },
+        {
+          "id": "h-title",
+          "type": "text",
+          "name": "Title"
+        },
+        {
+          "id": "h-card-a",
+          "type": "board",
+          "name": "Project card A"
+        },
+        {
+          "id": "h-card-b",
+          "type": "board",
+          "name": "Project card B"
+        },
+        {
+          "id": "h-cta",
+          "type": "board",
+          "name": "New project CTA"
+        }
+      ],
+      "created": [
+        "screen",
+        "h-title",
+        "h-card-a",
+        "h-card-b",
+        "h-cta"
+      ]
+    },
+    {
+      "id": "scr-empty",
+      "name": "Empty state",
+      "page": "Home",
+      "boardId": "75d9fab4-cc5d-80b2-8009-203dc1591279",
+      "nodeIds": [
+        {
+          "id": "scr-empty",
+          "type": "board",
+          "name": "Empty state"
+        },
+        {
+          "id": "e-title",
+          "type": "text",
+          "name": "Title"
+        },
+        {
+          "id": "e-cta",
+          "type": "board",
+          "name": "Create CTA"
+        }
+      ],
+      "created": [
+        "screen",
+        "e-title",
+        "e-cta"
+      ]
+    },
+    {
+      "id": "scr-profile",
+      "name": "Profile",
+      "page": "Profile",
+      "boardId": "75d9fab4-cc5d-80b2-8009-203dc16a72c4",
+      "nodeIds": [
+        {
+          "id": "scr-profile",
+          "type": "board",
+          "name": "Profile"
+        },
+        {
+          "id": "pr-title",
+          "type": "text",
+          "name": "Title"
+        },
+        {
+          "id": "pr-avatar",
+          "type": "rectangle",
+          "name": "Avatar placeholder"
+        },
+        {
+          "id": "pr-name",
+          "type": "text",
+          "name": "Name"
+        },
+        {
+          "id": "pr-danger",
+          "type": "board",
+          "name": "Danger action"
+        }
+      ],
+      "created": [
+        "screen",
+        "pr-title",
+        "pr-avatar",
+        "pr-name",
+        "pr-danger"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp-button-primary",
+      "name": "Button Primary",
+      "path": "DIW",
+      "componentId": "75d9fab4-cc5d-80b2-8009-203dc0fefb90"
+    },
+    {
+      "id": "cmp-card",
+      "name": "Card",
+      "path": "DIW",
+      "componentId": "75d9fab4-cc5d-80b2-8009-203dc1108be0"
+    }
+  ],
+  "tokens": {
+    "setName": "DIW Sample tokens",
+    "setId": "75d9fab4-cc5d-80b2-8009-203dc0ddebc2",
+    "names": [
+      "color.bg",
+      "color.danger",
+      "color.muted",
+      "color.primary",
+      "color.surface",
+      "color.text",
+      "radius.sm",
+      "space.md"
+    ],
+    "values": {
+      "color.bg": "#0F1115",
+      "color.surface": "#1B2028",
+      "color.text": "#F2F4F7",
+      "color.muted": "#9AA4B2",
+      "color.primary": "#3366FF",
+      "color.danger": "#FF5733",
+      "space.md": "16",
+      "radius.sm": "8"
+    }
+  },
+  "interactions": {
+    "total": 2,
+    "newlyWired": 2
+  },
+  "conflicts": [],
+  "unmapped": [],
+  "losses": [
+    {
+      "capability": "token-to-shape binding",
+      "detail": "P0-03 found applyToShapes('fill') readback unverified; mapper resolves token values and writes concrete fill colors, so edits to token values do not propagate automatically."
+    },
+    {
+      "capability": "font weight",
+      "detail": "P0-03 found fontWeight='600' readback 400; mapper uses default weight and sets fontFamily/Inter + fontSize only."
+    },
+    {
+      "capability": "rich text",
+      "detail": "text nodes map to single-style editable text; multi-span rich text is not modelled in IR 0.1."
+    },
+    {
+      "capability": "component variants",
+      "detail": "IR 0.1 components have a single definition + instance label override; variant sets are not modelled."
+    },
+    {
+      "capability": "prototype triggers",
+      "detail": "mapper wires click/navigate-to interactions present in the sample; other trigger types exist in Penpot but are not emitted by this sample."
+    },
+    {
+      "capability": "cross-page interactions",
+      "detail": "Penpot 2.18.7 plugin addInteraction with a destination board on another page serialized destination id as empty in readback; sample interactions target boards on the same page. Cross-page navigation remains an open platform limitation."
+    }
+  ],
+  "createdPages": [
+    "Onboarding",
+    "Home",
+    "Profile",
+    "DIW Mobile Sample Components"
+  ]
+}

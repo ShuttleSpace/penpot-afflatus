@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/style-profile.schema.json",
+  "title": "StyleProfileDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "tone_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "maxItems": 100
+    },
+    "visual_attributes": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "do_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "avoid_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "is_primary_direction": {
+      "type": "boolean"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "maxItems": 500
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "deprecated"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "platform",
+    "tone_keywords",
+    "visual_attributes",
+    "do_rules",
+    "avoid_rules",
+    "is_primary_direction",
+    "evidence_refs",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "x-contract-version": "1.0.0"
+}

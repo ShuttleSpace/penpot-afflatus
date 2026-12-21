@@ -1,0 +1,698 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/design-ir/node.schema.json",
+  "title": "DesignIrNodeDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "kind": {
+      "enum": [
+        "frame",
+        "group",
+        "rectangle",
+        "ellipse",
+        "path",
+        "text",
+        "image",
+        "component_instance",
+        "slot"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "geometry": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/geometrydto.schema.json",
+      "title": "GeometryDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rotation_deg": {
+          "type": "number",
+          "minimum": -36000,
+          "maximum": 36000
+        },
+        "clip_content": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "layout": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/layoutdto.schema.json",
+      "title": "LayoutDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "absolute",
+            "stack",
+            "grid"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "padding": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "align": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch",
+            "baseline"
+          ]
+        },
+        "distribution": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "space_between",
+            "space_around",
+            "space_evenly"
+          ]
+        },
+        "wrap": {
+          "type": "boolean"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "sizing": {
+          "enum": [
+            "fixed",
+            "hug",
+            "fill"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,80}\\)|hsla?\\([^)]{1,80}\\))$"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "token_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "token_ref"
+              ]
+            }
+          ]
+        },
+        "stroke": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "paint": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,80}\\)|hsla?\\([^)]{1,80}\\))$"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "token_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "token_ref"
+                  ]
+                }
+              ]
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "align": {
+              "enum": [
+                "inside",
+                "center",
+                "outside"
+              ]
+            }
+          },
+          "required": [
+            "paint"
+          ]
+        },
+        "radius": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "token_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "token_ref"
+              ]
+            }
+          ]
+        },
+        "shadow": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "blur": {
+                "type": "number",
+                "minimum": 0
+              },
+              "spread": {
+                "type": "number"
+              },
+              "color": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,80}\\)|hsla?\\([^)]{1,80}\\))$"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "token_ref": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "token_ref"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "blur",
+              "spread",
+              "color"
+            ]
+          },
+          "maxItems": 20
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "font_family": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "font_size": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "font_weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            },
+            "line_height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "letter_spacing": {
+              "type": "number"
+            },
+            "text_align": {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify"
+              ]
+            },
+            "decoration": {
+              "enum": [
+                "none",
+                "underline",
+                "line_through"
+              ]
+            }
+          },
+          "required": [
+            "font_family",
+            "font_size"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "blur",
+                  "backdrop_blur"
+                ]
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "radius"
+            ]
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "text_content": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 20000
+    },
+    "asset_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "component_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "component_properties": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accessibility": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/accessibilitydto.schema.json",
+      "title": "AccessibilityDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "decorative": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "x-contract-version": "1.0.0"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.design-intelligence.local/v1/nodestatedto.schema.json",
+        "title": "NodeStateDto",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "style_overrides": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "x-contract-version": "1.0.0"
+      },
+      "maxItems": 100
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://schemas.design-intelligence.local/v1/interactiondto.schema.json",
+        "title": "InteractionDto",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "interaction_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "trigger": {
+            "enum": [
+              "tap",
+              "long_press",
+              "hover",
+              "focus",
+              "submit",
+              "dismiss",
+              "system_event"
+            ]
+          },
+          "action": {
+            "enum": [
+              "navigate",
+              "set_state",
+              "toggle",
+              "open_overlay",
+              "close_overlay",
+              "submit",
+              "scroll_to",
+              "select",
+              "custom_typed"
+            ]
+          },
+          "target_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_node_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guard": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "maxItems": 12
+          },
+          "motion_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "interaction_id",
+          "trigger",
+          "action"
+        ],
+        "x-contract-version": "1.0.0"
+      },
+      "maxItems": 100
+    },
+    "motion": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "motion_type": {
+          "enum": [
+            "none",
+            "fade",
+            "slide",
+            "scale",
+            "shared_element",
+            "spring",
+            "custom_typed"
+          ]
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "easing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reduced_motion_behavior": {
+          "enum": [
+            "respect_system",
+            "disable",
+            "simplify"
+          ]
+        },
+        "evidence_status": {
+          "enum": [
+            "observed",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "motion_type",
+        "evidence_status"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/provenancedto.schema.json",
+      "title": "ProvenanceDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "maxItems": 500
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "maxItems": 200
+        },
+        "policy_snapshot_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "maxItems": 200
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "verification_status": {
+          "enum": [
+            "unverified",
+            "machine_extracted",
+            "human_verified",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "evidence_refs",
+        "decision_refs",
+        "policy_snapshot_refs",
+        "verification_status"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.design-intelligence.local/v1/design-ir/node.schema.json"
+      },
+      "maxItems": 5000
+    }
+  },
+  "required": [
+    "node_id",
+    "kind",
+    "name",
+    "geometry",
+    "children"
+  ],
+  "x-contract-version": "1.0.0"
+}

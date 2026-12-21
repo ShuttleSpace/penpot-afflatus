@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "phase": 3,
+  "state": "passed",
+  "updated_at": "2026-12-21T03:16:31.926795+00:00",
+  "tasks": [
+    {
+      "task_id": "P3-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "provider contract tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+        },
+        {
+          "name": "timeout/cancel integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+        },
+        {
+          "name": "no-key fallback test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-01-tests.log"
+      ],
+      "notes": "Provider contract, timeout/cancel/retry and no-key explicit failure implemented with local deterministic providers and tested."
+    },
+    {
+      "task_id": "P3-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "schema validation",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+        },
+        {
+          "name": "coordinate roundtrip tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+        },
+        {
+          "name": "region cycle test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+        },
+        {
+          "name": "verify append-only test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-02-tests.log"
+      ],
+      "notes": "Observation/region validation, coordinate roundtrip, cycle/depth checks and human append-only verification implemented and tested."
+    },
+    {
+      "task_id": "P3-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "policy filtering tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+        },
+        {
+          "name": "ranking fixtures",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+        },
+        {
+          "name": "vector rights denial test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+        },
+        {
+          "name": "revocation index invalidation",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-03-tests.log"
+      ],
+      "notes": "Unified retrieval with rights-gated FTS/vectors, cursor pagination, limitations and rebuild idempotence implemented and tested."
+    },
+    {
+      "task_id": "P3-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "research workflow integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+        },
+        {
+          "name": "lock revocation test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+        },
+        {
+          "name": "UI board persistence",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-3/p3-04-tests.log"
+      ],
+      "notes": "Research run resume, reference lock/revocation, case comparison with evidence gaps and SQLite reopen persistence implemented and tested."
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-3/PHASE-REPORT.md"
+}

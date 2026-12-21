@@ -1,0 +1,60 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling di-domain v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/domain)
+   Compiling di-vision v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/vision)
+   Compiling di-application v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/application)
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `set`
+   --> crates/application/src/phase4.rs:203:13
+    |
+203 |         let set = self
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_set`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling di-jobs v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/jobs)
+   Compiling di-storage v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/storage)
+warning: `di-application` (lib) generated 2 warnings (run `cargo fix --lib -p di-application` to apply 2 suggestions)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.22s
+     Running tests/jobs.rs (target/debug/build/di-jobs/daeb3dc263dd1a5a/out/jobs-daeb3dc263dd1a5a)
+
+running 5 tests
+test dag_cycle_rejection_and_unique_task_and_idempotency_keys ... ok
+test cancel_race_and_task_lease_ownership ... ok
+test dag_dependencies_and_bounded_retry_with_backoff ... ok
+test outbox_delivery_is_at_least_once_with_inbox_deduplication ... ok
+test restart_recovers_expired_lease_and_enforces_bounded_attempts ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+

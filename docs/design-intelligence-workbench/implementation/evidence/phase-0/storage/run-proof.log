@@ -1,0 +1,10 @@
+test_asset_integrity_and_fk (__main__.T.test_asset_integrity_and_fk) ... ok
+test_backup_restore_and_integrity (__main__.T.test_backup_restore_and_integrity) ... ok
+test_concurrent_writer (__main__.T.test_concurrent_writer) ... ok
+test_crash_injection (__main__.T.test_crash_injection) ... ok
+test_revocation_locates_derived_data (__main__.T.test_revocation_locates_derived_data) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.265s
+
+OK

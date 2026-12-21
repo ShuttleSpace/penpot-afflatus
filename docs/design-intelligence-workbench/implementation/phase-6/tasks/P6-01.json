@@ -1,0 +1,35 @@
+{
+  "phase": 6,
+  "task_id": "P6-01",
+  "title": "Design Handoff manifest and artifact pack",
+  "objective": "实现由批准基线导出的版本化 Bundle、组件契约、资源、Token、页面/交互与限制。",
+  "dependencies": [
+    "P5-05",
+    "P1-05"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/handoff/**",
+    "docs/design-intelligence-workbench/contracts/schemas/handoff-manifest.schema.json",
+    "{{PROJECT_ROOT}}/tests/handoff/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "Manifest 列出版本、hash、平台、组件、tokens、assets、evidence、限制",
+    "每项资源在导出时复查 rights",
+    "原型/交互未支持项显式标明",
+    "同版本内容 hash 不可变，重导出产生新版本"
+  ],
+  "required_tests": [
+    "manifest schema tests",
+    "rights export tests",
+    "artifact integrity tests",
+    "bundle roundtrip"
+  ],
+  "rollback": "保留旧 handoff，撤销外部资源引用或重建新版本。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

@@ -1,0 +1,34 @@
+{
+  "phase": 0,
+  "task_id": "P0-05",
+  "title": "Design IR to Penpot editable mapping proof",
+  "objective": "以一组多页面移动端样例验证 IR 到真实 Penpot 可编辑层级映射并记录不支持项。",
+  "dependencies": [
+    "P0-03",
+    "P0-04"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/design-ir/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "至少 3 页面、token、组件实例、状态/交互样例",
+    "输出可编辑节点而非整页位图替代",
+    "节点/组件/布局映射可读回",
+    "视觉差异、缺失能力与损耗有报告",
+    "生成/更新均不覆盖未标记 engine_managed 的用户节点"
+  ],
+  "required_tests": [
+    "IR schema validation",
+    "real Penpot roundtrip test",
+    "render comparison checklist"
+  ],
+  "rollback": "仅删除专用测试项目；IR 样例保留。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

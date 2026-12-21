@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Resource not found",
+    "retryable": false,
+    "details": {
+      "resource_type": "screen"
+    }
+  },
+  "meta": {
+    "request_id": "req-demo-001",
+    "api_version": "v1",
+    "warnings": []
+  }
+}

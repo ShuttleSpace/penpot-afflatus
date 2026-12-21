@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/design-ir/design-ir.schema.json",
+  "title": "DesignIrDocumentDto",
+  "type": "object",
+  "additionalProperties": false,
+  "x-contract-version": "1.0.0",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "unit": {
+      "const": "logical_px"
+    },
+    "platform_targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "maxItems": 12
+    },
+    "canvas": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/canvasdto.schema.json",
+      "title": "CanvasDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference_viewport": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$id": "https://schemas.design-intelligence.local/v1/viewportdto.schema.json",
+          "title": "ViewportDto",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "device_scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "x-contract-version": "1.0.0"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "reference_viewport"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.design-intelligence.local/v1/design-ir/token.schema.json"
+      },
+      "maxItems": 2000
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.design-intelligence.local/v1/design-ir/component.schema.json"
+      },
+      "maxItems": 500
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.design-intelligence.local/v1/design-ir/page.schema.json"
+      },
+      "maxItems": 200
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "maxItems": 2000
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "maxItems": 1000
+    },
+    "source_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "maxItems": 2000
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "approved",
+        "superseded",
+        "rejected"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "document_id",
+    "project_id",
+    "version",
+    "title",
+    "unit",
+    "platform_targets",
+    "canvas",
+    "tokens",
+    "components",
+    "pages",
+    "evidence_refs",
+    "decision_refs",
+    "source_provenance",
+    "created_at",
+    "created_by",
+    "status"
+  ]
+}

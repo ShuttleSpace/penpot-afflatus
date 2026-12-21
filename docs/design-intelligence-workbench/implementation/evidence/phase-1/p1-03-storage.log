@@ -1,0 +1,36 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1164:5
+     |
+1158 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1164 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1920:8
+     |
+1919 | impl SqliteStore {
+     | ---------------- method in this implementation
+1920 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+   Compiling di-storage v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/storage.rs (target/debug/build/di-storage/22cc82734cb5145d/out/storage-22cc82734cb5145d)
+
+running 7 tests
+test changed_migration_is_rejected_by_checksum ... ok
+test foreign_keys_and_asset_digest_uniqueness_are_enforced ... ok
+test v4_fixture_upgrades_through_003_and_004_with_legacy_lineage ... ok
+test fresh_migration_test ... ok
+test failed_migration_rolls_back_atomically ... ok
+test rights_lineage_intersection_and_revocation_are_atomic ... ok
+test single_writer_lock_backup_and_restore ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+

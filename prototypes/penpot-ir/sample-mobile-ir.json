@@ -1,0 +1,359 @@
+{
+  "ir_version": "0.1",
+  "id": "diw-mobile-sample",
+  "name": "DIW Mobile Sample",
+  "tokens": [
+    {
+      "name": "color.bg",
+      "type": "color",
+      "value": "#0F1115"
+    },
+    {
+      "name": "color.surface",
+      "type": "color",
+      "value": "#1B2028"
+    },
+    {
+      "name": "color.text",
+      "type": "color",
+      "value": "#F2F4F7"
+    },
+    {
+      "name": "color.muted",
+      "type": "color",
+      "value": "#9AA4B2"
+    },
+    {
+      "name": "color.primary",
+      "type": "color",
+      "value": "#3366FF"
+    },
+    {
+      "name": "color.danger",
+      "type": "color",
+      "value": "#FF5733"
+    },
+    {
+      "name": "space.md",
+      "type": "dimension",
+      "value": "16"
+    },
+    {
+      "name": "radius.sm",
+      "type": "dimension",
+      "value": "8"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp-button-primary",
+      "name": "Button Primary",
+      "width": 342,
+      "height": 48,
+      "nodes": [
+        {
+          "id": "cmp-bg",
+          "type": "rect",
+          "name": "Surface",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 48,
+          "fill": "color.primary"
+        },
+        {
+          "id": "cmp-label",
+          "type": "text",
+          "name": "Label",
+          "x": 24,
+          "y": 12,
+          "text": "Continue",
+          "fontSize": 16,
+          "fill": "color.text"
+        }
+      ]
+    },
+    {
+      "id": "cmp-card",
+      "name": "Card",
+      "width": 342,
+      "height": 120,
+      "nodes": [
+        {
+          "id": "cmp-card-bg",
+          "type": "rect",
+          "name": "Surface",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 120,
+          "fill": "color.surface"
+        },
+        {
+          "id": "cmp-card-accent",
+          "type": "rect",
+          "name": "Accent",
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 120,
+          "fill": "color.primary"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-onboarding",
+      "name": "Onboarding",
+      "screens": [
+        {
+          "id": "scr-welcome",
+          "name": "Welcome",
+          "width": 390,
+          "height": 844,
+          "fill": "color.bg",
+          "nodes": [
+            {
+              "id": "w-kicker",
+              "type": "text",
+              "name": "Kicker",
+              "x": 24,
+              "y": 96,
+              "text": "DESIGN INTELLIGENCE",
+              "fontSize": 12,
+              "fill": "color.muted"
+            },
+            {
+              "id": "w-title",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 128,
+              "text": "Design with intent",
+              "fontSize": 28,
+              "fill": "color.text"
+            },
+            {
+              "id": "w-sub",
+              "type": "text",
+              "name": "Subtitle",
+              "x": 24,
+              "y": 176,
+              "text": "Translate design tokens into editable Penpot files.",
+              "fontSize": 14,
+              "fill": "color.muted"
+            },
+            {
+              "id": "w-hero",
+              "type": "rect",
+              "name": "Hero panel",
+              "x": 24,
+              "y": 248,
+              "width": 342,
+              "height": 280,
+              "fill": "color.surface"
+            },
+            {
+              "id": "w-primary",
+              "type": "instance",
+              "name": "Primary CTA",
+              "x": 24,
+              "y": 740,
+              "component": "cmp-button-primary",
+              "label": "Get started"
+            }
+          ],
+          "interactions": [
+            {
+              "node": "w-primary",
+              "trigger": "click",
+              "action": "navigate-to",
+              "target": "scr-permissions"
+            }
+          ]
+        },
+        {
+          "id": "scr-permissions",
+          "name": "Permissions",
+          "width": 390,
+          "height": 844,
+          "fill": "color.bg",
+          "nodes": [
+            {
+              "id": "p-title",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 128,
+              "text": "Allow library access",
+              "fontSize": 24,
+              "fill": "color.text"
+            },
+            {
+              "id": "p-card",
+              "type": "instance",
+              "name": "Info card",
+              "x": 24,
+              "y": 200,
+              "component": "cmp-card"
+            },
+            {
+              "id": "p-note",
+              "type": "text",
+              "name": "Note",
+              "x": 24,
+              "y": 344,
+              "text": "You can revoke access at any time.",
+              "fontSize": 14,
+              "fill": "color.muted"
+            }
+          ],
+          "interactions": []
+        }
+      ]
+    },
+    {
+      "id": "page-home",
+      "name": "Home",
+      "screens": [
+        {
+          "id": "scr-home",
+          "name": "Home",
+          "width": 390,
+          "height": 844,
+          "fill": "color.bg",
+          "nodes": [
+            {
+              "id": "h-title",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 72,
+              "text": "Your projects",
+              "fontSize": 24,
+              "fill": "color.text"
+            },
+            {
+              "id": "h-card-a",
+              "type": "instance",
+              "name": "Project card A",
+              "x": 24,
+              "y": 128,
+              "component": "cmp-card"
+            },
+            {
+              "id": "h-card-b",
+              "type": "instance",
+              "name": "Project card B",
+              "x": 24,
+              "y": 268,
+              "component": "cmp-card"
+            },
+            {
+              "id": "h-cta",
+              "type": "instance",
+              "name": "New project CTA",
+              "x": 24,
+              "y": 740,
+              "component": "cmp-button-primary",
+              "label": "New project"
+            }
+          ],
+          "interactions": [
+            {
+              "node": "h-cta",
+              "trigger": "click",
+              "action": "navigate-to",
+              "target": "scr-empty"
+            }
+          ]
+        },
+        {
+          "id": "scr-empty",
+          "name": "Empty state",
+          "width": 390,
+          "height": 844,
+          "fill": "color.bg",
+          "nodes": [
+            {
+              "id": "e-title",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 300,
+              "text": "No projects yet",
+              "fontSize": 20,
+              "fill": "color.text"
+            },
+            {
+              "id": "e-cta",
+              "type": "instance",
+              "name": "Create CTA",
+              "x": 24,
+              "y": 740,
+              "component": "cmp-button-primary",
+              "label": "Create project"
+            }
+          ],
+          "interactions": []
+        }
+      ]
+    },
+    {
+      "id": "page-profile",
+      "name": "Profile",
+      "screens": [
+        {
+          "id": "scr-profile",
+          "name": "Profile",
+          "width": 390,
+          "height": 844,
+          "fill": "color.bg",
+          "nodes": [
+            {
+              "id": "pr-title",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 72,
+              "text": "Profile",
+              "fontSize": 24,
+              "fill": "color.text"
+            },
+            {
+              "id": "pr-avatar",
+              "type": "rect",
+              "name": "Avatar placeholder",
+              "x": 24,
+              "y": 128,
+              "width": 72,
+              "height": 72,
+              "fill": "color.primary"
+            },
+            {
+              "id": "pr-name",
+              "type": "text",
+              "name": "Name",
+              "x": 120,
+              "y": 144,
+              "text": "DIW Designer",
+              "fontSize": 16,
+              "fill": "color.text"
+            },
+            {
+              "id": "pr-danger",
+              "type": "instance",
+              "name": "Danger action",
+              "x": 24,
+              "y": 740,
+              "component": "cmp-button-primary",
+              "label": "Sign out"
+            }
+          ],
+          "interactions": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_id": "design-to-code",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Translate approved Handoff into a coding plan and implementation feedback.",
+  "inputs": [
+    "handoff_ref",
+    "repository_context_ref",
+    "platform_targets"
+  ],
+  "outputs": [
+    "implementation_plan",
+    "component_mapping",
+    "gaps",
+    "test_plan",
+    "verification_report"
+  ],
+  "capability_allowlist": [
+    "handoff.read",
+    "design_baseline.read",
+    "component_contract.read",
+    "asset.read"
+  ],
+  "mutating_tools": [],
+  "human_approval": "Coding Agent owns repository edits; must not mutate Penpot or approved baseline.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

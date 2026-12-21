@@ -1,0 +1,96 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `set`
+   --> crates/application/src/phase4.rs:203:13
+    |
+203 |         let set = self
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_set`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 2 warnings (run `cargo fix --lib -p di-application` to apply 2 suggestions)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/lib.rs:57:4
+   |
+57 | fn parse_dt(v: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/phase3.rs:18:4
+   |
+18 | fn parse_dt(value: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+
+warning: function `escape_like` is never used
+   --> crates/retrieval/src/phase3.rs:488:4
+    |
+488 | fn escape_like(value: &str) -> String {
+    |    ^^^^^^^^^^^
+
+warning: `di-retrieval` (lib) generated 3 warnings
+warning: unused import: `ImportStatus`
+ --> apps/workbench/src/phase2.rs:3:69
+  |
+3 |     ImportBatch, ImportDisposition, ImportFileInput, ImportService, ImportStatus, KnowledgeService,
+  |                                                                     ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (lib) generated 1 warning (run `cargo fix --lib -p di-workbench` to apply 1 suggestion)
+   Compiling di-workbench v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/apps/workbench)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.54s
+     Running tests/phase2.rs (target/debug/build/di-workbench/e7727f1b943568e6/out/phase2-e7727f1b943568e6)
+
+running 15 tests
+test api_error_serializes_contract_fields ... ok
+test fts_policy_filtering_tests ... ok
+test search_relevance_fixture ... ok
+test ui_cancellation_restore_tests ... ok
+test brief_version_conflict ... ok
+test quarantine_policy_tests ... ok
+test pagination_stable_cursor_tests ... ok
+test project_use_case_integration ... ok
+test api_contract_tests ... ok
+test import_manifest_tests ... ok
+test entity_lifecycle_tests ... ok
+test crud_integration ... ok
+test zip_safety_tests ... ok
+test verification_separation_tests ... ok
+samples=600 query_runs=40 median_ms=1.722 p95_ms=1.777 total_ms=69.2
+test large_dataset_benchmark ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.57s
+

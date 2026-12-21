@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/design-brief.schema.json",
+  "title": "Design Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_goal",
+    "target_users",
+    "primary_tasks",
+    "platforms",
+    "constraints",
+    "non_goals",
+    "open_questions"
+  ],
+  "properties": {
+    "product_goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_users": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_tasks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ios",
+          "android",
+          "web",
+          "desktop",
+          "harmonyos",
+          "cross_platform",
+          "unknown"
+        ]
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "non_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

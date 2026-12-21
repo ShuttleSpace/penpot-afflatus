@@ -1,0 +1,33 @@
+[package]
+name = "di-workbench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+desktop = []
+cli = []
+api = []
+mcp = []
+
+[dependencies]
+di-domain = { path = "../../crates/domain" }
+di-application = { path = "../../crates/application" }
+di-contracts = { path = "../../crates/contracts" }
+di-storage = { path = "../../crates/storage" }
+di-jobs = { path = "../../crates/jobs" }
+di-retrieval = { path = "../../crates/retrieval" }
+di-api = { path = "../../crates/api" }
+serde_json.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+rusqlite.workspace = true
+di-vision = { path = "../../crates/vision" }
+di-embedding = { path = "../../crates/embedding" }
+di-intelligence = { path = "../../crates/intelligence" }
+di-asset-store = { path = "../../crates/asset-store" }
+libc.workspace = true

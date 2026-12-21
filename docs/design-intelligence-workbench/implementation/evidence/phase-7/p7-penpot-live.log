@@ -1,0 +1,11 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running tests/p5_03_apply.rs (target/debug/build/di-penpot/e3f586e20f8c8b5a/out/p5_03_apply-e3f586e20f8c8b5a)
+
+running 1 test
+test real_read_back_visual_structural_tests has been running for over 60 seconds
+live apply ok: frame=live-frame-12545 rect=live-rect-12545 new_frame_png=9526d0d5d7a188fd0ff772163b015ee8577966d925a6bb7992b3f3b4b64b7ab1 unrelated_png_unchanged=true
+test real_read_back_visual_structural_tests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 70.22s
+

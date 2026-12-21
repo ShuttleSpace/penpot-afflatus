@@ -1,0 +1,116 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/source-policy.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "PolicyStatusDto": {
+      "enum": [
+        "pending_review",
+        "active",
+        "revoked",
+        "expired",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "SourceOriginDto": {
+      "enum": [
+        "user_owned",
+        "open_licensed",
+        "authorized_external",
+        "transient_external",
+        "unknown"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "Explicit per-operation permission vector. Every flag is required: missing flags are invalid.",
+  "properties": {
+    "can_analyze_transiently": {
+      "type": "boolean"
+    },
+    "can_cache": {
+      "type": "boolean"
+    },
+    "can_display": {
+      "type": "boolean"
+    },
+    "can_embed": {
+      "type": "boolean"
+    },
+    "can_export": {
+      "type": "boolean"
+    },
+    "can_index_text": {
+      "type": "boolean"
+    },
+    "can_persist_binary": {
+      "type": "boolean"
+    },
+    "can_store_derived_summary": {
+      "type": "boolean"
+    },
+    "can_store_metadata": {
+      "type": "boolean"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "origin": {
+      "$ref": "#/definitions/SourceOriginDto"
+    },
+    "policy_status": {
+      "$ref": "#/definitions/PolicyStatusDto"
+    },
+    "requires_attribution": {
+      "type": "boolean"
+    },
+    "retention_ttl_seconds": {
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "source_id": {
+      "$ref": "#/definitions/Id"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "can_analyze_transiently",
+    "can_cache",
+    "can_display",
+    "can_embed",
+    "can_export",
+    "can_index_text",
+    "can_persist_binary",
+    "can_store_derived_summary",
+    "can_store_metadata",
+    "id",
+    "origin",
+    "policy_status",
+    "requires_attribution",
+    "retention_ttl_seconds",
+    "source_id",
+    "version"
+  ],
+  "title": "SourcePolicyDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

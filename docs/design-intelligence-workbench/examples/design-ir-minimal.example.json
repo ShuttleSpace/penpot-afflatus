@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "doc-demo-001",
+  "project_id": "project-demo-001",
+  "version": 1,
+  "title": "Mobile Dashboard Demo",
+  "unit": "logical_px",
+  "platform_targets": [
+    "ios",
+    "android"
+  ],
+  "canvas": {
+    "width": 390,
+    "height": 844,
+    "reference_viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale": 1
+    }
+  },
+  "tokens": [
+    {
+      "token_id": "color-primary",
+      "name": "color.primary",
+      "type": "color",
+      "value": "#2457D6",
+      "status": "approved",
+      "evidence_refs": [
+        "ev-local-01"
+      ]
+    }
+  ],
+  "components": [],
+  "pages": [
+    {
+      "page_id": "page-dashboard",
+      "name": "Dashboard",
+      "platform": "ios",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale": 1
+      },
+      "root": {
+        "node_id": "root-dashboard",
+        "kind": "frame",
+        "name": "Dashboard Root",
+        "geometry": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "layout": {
+          "mode": "stack",
+          "direction": "vertical",
+          "gap": 16,
+          "padding": [
+            24,
+            20,
+            24,
+            20
+          ],
+          "align": "stretch",
+          "distribution": "start",
+          "wrap": false,
+          "sizing": "fixed"
+        },
+        "children": [
+          {
+            "node_id": "title-dashboard",
+            "kind": "text",
+            "name": "Dashboard Title",
+            "geometry": {
+              "x": 20,
+              "y": 28,
+              "width": 350,
+              "height": 36
+            },
+            "text_content": "Overview",
+            "style": {
+              "typography": {
+                "font_family": "System",
+                "font_size": 28,
+                "font_weight": 700
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      "evidence_refs": [
+        "ev-local-01"
+      ],
+      "decision_refs": [
+        "decision-local-01"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "ev-local-01"
+  ],
+  "decision_refs": [
+    "decision-local-01"
+  ],
+  "source_provenance": [
+    {
+      "ref": "ev-local-01",
+      "origin_kind": "user_owned",
+      "policy_status": "eligible"
+    }
+  ],
+  "created_at": "2026-12-20T00:00:00Z",
+  "created_by": "human-user",
+  "status": "draft"
+}

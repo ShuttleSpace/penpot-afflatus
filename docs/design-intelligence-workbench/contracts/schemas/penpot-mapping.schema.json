@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/penpot-mapping.schema.json",
+  "title": "PenpotEntityMappingDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "engine_entity_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "engine_entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "penpot_link_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "penpot_entity_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "penpot_entity_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "ownership": {
+      "enum": [
+        "engine_managed",
+        "human_managed",
+        "shared_with_review"
+      ]
+    },
+    "mapping_status": {
+      "enum": [
+        "active",
+        "stale",
+        "orphaned",
+        "conflict",
+        "deleted"
+      ]
+    },
+    "last_snapshot_hash": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_verified_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "engine_entity_type",
+    "engine_entity_id",
+    "penpot_link_id",
+    "penpot_entity_type",
+    "penpot_entity_ref",
+    "ownership",
+    "mapping_status",
+    "metadata"
+  ],
+  "x-contract-version": "1.0.0"
+}

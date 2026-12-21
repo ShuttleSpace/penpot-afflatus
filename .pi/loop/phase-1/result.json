@@ -1,0 +1,435 @@
+{
+  "schema_version": "1.0",
+  "phase": 1,
+  "state": "passed",
+  "updated_at": "2026-12-21T02:17:52.811967+00:00",
+  "tasks": [
+    {
+      "task_id": "P1-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-architecture.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-architecture.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-architecture.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "cargo fmt --check",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-fmt-check.log"
+        },
+        {
+          "name": "cargo check --workspace",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-cargo-check.log"
+        },
+        {
+          "name": "dependency architecture test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-architecture.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-fmt-check.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-cargo-check.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-01-architecture.log"
+      ],
+      "notes": "Workspace boundaries, shared facade and documented target matrix verified."
+    },
+    {
+      "task_id": "P1-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "cargo test -p contracts",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+        },
+        {
+          "name": "schema generation diff",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+        },
+        {
+          "name": "jsonschema positive/negative fixtures",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-02-contracts.log"
+      ],
+      "notes": "Contracts package is named di-contracts in Cargo; all 3 integration tests pass."
+    },
+    {
+      "task_id": "P1-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "fresh migration test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+        },
+        {
+          "name": "upgrade from V4 fixture",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+        },
+        {
+          "name": "schema checksum test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+        },
+        {
+          "name": "foreign_key_check",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+        },
+        {
+          "name": "single-writer integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-03-storage.log"
+      ],
+      "notes": "7 storage integration tests pass including fresh_migration_test and checksum/single-writer."
+    },
+    {
+      "task_id": "P1-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "zip slip test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+        },
+        {
+          "name": "symlink escape test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+        },
+        {
+          "name": "large file quota test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+        },
+        {
+          "name": "hash consistency test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log"
+        },
+        {
+          "name": "crash injection",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-asset-store.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-04-ingestion.log"
+      ],
+      "notes": "Asset-store 4 tests and ingestion 4 tests pass."
+    },
+    {
+      "task_id": "P1-05",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-domain.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-revocation-lineage-storage.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-revocation-lineage-storage.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "policy matrix tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-domain.log"
+        },
+        {
+          "name": "lineage intersection tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+        },
+        {
+          "name": "revocation integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+        },
+        {
+          "name": "secret redaction test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-domain.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-policy-application.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-05-revocation-lineage-storage.log"
+      ],
+      "notes": "Domain policy matrix, application lineage/revocation/redaction and storage atomicity tests pass."
+    },
+    {
+      "task_id": "P1-06",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "restart recovery test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+        },
+        {
+          "name": "duplicate delivery test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+        },
+        {
+          "name": "DAG cycle rejection",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+        },
+        {
+          "name": "lease expiry test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+        },
+        {
+          "name": "cancel race test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-1/p1-06-jobs.log"
+      ],
+      "notes": "Durable jobs 5 tests pass covering recovery, dedupe, DAG cycle, leases and cancel race."
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-1/PHASE-REPORT.md"
+}

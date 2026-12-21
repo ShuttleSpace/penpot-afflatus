@@ -1,0 +1,19 @@
+[package]
+name = "di-security-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+di-application = { path = "../../crates/application" }
+di-domain = { path = "../../crates/domain" }
+di-cli = { path = "../../apps/cli" }
+di-handoff = { path = "../../crates/handoff" }
+di-ingestion = { path = "../../crates/ingestion" }
+di-mcp = { path = "../../crates/mcp" }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
+serde_json = "1.0.149"
+tempfile = "3.27.0"
+zip = { version = "9.10.0", default-features = false, features = ["deflate"] }

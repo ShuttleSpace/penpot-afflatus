@@ -1,0 +1,14 @@
+[package]
+name = "di-gpuikit-prototype"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Phase 0 GPUiKit adoption gate prototype for design-intelligence-workbench"
+
+[dependencies]
+gpui = { package = "gpui-unofficial", version = "=1.18.0" }
+gpui_platform = { package = "gpui-platform-gpui-unofficial", version = "=1.18.0", features = ["font-kit"] }
+gpuikit = { git = "https://github.com/iamnbutler/gpuikit", rev = "03006cfbfacdecbc1804e09048ffcd2ecf21f09e" }
+
+[profile.dev]
+opt-level = 1

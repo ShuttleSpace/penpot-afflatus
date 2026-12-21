@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/style.schema.json",
+  "title": "StyleProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "platform",
+    "visual_attributes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "tone_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visual_attributes": {
+      "type": "object",
+      "properties": {
+        "color_roles": {
+          "type": "object"
+        },
+        "typography": {
+          "type": "object"
+        },
+        "spacing_scale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "radius_scale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "surface_treatment": {
+          "type": "string"
+        },
+        "iconography": {
+          "type": "string"
+        },
+        "imagery": {
+          "type": "string"
+        },
+        "density": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "do_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "avoid_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "is_primary_direction": {
+      "type": "boolean"
+    }
+  }
+}

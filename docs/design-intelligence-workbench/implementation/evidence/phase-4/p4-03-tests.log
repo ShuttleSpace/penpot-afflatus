@@ -1,0 +1,29 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: unused import: `build_screen_specs`
+ --> crates/design-ir/tests/design_ir.rs:4:5
+  |
+4 |     build_screen_specs, canonical_json, content_hash, Action, Canvas, DesignIrDocument, Geometry,
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-design-ir` (test "design_ir") generated 1 warning (run `cargo fix --test "design_ir" -p di-design-ir` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/design_ir.rs (target/debug/build/di-design-ir/d4ee20e82fe45784/out/design_ir-d4ee20e82fe45784)
+
+running 12 tests
+test canonical_hash_is_key_order_independent ... ok
+test canvas_and_viewport_declarations_are_required ... ok
+test component_self_instantiation_is_a_cycle ... ok
+test duplicate_node_and_page_ids_are_rejected ... ok
+test example_fixture_is_schema_valid ... ok
+test inferred_motion_without_confidence_is_blocked ... ok
+test interaction_targets_must_resolve ... ok
+test negative_fixtures_are_rejected ... ok
+test persistence_keeps_penpot_as_a_reference_only ... ok
+test persistence_versions_and_rejects_stale_or_identical_documents ... ok
+test token_alias_and_type_mismatches_are_rejected ... ok
+test token_ref_type_must_match_the_style_slot ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

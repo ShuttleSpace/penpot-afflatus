@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/agentskillmanifest.schema.json",
+  "title": "AgentSkillManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "manifest_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 50
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 50
+    },
+    "capability_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "maxItems": 100
+    },
+    "mutating_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "maxItems": 100
+    },
+    "human_approval": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "failure_states": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "maxItems": 30
+    },
+    "host_neutral": {
+      "type": "boolean"
+    },
+    "never_store": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "skill_id",
+    "manifest_version",
+    "purpose",
+    "inputs",
+    "outputs",
+    "capability_allowlist",
+    "mutating_tools",
+    "human_approval",
+    "failure_states",
+    "host_neutral",
+    "never_store"
+  ],
+  "x-contract-version": "1.0.0"
+}

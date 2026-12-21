@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "phase": 7,
+  "state": "passed",
+  "updated_at": "2026-12-21T12:42:14Z",
+  "tasks": [
+    {
+      "task_id": "P7-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/acceptance/release/p7-01.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-01-e2e.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/acceptance/release/p7-01.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-01-e2e.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/acceptance/release/p7-01.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-01-e2e.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/acceptance/release/p7-01.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-01-e2e.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "full E2E on clean profile",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-01-full-e2e.log"
+        },
+        {
+          "name": "restart recovery E2E",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-01-restart-recovery.log"
+        },
+        {
+          "name": "policy revocation E2E",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-01-policy-revocation.log"
+        },
+        {
+          "name": "Penpot real integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-01-penpot-live.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/acceptance/release/p7-01.md",
+        "docs/design-intelligence-workbench/acceptance/release/p7-01-full-e2e.log",
+        "docs/design-intelligence-workbench/acceptance/release/p7-01-restart-recovery.log",
+        "docs/design-intelligence-workbench/acceptance/release/p7-01-policy-revocation.log",
+        "docs/design-intelligence-workbench/acceptance/release/p7-01-penpot-live.log",
+        "docs/design-intelligence-workbench/acceptance/release/p7-01-e2e.log"
+      ],
+      "notes": "tests/e2e workflow_e2e.rs: full vertical flow over real Workspace/Application/Storage/AssetStore/DesignIR/Handoff/CLI facades plus live Penpot 2.18.7 inspection and PNG export."
+    },
+    {
+      "task_id": "P7-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/performance/p7-02.md",
+            "docs/design-intelligence-workbench/performance/p7-02-tests.log",
+            "docs/design-intelligence-workbench/performance/budgets.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/performance/p7-02.md",
+            "docs/design-intelligence-workbench/performance/p7-02-tests.log",
+            "docs/design-intelligence-workbench/performance/budgets.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/performance/p7-02.md",
+            "docs/design-intelligence-workbench/performance/p7-02-tests.log",
+            "docs/design-intelligence-workbench/performance/budgets.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/performance/p7-02.md",
+            "docs/design-intelligence-workbench/performance/p7-02-tests.log",
+            "docs/design-intelligence-workbench/performance/budgets.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "cold start benchmark",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/performance/p7-02-tests.log"
+        },
+        {
+          "name": "idle CPU/RSS sampling",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/performance/p7-02-tests.log"
+        },
+        {
+          "name": "large corpus FTS",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/performance/p7-02-tests.log"
+        },
+        {
+          "name": "gallery scroll profile",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/performance/p7-02-tests.log"
+        },
+        {
+          "name": "asset cache stress",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/performance/p7-02-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/performance/p7-02.md",
+        "docs/design-intelligence-workbench/performance/p7-02-tests.log",
+        "docs/design-intelligence-workbench/performance/budgets.md"
+      ],
+      "notes": "apps/workbench/tests/phase7_perf.rs release-mode benchmarks with budget assertions plus BoundedAssetCache and visible_window virtualization helper; runner benches/run_phase7_perf.sh."
+    },
+    {
+      "task_id": "P7-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/operations/p7-03.md",
+            "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/operations/p7-03.md",
+            "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/operations/p7-03.md",
+            "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/operations/p7-03.md",
+            "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/operations/p7-03.md",
+            "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "upgrade integration",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/operations/p7-03-tests.log"
+        },
+        {
+          "name": "backup restore",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/operations/p7-03-tests.log"
+        },
+        {
+          "name": "corrupt backup rejection",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/operations/p7-03-tests.log"
+        },
+        {
+          "name": "installer smoke test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/operations/p7-03-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/operations/p7-03.md",
+        "docs/design-intelligence-workbench/operations/p7-03-tests.log",
+        "docs/design-intelligence-workbench/operations/README.md"
+      ],
+      "notes": "apps/cli/src/recovery.rs implements verified backups, upgrade backup+rollback, data-dir dry-run/validation, version command; packaging scripts create checksummed standalone release; tests/recovery 4 tests pass."
+    },
+    {
+      "task_id": "P7-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/security/p7-04.md",
+            "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+            "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md",
+            "docs/design-intelligence-workbench/operations/p7-03.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/security/p7-04.md",
+            "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+            "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md",
+            "docs/design-intelligence-workbench/operations/p7-03.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/security/p7-04.md",
+            "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+            "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md",
+            "docs/design-intelligence-workbench/operations/p7-03.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/security/p7-04.md",
+            "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+            "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md",
+            "docs/design-intelligence-workbench/operations/p7-03.md"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/security/p7-04.md",
+            "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+            "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+            "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+            "docs/design-intelligence-workbench/operations/README.md",
+            "docs/design-intelligence-workbench/operations/p7-03.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "authorization penetration tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log"
+        },
+        {
+          "name": "secret scan",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log"
+        },
+        {
+          "name": "path traversal suite",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log"
+        },
+        {
+          "name": "dependency audit",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log"
+        },
+        {
+          "name": "release artifact verification",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/security/p7-04.md",
+        "docs/design-intelligence-workbench/security/reports/dependency-audit.json",
+        "docs/design-intelligence-workbench/security/reports/sbom.cdx.json",
+        "docs/design-intelligence-workbench/acceptance/release/p7-04.md",
+        "docs/design-intelligence-workbench/acceptance/release/p7-04-tests.log",
+        "docs/design-intelligence-workbench/operations/README.md",
+        "docs/design-intelligence-workbench/operations/p7-03.md"
+      ],
+      "notes": "tests/security 5 tests pass; 147 packages audited, 0 high/critical, 0 missing/disallowed licenses; zip 9.10.0 and rusqlite 0.44.0/libsqlite3-sys 0.41.0 close CVEs; one documented informational chrono unmaintained advisory; release artifact checksum/install verification passed."
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-7/PHASE-REPORT.md"
+}

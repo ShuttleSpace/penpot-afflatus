@@ -1,0 +1,34 @@
+{
+  "phase": 4,
+  "task_id": "P4-01",
+  "title": "Brief-to-decision workflow",
+  "objective": "实现从 Brief、Research Board 到候选 Design Direction/Decision 的结构化提案流程。",
+  "dependencies": [
+    "P3-04"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/intelligence/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/tests/direction/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "设计事实、假设、推断、决策分开",
+    "主要决策引用 evidence 或记录 evidence gap reason",
+    "Agent 只能 propose，用户审批后变 approved",
+    "不同案例视觉语言不可无理由混合"
+  ],
+  "required_tests": [
+    "decision provenance tests",
+    "approval boundary tests",
+    "direction workflow E2E"
+  ],
+  "rollback": "候选方向可以 supersede；已批准方向保留版本快照。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

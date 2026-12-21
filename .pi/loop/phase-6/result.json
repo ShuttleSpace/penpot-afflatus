@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "phase": 6,
+  "state": "passed",
+  "updated_at": "2026-12-21T18:32:00+08:00",
+  "tasks": [
+    {
+      "task_id": "P6-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-schema.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "manifest schema tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-tests.log"
+        },
+        {
+          "name": "rights export tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-tests.log"
+        },
+        {
+          "name": "artifact integrity tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-tests.log"
+        },
+        {
+          "name": "bundle roundtrip",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-schema.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-01-tests.log"
+      ],
+      "notes": "crates/handoff: manifest assembly, export-time rights re-check through RightsPort, deterministic content-addressed bundle, and append-only version rules. The exported sample manifest validates against contracts/schemas/handoff-manifest.schema.json and reports passed_with_warnings with its limitations stated."
+    },
+    {
+      "task_id": "P6-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "rmcp tool contract tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+        },
+        {
+          "name": "unauthorized call tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+        },
+        {
+          "name": "source policy filtering",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+        },
+        {
+          "name": "transport auth tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-02-tests.log"
+      ],
+      "notes": "crates/mcp: 24 di_* tools (13 read, 11 controlled write) with schemars DTO schemas, grant-checked tools/resources, forbidden tools uncallable, source-policy filtering through Application::check_asset_access, authenticated stdio/loopback transports. 4 contract tests passed."
+    },
+    {
+      "task_id": "P6-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "CLI integration tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+        },
+        {
+          "name": "help/parse snapshot",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+        },
+        {
+          "name": "path safety",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+        },
+        {
+          "name": "backup restore command tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-03-tests.log"
+      ],
+      "notes": "apps/cli: 6 diagnostic/ops commands over Application services, JSON/text output, safe-name path guard, audited backup restore, handoff bundle verification. 4 contract tests passed; no direct SQL in apps/cli/src."
+    },
+    {
+      "task_id": "P6-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "manifest schema tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+        },
+        {
+          "name": "tool allowlist tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+        },
+        {
+          "name": "host export roundtrip",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+        },
+        {
+          "name": "approval escalation tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04.md",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-6/p6-04-tests.log"
+      ],
+      "notes": "Host-neutral Python adapter validates 10 core + 2 quality Skill manifests, derives protocol-backed tool bindings, enforces allowlist ∩ live grant, blocks human-only tools, and rejects tampered exports. 4 unittest groups passed; validate_specs PASS."
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-6/PHASE-REPORT.md",
+  "summary": "Phase 6 delivered handoff bundle exporter, MCP tool surface, CLI diagnostic commands and Agent Kit host adapter with real evidence. Full workspace cargo tests and Python contract tests passed."
+}

@@ -1,0 +1,8 @@
+---
+description: Canonical Workbench scope, evidence, safety and quality constraints.
+alwaysApply: true
+---
+
+Read root `AGENTS.md` and `docs/design-intelligence-workbench/AGENTS.md`. The latter is the normative project policy.
+
+For every non-trivial task follow `docs/design-intelligence-workbench/quality/AGENT-QUALITY-CONTRACT.md` and `docs/design-intelligence-workbench/quality/QUALITY-GATES.md`. Inspect the real repository and authorized Task ID before editing. Preserve user changes, do not expand scope, invent evidence, weaken gates, add unapproved dependencies, create fake integrations or claim tests that were not run.

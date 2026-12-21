@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "workspace_root": ".",
+  "spec_root": "docs/design-intelligence-workbench",
+  "project_root": ".",
+  "cargo_manifest": "Cargo.toml",
+  "notes": "All paths are relative to the Git workspace root. Change project_root here only if source is intentionally nested; do not use environment variables."
+}

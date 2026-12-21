@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://diw.local/schema/penpot-ir-0.1.json",
+  "title": "DIW Penpot IR 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ir_version", "id", "name", "tokens", "components", "pages"],
+  "properties": {
+    "ir_version": {"const": "0.1"},
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "value"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9]+)+$"},
+          "type": {"enum": ["color", "dimension"]},
+          "value": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "width", "height", "nodes"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "width": {"type": "number", "exclusiveMinimum": 0},
+          "height": {"type": "number", "exclusiveMinimum": 0},
+          "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}}
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "screens"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "screens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "width", "height", "nodes", "interactions"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "name": {"type": "string", "minLength": 1},
+                "width": {"type": "number", "exclusiveMinimum": 0},
+                "height": {"type": "number", "exclusiveMinimum": 0},
+                "fill": {"type": "string", "minLength": 1},
+                "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+                "interactions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["node", "trigger", "action", "target"],
+                    "properties": {
+                      "node": {"type": "string", "minLength": 1},
+                      "trigger": {"enum": ["click", "mouse-enter", "mouse-leave", "after-delay"]},
+                      "action": {"const": "navigate-to"},
+                      "target": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "name", "x", "y"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["rect", "text", "instance"]},
+        "name": {"type": "string", "minLength": 1},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "fill": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "fontSize": {"type": "number", "exclusiveMinimum": 0},
+        "component": {"type": "string", "minLength": 1},
+        "label": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "rect"}}}, "then": {"required": ["width", "height"]}},
+        {"if": {"properties": {"type": {"const": "text"}}}, "then": {"required": ["text"]}},
+        {"if": {"properties": {"type": {"const": "instance"}}}, "then": {"required": ["component"]}}
+      ]
+    }
+  }
+}

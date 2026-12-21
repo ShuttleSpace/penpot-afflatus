@@ -1,0 +1,33 @@
+{
+  "phase": 0,
+  "task_id": "P0-06",
+  "title": "Vision observation quality proof",
+  "objective": "用获准/自制截图测试 OCR、Region、屏幕结构和置信度，证明 Observation 与人工确认分离。",
+  "dependencies": [],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/vision/**",
+    "{{PROJECT_ROOT}}/tests/fixtures/vision/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision-quality.md"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "固定数据集记录授权、哈希和标注版本",
+    "坐标系、裁剪换算、confidence、模型/提示版本均输出",
+    "模型结果仅写 ExtractionObservation",
+    "人工 verify 产生独立事件",
+    "评估 precision/recall 或标注一致性并公布样本量/局限"
+  ],
+  "required_tests": [
+    "schema validation",
+    "coordinate conversion tests",
+    "annotated evaluation",
+    "rights policy tests"
+  ],
+  "rollback": "模型输出可删除重跑；不得删除人工 verified 数据。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

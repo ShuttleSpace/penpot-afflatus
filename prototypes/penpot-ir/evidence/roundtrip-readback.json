@@ -1,0 +1,453 @@
+{
+  "revn": 38,
+  "pages": [
+    {
+      "name": "Onboarding",
+      "found": true,
+      "screens": [
+        {
+          "id": "scr-welcome",
+          "found": true,
+          "boardId": "75d9fab4-cc5d-80b2-8009-203dc11d4204",
+          "type": "board",
+          "name": "Welcome",
+          "width": 390,
+          "height": 844,
+          "fill": "#0f1115",
+          "nodes": [
+            {
+              "id": "w-kicker",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc11ee918",
+              "type": "text",
+              "name": "Kicker",
+              "x": 24,
+              "y": 96,
+              "width": 1,
+              "height": 1,
+              "fill": "#9aa4b2",
+              "text": "DESIGN INTELLIGENCE",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "w-title",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc121550f",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 128,
+              "width": 1,
+              "height": 1,
+              "fill": "#f2f4f7",
+              "text": "Design with intent",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "w-sub",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc1242965",
+              "type": "text",
+              "name": "Subtitle",
+              "x": 24,
+              "y": 176,
+              "width": 1,
+              "height": 1,
+              "fill": "#9aa4b2",
+              "text": "Translate design tokens into editable Penpot files.",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "w-hero",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc126ae1b",
+              "type": "rectangle",
+              "name": "Hero panel",
+              "x": 24,
+              "y": 248,
+              "width": 342,
+              "height": 280,
+              "fill": "#1b2028",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "rect"
+            },
+            {
+              "id": "w-primary",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc128dfef",
+              "type": "board",
+              "name": "Primary CTA",
+              "x": 24,
+              "y": 740,
+              "width": 342,
+              "height": 48,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            }
+          ],
+          "interactions": [
+            {
+              "node": "w-primary",
+              "trigger": "click",
+              "action": "navigate-to",
+              "destinationShapeId": "75d9fab4-cc5d-80b2-8009-203dc133a895",
+              "target": "scr-permissions"
+            }
+          ],
+          "childCount": 5,
+          "unmanagedChildren": 0
+        },
+        {
+          "id": "scr-permissions",
+          "found": true,
+          "boardId": "75d9fab4-cc5d-80b2-8009-203dc133a895",
+          "type": "board",
+          "name": "Permissions",
+          "width": 390,
+          "height": 844,
+          "fill": "#0f1115",
+          "nodes": [
+            {
+              "id": "p-title",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc135a4b0",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 128,
+              "width": 1,
+              "height": 1,
+              "fill": "#f2f4f7",
+              "text": "Allow library access",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "p-card",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc138ec5a",
+              "type": "board",
+              "name": "Info card",
+              "x": 24,
+              "y": 200,
+              "width": 342,
+              "height": 120,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            },
+            {
+              "id": "p-note",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc13bc947",
+              "type": "text",
+              "name": "Note",
+              "x": 24,
+              "y": 344,
+              "width": 1,
+              "height": 1,
+              "fill": "#9aa4b2",
+              "text": "You can revoke access at any time.",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            }
+          ],
+          "interactions": [],
+          "childCount": 3,
+          "unmanagedChildren": 0
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "found": true,
+      "screens": [
+        {
+          "id": "scr-home",
+          "found": true,
+          "boardId": "75d9fab4-cc5d-80b2-8009-203dc1480c95",
+          "type": "board",
+          "name": "Home",
+          "width": 390,
+          "height": 844,
+          "fill": "#0f1115",
+          "nodes": [
+            {
+              "id": "h-title",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc149b59c",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 72,
+              "width": 1,
+              "height": 1,
+              "fill": "#f2f4f7",
+              "text": "Your projects",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "h-card-a",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc14c2dd2",
+              "type": "board",
+              "name": "Project card A",
+              "x": 24,
+              "y": 128,
+              "width": 342,
+              "height": 120,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            },
+            {
+              "id": "h-card-b",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc14da996",
+              "type": "board",
+              "name": "Project card B",
+              "x": 24,
+              "y": 268,
+              "width": 342,
+              "height": 120,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            },
+            {
+              "id": "h-cta",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc1502eda",
+              "type": "board",
+              "name": "New project CTA",
+              "x": 24,
+              "y": 740,
+              "width": 342,
+              "height": 48,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            }
+          ],
+          "interactions": [
+            {
+              "node": "h-cta",
+              "trigger": "click",
+              "action": "navigate-to",
+              "destinationShapeId": "75d9fab4-cc5d-80b2-8009-203dc1591279",
+              "target": "scr-empty"
+            }
+          ],
+          "childCount": 4,
+          "unmanagedChildren": 0
+        },
+        {
+          "id": "scr-empty",
+          "found": true,
+          "boardId": "75d9fab4-cc5d-80b2-8009-203dc1591279",
+          "type": "board",
+          "name": "Empty state",
+          "width": 390,
+          "height": 844,
+          "fill": "#0f1115",
+          "nodes": [
+            {
+              "id": "e-title",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc15b73ed",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 300,
+              "width": 1,
+              "height": 1,
+              "fill": "#f2f4f7",
+              "text": "No projects yet",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "e-cta",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc15f3996",
+              "type": "board",
+              "name": "Create CTA",
+              "x": 24,
+              "y": 740,
+              "width": 342,
+              "height": 48,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            }
+          ],
+          "interactions": [],
+          "childCount": 2,
+          "unmanagedChildren": 0
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "found": true,
+      "screens": [
+        {
+          "id": "scr-profile",
+          "found": true,
+          "boardId": "75d9fab4-cc5d-80b2-8009-203dc16a72c4",
+          "type": "board",
+          "name": "Profile",
+          "width": 390,
+          "height": 844,
+          "fill": "#0f1115",
+          "nodes": [
+            {
+              "id": "pr-title",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc16bf10a",
+              "type": "text",
+              "name": "Title",
+              "x": 24,
+              "y": 72,
+              "width": 73,
+              "height": 29,
+              "fill": "#f2f4f7",
+              "text": "Profile",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "pr-avatar",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc16e2502",
+              "type": "rectangle",
+              "name": "Avatar placeholder",
+              "x": 24,
+              "y": 128,
+              "width": 72,
+              "height": 72,
+              "fill": "#3366ff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "rect"
+            },
+            {
+              "id": "pr-name",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc16fc847",
+              "type": "text",
+              "name": "Name",
+              "x": 120,
+              "y": 144,
+              "width": 104,
+              "height": 20,
+              "fill": "#f2f4f7",
+              "text": "DIW Designer",
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "text"
+            },
+            {
+              "id": "pr-danger",
+              "shapeId": "75d9fab4-cc5d-80b2-8009-203dc17314b9",
+              "type": "board",
+              "name": "Danger action",
+              "x": 24,
+              "y": 740,
+              "width": 342,
+              "height": 48,
+              "fill": "#ffffff",
+              "text": null,
+              "fillHasImage": false,
+              "managed": true,
+              "engineKind": "instance"
+            }
+          ],
+          "interactions": [],
+          "childCount": 4,
+          "unmanagedChildren": 0
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "color.bg",
+      "type": "color",
+      "value": "#0F1115",
+      "resolved": "#0F1115"
+    },
+    {
+      "name": "color.surface",
+      "type": "color",
+      "value": "#1B2028",
+      "resolved": "#1B2028"
+    },
+    {
+      "name": "color.text",
+      "type": "color",
+      "value": "#F2F4F7",
+      "resolved": "#F2F4F7"
+    },
+    {
+      "name": "color.muted",
+      "type": "color",
+      "value": "#9AA4B2",
+      "resolved": "#9AA4B2"
+    },
+    {
+      "name": "color.primary",
+      "type": "color",
+      "value": "#3366FF",
+      "resolved": "#3366FF"
+    },
+    {
+      "name": "color.danger",
+      "type": "color",
+      "value": "#FF5733",
+      "resolved": "#FF5733"
+    },
+    {
+      "name": "space.md",
+      "type": "dimension",
+      "value": "16",
+      "resolved": "16"
+    },
+    {
+      "name": "radius.sm",
+      "type": "dimension",
+      "value": "8",
+      "resolved": "8"
+    }
+  ],
+  "components": [
+    {
+      "id": "75d9fab4-cc5d-80b2-8009-203dc1108be0",
+      "name": "Card",
+      "path": "DIW"
+    },
+    {
+      "id": "75d9fab4-cc5d-80b2-8009-203dc0fefb90",
+      "name": "Button Primary",
+      "path": "DIW"
+    }
+  ],
+  "allPages": [
+    "Page 1",
+    "Onboarding",
+    "Home",
+    "Profile",
+    "DIW Mobile Sample Components"
+  ]
+}

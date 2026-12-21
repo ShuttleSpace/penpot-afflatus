@@ -1,0 +1,12 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/p5_02_changeset.rs (target/debug/build/di-penpot/eb6c098803c0fb0b/out/p5_02_changeset-eb6c098803c0fb0b)
+
+running 4 tests
+test operation_compiler_fixtures ... ok
+test ownership_protection_tests ... ok
+test ir_diff_tests ... ok
+test changeset_schema_tests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

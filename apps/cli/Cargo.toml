@@ -1,0 +1,23 @@
+[package]
+name = "di-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+di-application = { path = "../../crates/application" }
+di-domain = { path = "../../crates/domain", features = ["serde"] }
+di-handoff = { path = "../../crates/handoff" }
+di-jobs = { path = "../../crates/jobs" }
+di-storage = { path = "../../crates/storage" }
+rusqlite.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[test]]
+name = "cli_contract"
+path = "../../tests/cli/cli_contract.rs"

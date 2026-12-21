@@ -1,0 +1,35 @@
+{
+  "phase": 3,
+  "task_id": "P3-04",
+  "title": "Research Board and reference lock",
+  "objective": "实现研究集合、案例比较、共同点/差异、反例和人工锁定参考。",
+  "dependencies": [
+    "P3-03",
+    "P2-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/crates/intelligence/**",
+    "{{PROJECT_ROOT}}/tests/research/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "ResearchRun 可恢复且不保存 Agent 全量对话",
+    "ReferenceLock 记录 purpose、evidence、policy snapshot",
+    "rights 已失效的引用不得新增锁定或导出",
+    "用户可比较不同案例并查看 evidence gaps"
+  ],
+  "required_tests": [
+    "research workflow integration",
+    "lock revocation test",
+    "UI board persistence"
+  ],
+  "rollback": "Research Board 版本可恢复；删除受限证据按 rights lifecycle。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

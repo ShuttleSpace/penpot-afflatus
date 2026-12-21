@@ -1,0 +1,44 @@
+{
+  "skill_id": "penpot-authoring",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Create a typed and reviewable Penpot ChangeSet from approved IR.",
+  "inputs": [
+    "project_id",
+    "design_ir_ref",
+    "penpot_link_ref",
+    "target_scope"
+  ],
+  "outputs": [
+    "changeset_ref",
+    "impact_summary",
+    "unsupported_features",
+    "preconditions",
+    "expected_results"
+  ],
+  "capability_allowlist": [
+    "penpot.sessions.read",
+    "penpot.capabilities.read",
+    "penpot.file.inspect",
+    "penpot.changeset.create",
+    "penpot.changeset.read",
+    "penpot.apply.request"
+  ],
+  "mutating_tools": [
+    "penpot.changeset.create",
+    "penpot.apply.request"
+  ],
+  "human_approval": "Cannot approve own ChangeSet; apply only after human approval for exact hash.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

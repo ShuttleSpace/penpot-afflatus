@@ -1,0 +1,39 @@
+{
+  "phase": 6,
+  "task_id": "P6-02",
+  "title": "Engine MCP tools and resource server",
+  "objective": "实现 `di_*` 工具的 schema、访问控制、资源过滤和 stdio/loopback transport。",
+  "dependencies": [
+    "P1-02",
+    "P1-05",
+    "P6-01",
+    "P0-08"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/mcp/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "docs/design-intelligence-workbench/contracts/**",
+    "{{PROJECT_ROOT}}/tests/mcp/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "工具清单与 protocol.md 一致",
+    "每个工具映射到 Application use case",
+    "tool schema 与 DTO schema 一致",
+    "禁止工具缺失且运行时确实不可调用",
+    "MCP resources 受同等权限限制"
+  ],
+  "required_tests": [
+    "rmcp tool contract tests",
+    "unauthorized call tests",
+    "source policy filtering",
+    "transport auth tests"
+  ],
+  "rollback": "关闭 MCP endpoint 不影响 Desktop/CLI Application。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

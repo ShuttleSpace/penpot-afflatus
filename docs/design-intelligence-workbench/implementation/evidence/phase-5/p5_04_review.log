@@ -1,0 +1,11 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/p5_04_review.rs (target/debug/build/di-penpot/bbc0583bcf33bd89/out/p5_04_review-bbc0583bcf33bd89)
+
+running 3 tests
+test manual_edit_conflict_tests ... ok
+test localized_update_test ... ok
+test review_workflow_e2e ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

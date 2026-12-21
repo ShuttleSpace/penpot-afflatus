@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+SPEC="$ROOT/docs/design-intelligence-workbench"
+
+cd "$ROOT"
+
+exec uv run \
+  --no-project \
+  --python "$ROOT/.venv/bin/python" \
+  --with-requirements "$SPEC/requirements-tools.txt" \
+  python "$@"

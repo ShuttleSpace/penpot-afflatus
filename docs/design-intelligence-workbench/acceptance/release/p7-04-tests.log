@@ -1,0 +1,207 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Updating `rsproxy-sparse` index
+     Locking 39 packages to highest compatible versions
+      Adding bytes v1.12.2
+      Adding di-contracts v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/contracts)
+      Adding di-mcp v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/mcp)
+      Adding dyn-clone v1.0.20
+      Adding futures v0.3.34
+      Adding futures-channel v0.3.34
+      Adding futures-executor v0.3.34
+      Adding futures-io v0.3.34
+      Adding futures-macro v0.3.34
+      Adding futures-sink v0.3.34
+      Adding jiff v1.1.1
+      Adding jiff-core v1.1.1
+      Adding jiff-static v1.1.1
+      Adding mio v1.2.6
+      Adding pastey v0.2.3
+      Adding percent-encoding v2.3.2
+      Adding portable-atomic v1.15.0
+      Adding portable-atomic-util v0.2.8
+      Adding ref-cast v1.0.27
+      Adding ref-cast-impl v1.0.27
+      Adding rmcp v3.16.0
+      Adding schemars v0.8.22
+      Adding schemars v1.2.3
+      Adding schemars_derive v0.8.22
+      Adding schemars_derive v1.2.3
+      Adding serde_derive_internals v0.29.1
+      Adding serde_derive_internals v0.30.0
+      Adding socket2 v0.6.7
+      Adding tinyvec v1.13.3
+      Adding tokio v1.55.0
+      Adding tokio-macros v2.7.2
+      Adding tokio-util v0.7.20
+      Adding tracing v0.1.45
+      Adding tracing-attributes v0.1.32
+      Adding tracing-core v0.1.37
+      Adding unicode-general-category v1.1.0
+      Adding unicode-normalization v0.1.26
+      Adding uuid v1.29.3
+      Adding wasi v0.11.1+wasi-snapshot-preview1
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.10
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling dyn-clone v1.0.20
+   Compiling futures-io v0.3.34
+   Compiling ref-cast v1.0.27
+   Compiling serde_derive_internals v0.29.1
+   Compiling socket2 v0.6.7
+   Compiling futures-channel v0.3.34
+   Compiling mio v1.2.6
+   Compiling bytes v1.12.2
+   Compiling thiserror v2.0.21
+   Compiling unicode-general-category v1.1.0
+   Compiling schemars v0.8.22
+   Compiling tracing-core v0.1.37
+   Compiling tinyvec v1.13.3
+   Compiling rmcp v3.16.0
+   Compiling schemars_derive v0.8.22
+   Compiling jiff-core v1.1.1
+   Compiling unicode-normalization v0.1.26
+   Compiling uuid v1.29.3
+   Compiling percent-encoding v2.3.2
+   Compiling pastey v0.2.3
+   Compiling jiff v1.1.1
+   Compiling serde_derive_internals v0.30.0
+   Compiling serde_derive v1.0.230
+   Compiling futures-macro v0.3.34
+   Compiling tokio-macros v2.7.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling schemars_derive v1.2.3
+   Compiling tokio v1.55.0
+   Compiling futures-util v0.3.34
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing-attributes v0.1.32
+   Compiling indexmap v2.15.0
+   Compiling tracing v0.1.45
+   Compiling zip v9.10.0
+   Compiling futures-executor v0.3.34
+   Compiling futures v0.3.34
+   Compiling chrono v0.4.46
+   Compiling schemars v1.2.3
+   Compiling tokio-util v0.7.20
+   Compiling di-domain v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/domain)
+   Compiling di-intelligence v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/intelligence)
+   Compiling di-design-ir v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/design-ir)
+   Compiling di-vision v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/vision)
+   Compiling di-asset-store v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/asset-store)
+   Compiling di-application v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/application)
+warning: unused import: `VerificationStatus`
+ --> /Users/humphrey/Project/Combine/penpot-afflatus/crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling di-ingestion v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/ingestion)
+warning: unused variable: `set`
+   --> /Users/humphrey/Project/Combine/penpot-afflatus/crates/application/src/phase4.rs:203:13
+    |
+203 |         let set = self
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_set`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling di-jobs v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/jobs)
+   Compiling di-storage v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/storage)
+   Compiling di-handoff v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/handoff)
+warning: `di-application` (lib) generated 2 warnings (run `cargo fix --lib -p di-application` to apply 2 suggestions)
+warning: field `created_at` is never read
+    --> /Users/humphrey/Project/Combine/penpot-afflatus/crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> /Users/humphrey/Project/Combine/penpot-afflatus/crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+   Compiling di-contracts v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/contracts)
+   Compiling di-cli v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/apps/cli)
+warning: `di-storage` (lib) generated 2 warnings
+   Compiling di-mcp v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/crates/mcp)
+   Compiling di-security-tests v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/tests/security)
+warning: unused dependency `di-cli`
+  --> Cargo.toml:12:1
+   |
+12 | di-cli = { path = "../../apps/cli" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `di-cli`
+help: to still use for development builds, move to `dev-dependencies`
+warning: unused dependency `di-ingestion`
+  --> Cargo.toml:14:1
+   |
+14 | di-ingestion = { path = "../../crates/ingestion" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `di-ingestion`
+help: to still use for development builds, move to `dev-dependencies`
+warning: unused dependency `di-mcp`
+  --> Cargo.toml:15:1
+   |
+15 | di-mcp = { path = "../../crates/mcp" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `di-mcp`
+help: to still use for development builds, move to `dev-dependencies`
+warning: unused dependency `tempfile`
+  --> Cargo.toml:18:1
+   |
+18 | tempfile = "3.27.0"
+   | ^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `tempfile`
+help: to still use for development builds, move to `dev-dependencies`
+warning: `di-security-tests` (manifest) generated 4 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.01s
+     Running unittests src/lib.rs (target/debug/build/di-security-tests/c9020f958a0e7f2f/out/di_security_tests-c9020f958a0e7f2f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/security.rs (target/debug/build/di-security-tests/ff3650b5533ea28e/out/security-ff3650b5533ea28e)
+
+running 5 tests
+test authorization_penetration_tests ... ok
+path_traversal_suite cases=ok outside_written=false
+test path_traversal_suite ... ok
+secret_scan files_scanned=ok hits=0
+test secret_scan ... ok
+-rw-r--r--@ 1 humphrey  staff  2086250 Dec 21 20:40 /var/folders/gd/kplv_kf568q2klrxy2kg_rkw0000gn/T/.tmp1tnqT5/dist/diw-0.1.0-darwin-arm64.tar.gz
+-rw-r--r--@ 1 humphrey  staff       96 Dec 21 20:40 /var/folders/gd/kplv_kf568q2klrxy2kg_rkw0000gn/T/.tmp1tnqT5/dist/diw-0.1.0-darwin-arm64.tar.gz.sha256
+installed /var/folders/gd/kplv_kf568q2klrxy2kg_rkw0000gn/T/.tmp1tnqT5/prefix/bin/diw (v0.1.0)
+install: checksum mismatch
+release_artifact_verification checksum_mismatch_rejected=true standalone=true
+test release_artifact_verification ... ok
+dependency_audit packages=147 license_missing=0 disallowed=0 vulnerabilities=1 high_or_critical=0 lock_sha256=e7ee48e599523874299a077194f7e2bb98df364a0640d62ee869d680ec5e5f83
+test dependency_audit ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
+
+   Doc-tests di_security_tests
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

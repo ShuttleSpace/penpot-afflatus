@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "phase": 4,
+  "state": "passed",
+  "updated_at": "2026-12-21T03:45:49.935630+00:00",
+  "tasks": [
+    {
+      "task_id": "P4-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "decision provenance tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+        },
+        {
+          "name": "approval boundary tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+        },
+        {
+          "name": "direction workflow E2E",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-01-tests.log"
+        }
+      ]
+    },
+    {
+      "task_id": "P4-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "token schema tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+        },
+        {
+          "name": "alias cycle tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+        },
+        {
+          "name": "platform variant tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-02-tests.log"
+        }
+      ]
+    },
+    {
+      "task_id": "P4-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "schema positive/negative fixtures",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+        },
+        {
+          "name": "tree/cycle tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+        },
+        {
+          "name": "hash determinism tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+        },
+        {
+          "name": "DB version tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-03-tests.log"
+        }
+      ]
+    },
+    {
+      "task_id": "P4-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04.md",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "multi-page IR fixtures",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+        },
+        {
+          "name": "interaction graph tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+        },
+        {
+          "name": "accessibility field tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-4/p4-04-tests.log"
+        }
+      ]
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-4/PHASE-REPORT.md"
+}

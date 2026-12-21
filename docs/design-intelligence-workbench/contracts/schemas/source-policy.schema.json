@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/source-policy.schema.json",
+  "title": "SourcePolicyDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "status": {
+      "enum": [
+        "unknown",
+        "pending_review",
+        "approved",
+        "restricted",
+        "denied",
+        "expired",
+        "revoked"
+      ]
+    },
+    "permissions": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/sourcepermissions.schema.json",
+      "title": "SourcePermissions",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "can_display": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_analyze_transiently": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_store_metadata": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_persist_binary": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_cache": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_index_text": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_store_derived_summary": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_embed": {
+          "type": "boolean",
+          "default": false
+        },
+        "can_export": {
+          "type": "boolean",
+          "default": false
+        },
+        "requires_attribution": {
+          "type": "boolean",
+          "default": true
+        },
+        "retention_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31536000
+        }
+      },
+      "required": [
+        "can_display",
+        "can_analyze_transiently",
+        "can_store_metadata",
+        "can_persist_binary",
+        "can_cache",
+        "can_index_text",
+        "can_store_derived_summary",
+        "can_embed",
+        "can_export",
+        "requires_attribution",
+        "retention_ttl_seconds"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "evidence_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "reviewed_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "source_id",
+    "version",
+    "status",
+    "permissions",
+    "effective_from"
+  ],
+  "x-contract-version": "1.0.0"
+}

@@ -1,0 +1,8 @@
+test_capability_snapshot_structure (__main__.T.test_capability_snapshot_structure) ... ok
+test_credential_redaction (__main__.T.test_credential_redaction) ... ok
+test_real_penpot_integration (__main__.T.test_real_penpot_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.159s
+
+OK

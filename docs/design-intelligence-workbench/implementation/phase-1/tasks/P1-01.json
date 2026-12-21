@@ -1,0 +1,38 @@
+{
+  "phase": 1,
+  "task_id": "P1-01",
+  "title": "Rust workspace and dependency boundaries",
+  "objective": "建立经 Phase 0 批准的 Rust Workspace 骨架和依赖规则测试。",
+  "dependencies": [
+    "P0-01",
+    "P0-02",
+    "P0-08"
+  ],
+  "allowed_paths": [
+    "Cargo.toml",
+    "{{PROJECT_ROOT}}/apps/**",
+    "{{PROJECT_ROOT}}/crates/domain/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/crates/contracts/**",
+    "docs/design-intelligence-workbench/architecture/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "仅创建非空且有责任的模块；不为每个概念建 crate",
+    "Domain 依赖图无 GUI/DB/network/SDK",
+    "Desktop/CLI/API/MCP 接入同一 Application Facade",
+    "Cargo features 与 target matrix 文档化"
+  ],
+  "required_tests": [
+    "cargo fmt --check",
+    "cargo check --workspace",
+    "dependency architecture test"
+  ],
+  "rollback": "删除新 crate 可回滚；不得改写已有业务实现。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

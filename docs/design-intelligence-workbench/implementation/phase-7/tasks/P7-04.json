@@ -1,0 +1,39 @@
+{
+  "phase": 7,
+  "task_id": "P7-04",
+  "title": "Security and release gate",
+  "objective": "完成权限越权、路径逃逸、密钥泄漏、日志脱敏、来源撤销、供应链和许可证检查。",
+  "dependencies": [
+    "P7-01",
+    "P7-02",
+    "P7-03"
+  ],
+  "allowed_paths": [
+    "docs/design-intelligence-workbench/security/**",
+    "{{PROJECT_ROOT}}/tests/security/**",
+    "docs/design-intelligence-workbench/acceptance/release/**",
+    "Cargo.lock"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "所有 high/critical 漏洞关闭或经用户书面接受",
+    "SBOM/依赖许可证/漏洞报告有版本记录",
+    "无 secrets 检测命中",
+    "拒绝任意 SQL/Shell/站点采集/代码执行",
+    "发布包具备签名/校验、迁移与恢复说明"
+  ],
+  "required_tests": [
+    "authorization penetration tests",
+    "secret scan",
+    "path traversal suite",
+    "dependency audit",
+    "release artifact verification"
+  ],
+  "rollback": "阻断发布，不回滚安全控制；依赖风险记录并升级修复。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

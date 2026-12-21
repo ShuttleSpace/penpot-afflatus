@@ -1,0 +1,42 @@
+{
+  "skill_id": "penpot-review-loop",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Convert human review feedback into issues and safe incremental ChangeSets.",
+  "inputs": [
+    "project_id",
+    "review_feedback",
+    "penpot_anchor_refs",
+    "baseline_ref"
+  ],
+  "outputs": [
+    "review_issue_refs",
+    "proposed_changeset_ref",
+    "conflicts",
+    "verification_plan"
+  ],
+  "capability_allowlist": [
+    "review_issue.read",
+    "review_issue.create",
+    "penpot.file.inspect",
+    "penpot.changeset.create",
+    "penpot.verify.read"
+  ],
+  "mutating_tools": [
+    "review_issue.create",
+    "penpot.changeset.create"
+  ],
+  "human_approval": "Human approves every write; targeted manual edits require conflict report.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "phase": 0,
+  "task_id": "P0-08",
+  "title": "MCP/CLI shared Application and auth proof",
+  "objective": "证明 Desktop/CLI/REST/MCP 计划共用 Application Facade，调用同一用例并受一致授权。",
+  "dependencies": [],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/agent-gateway/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/mcp-cli.md"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "MCP 与 CLI 对同一测试用例得到一致结果",
+    "无有效 grant 的 Agent 请求被拒绝",
+    "idempotency same-key same-body replay；different-body conflict",
+    "loopback-only service与短期 token handshake，不泄漏 argv/URL/log",
+    "无任意 SQL/Shell/路径/execute_code 工具"
+  ],
+  "required_tests": [
+    "MCP contract test",
+    "CLI integration test",
+    "authorization boundary test",
+    "idempotency test",
+    "secret scanning"
+  ],
+  "rollback": "原型仅撤销服务和临时 token；不改变系统凭据。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "phase": "P0-03",
+  "versions": {
+    "penpot": "2.18.7",
+    "mcp_server": "1.0.0",
+    "mcp_mcp_image": "2.17.0",
+    "probe_version_line": "penpot=2.18.7 file=DIW Phase0 Probe revn=14 mcp_tools=execute_code,high_level_overview,penpot_api_info,export_shape"
+  },
+  "mcp_tools": [
+    "execute_code",
+    "high_level_overview",
+    "penpot_api_info",
+    "export_shape"
+  ],
+  "capabilities": [
+    {
+      "capability": "inspect",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "fileId": "83d42b2e-c491-8073-8009-202f3414356e",
+        "fileName": "DIW Phase0 Probe",
+        "revn": 14,
+        "pageId": "83d42b2e-c491-8073-8009-202f3414356f",
+        "pageName": "Page 1",
+        "pageCount": 1,
+        "selectionCount": 0,
+        "getShapeById": "board",
+        "findShapes": [
+          "7d18e619-6124-808d-8009-20399556e07f"
+        ],
+        "pluginDataReadback": "inspect-marker",
+        "validateErrors": 0,
+        "findVersions": "callable"
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "penpot.currentUser is not readable through execute_code: permission user:read is not granted by the MCP plugin session.",
+        "findVersions/saveVersion are async and were not exercised; listed as callable only."
+      ]
+    },
+    {
+      "capability": "page",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "created": "7d18e619-6124-808d-8009-2039956a4817",
+        "listed": [
+          "Page 1",
+          "PROBE temp page"
+        ],
+        "opened": true,
+        "returned": true,
+        "pageCountAfterRemove": 1
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "Page create/open/rename/remove works; penpot.currentFile.pages is the authoritative list."
+      ]
+    },
+    {
+      "capability": "shape",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "board": {
+          "id": "7d18e619-6124-808d-8009-20399573288d",
+          "type": "board",
+          "width": 300,
+          "height": 200,
+          "children": 3,
+          "layout": {
+            "dir": "row",
+            "rowGap": 0,
+            "columnGap": 0
+          }
+        },
+        "rectangle": {
+          "id": "7d18e619-6124-808d-8009-203995749928",
+          "type": "rectangle",
+          "fills": 1,
+          "fillColor": "#3366ff"
+        },
+        "ellipse": {
+          "id": "7d18e619-6124-808d-8009-2039957651e6",
+          "type": "ellipse"
+        },
+        "text": {
+          "id": "7d18e619-6124-808d-8009-2039957898e8",
+          "type": "text"
+        },
+        "group": {
+          "id": "7d18e619-6124-808d-8009-2039957a0537",
+          "type": "group",
+          "children": 2
+        },
+        "svg": {
+          "id": "7d18e619-6124-808d-8009-2039957b3910",
+          "type": "group"
+        },
+        "resizeReadback": true
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "createShapeFromSvg returns a group (svg-raw children); flex layout defaults dir=row.",
+        "board.addGridLayout was not exercised separately; layout engine presence verified via flex."
+      ]
+    },
+    {
+      "capability": "text",
+      "status": "partial",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "id": "7d18e619-6124-808d-8009-203995861d7a",
+        "type": "text",
+        "characters": "Hello DIW",
+        "fontSize": "20",
+        "fontFamily": "Inter",
+        "defaultFont": "sourcesanspro",
+        "fontErr": null,
+        "fontWeight": "400",
+        "fills": 1,
+        "positionsReadback": {
+          "x": 0,
+          "y": 0
+        },
+        "editable": true
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "fontFamily must be a family present in the Penpot font registry (Arial rejected with \"Value not valid: Arial\"); valid Inter accepted; default sourcesanspro.",
+        "fontWeight = \"600\" read back as \"400\"; verify font variant before relying on weight mapping."
+      ]
+    },
+    {
+      "capability": "image",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "imageId": "83d42b2e-c491-8073-8009-2039959534e4",
+        "imageWidth": 1,
+        "imageHeight": 1,
+        "mtype": "image/png",
+        "rectId": "7d18e619-6124-808d-8009-203995a0ae42",
+        "fillHasImage": true,
+        "readbackImageId": "83d42b2e-c491-8073-8009-2039959534e4"
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "Images are embedded as Fill.fillImage (uploadMediaData); the Image shape type is deprecated in 2.18.7."
+      ]
+    },
+    {
+      "capability": "component",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "componentId": "7d18e619-6124-808d-8009-203995a92ae0",
+        "componentName": "Button",
+        "mainInstanceId": "7d18e619-6124-808d-8009-203995a623fd",
+        "instanceId": "7d18e619-6124-808d-8009-203995a9dc1b",
+        "instanceType": "board",
+        "listedInLocalLibrary": [],
+        "isVariant": false
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "Setting name to \"PROBE / Button\" splits into path=\"PROBE\" and name=\"Button\"; look components up by path+name.",
+        "Instances are boards (instanceType board) and expose mainInstance()/instance()."
+      ]
+    },
+    {
+      "capability": "variables",
+      "status": "partial",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "setId": "7d18e619-6124-808d-8009-203995b8262d",
+        "tokenId": "7d18e619-6124-808d-8009-203995b97307",
+        "tokenType": "color",
+        "tokenName": "color.brand",
+        "resolvedValue": "#3366FF",
+        "dimensionToken": {
+          "id": "7d18e619-6124-808d-8009-203995ba27c4",
+          "type": "dimension",
+          "value": "16"
+        },
+        "setsInCatalog": [
+          "P0-03 probe set"
+        ],
+        "appliedFill": "#000000",
+        "themes": []
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "token names are dot-separated letter/digit paths (slash rejected: \"color/brand\").",
+        "Tokens can be created/read back (color resolvedValueString), but applyToShapes(['fill']) returned without error and fills[0] readback showed no color/ref change; treat shape binding as unverified/partial until confirmed in UI.",
+        "applyToShapes(['fillColor']/['all']) rejects property names; only 'fill' is accepted for color tokens."
+      ]
+    },
+    {
+      "capability": "prototype",
+      "status": "supported",
+      "tool": "execute_code",
+      "input": {
+        "kind": "try {",
+        "mode": "plugin API via compiled code"
+      },
+      "output": {
+        "interactionShape": "7d18e619-6124-808d-8009-203995cb982a",
+        "readback": [
+          {
+            "trigger": "click",
+            "action": "navigate-to"
+          }
+        ],
+        "flowCount": 1,
+        "flows": [
+          {
+            "name": "Flow 1",
+            "startingBoard": "7d18e619-6124-808d-8009-203995ca2f3b"
+          }
+        ],
+        "triggerValues": [
+          "click",
+          "mouse-enter",
+          "mouse-leave",
+          "after-delay"
+        ]
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "addInteraction('click',{type:'navigate-to',destination}) works and auto-creates a Flow; triggers available: click, mouse-enter, mouse-leave, after-delay."
+      ]
+    },
+    {
+      "capability": "export",
+      "status": "supported",
+      "tool": "export_shape + execute_code",
+      "input": {
+        "format": "png",
+        "mode": "shape",
+        "markup": "svg",
+        "style": "css"
+      },
+      "output": {
+        "plugin": {
+          "boardId": "7d18e619-6124-808d-8009-203995d2fc14",
+          "rectId": "7d18e619-6124-808d-8009-203995d38d08",
+          "exportsReadback": [
+            {
+              "type": "png",
+              "scale": 1,
+              "suffix": "",
+              "skipChildren": false
+            }
+          ],
+          "generateMarkupLength": 1978,
+          "generateStyleLength": 334
+        },
+        "export_shape": {
+          "pngBytes": 346,
+          "pngMagic": "89504e470d0a1a0a"
+        }
+      },
+      "readback": true,
+      "version": {
+        "penpot": "2.18.7",
+        "mcp": "2.17.0"
+      },
+      "limitations": [
+        "export_shape returns PNG base64; shape.exports array + generateMarkup(svg)/generateStyle(css) work.",
+        "PDF/JPEG/WebP export types are declared in Export.type but only PNG via export_shape was probed."
+      ]
+    }
+  ],
+  "gateway_allowlist_draft": [
+    {
+      "operation": "penpot.inspect.read",
+      "maps_to": "execute_code (compiled read query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.page.read",
+      "maps_to": "execute_code (compiled page query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.shape.read",
+      "maps_to": "execute_code (compiled shape query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.text.read",
+      "maps_to": "execute_code (compiled text query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.image.read",
+      "maps_to": "execute_code (compiled image query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.component.read",
+      "maps_to": "execute_code (compiled component query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.variables.read",
+      "maps_to": "execute_code (compiled token query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.prototype.read",
+      "maps_to": "execute_code (compiled interaction query)",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.export.shape",
+      "maps_to": "export_shape",
+      "requires": "penpot:read"
+    },
+    {
+      "operation": "penpot.shape.create|update|delete",
+      "maps_to": "ChangeSet operation (P0-04 approved)",
+      "requires": "penpot:write + approved ChangeSet"
+    },
+    {
+      "operation": "penpot.page.create|rename|delete",
+      "maps_to": "ChangeSet operation",
+      "requires": "penpot:write + approved ChangeSet"
+    },
+    {
+      "operation": "penpot.component.create|instance",
+      "maps_to": "ChangeSet operation",
+      "requires": "penpot:write + approved ChangeSet"
+    },
+    {
+      "operation": "penpot.variables.apply",
+      "maps_to": "ChangeSet operation",
+      "requires": "penpot:write + approved ChangeSet"
+    },
+    {
+      "operation": "penpot.prototype.create",
+      "maps_to": "ChangeSet operation",
+      "requires": "penpot:write + approved ChangeSet"
+    },
+    {
+      "operation": "raw execute_code",
+      "maps_to": "FORBIDDEN for external agents; internal compiled operations only",
+      "requires": "never exposed"
+    }
+  ],
+  "generated_at": "2026-12-20T14:23:21Z",
+  "unsupported": [
+    {
+      "capability": "raw execute_code exposure to external agents",
+      "reason": "Gateway must only expose compiled whitelist Operations; execute_code stays internal (v4 API contract)."
+    },
+    {
+      "capability": "currentUser/version history read via execute_code",
+      "reason": "user:read permission not granted in the MCP plugin session (unverified/unsupported in this session)."
+    }
+  ],
+  "notes": [
+    "High-level overview + API docs provide type signatures; actual writes verified by readback.",
+    "No user identity/creation-version query via execute_code: penpot.currentUser raises permission user:read not granted.",
+    "Official MCP exposes 4 tools only; all fine-grained capabilities go through plugin execute_code wrapping the Penpot Plugin API."
+  ]
+}

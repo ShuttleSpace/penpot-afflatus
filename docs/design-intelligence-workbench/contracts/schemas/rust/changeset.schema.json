@@ -1,0 +1,284 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/changeset.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "CreateFramePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "format": "double",
+          "type": "number"
+        },
+        "layout_mode": {
+          "$ref": "#/definitions/LayoutModeDto"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "format": "double",
+          "type": "number"
+        },
+        "x": {
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "height",
+        "layout_mode",
+        "name",
+        "width",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "CreatePagePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "CreateShapePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "format": "double",
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shape_type": {
+          "type": "string"
+        },
+        "width": {
+          "format": "double",
+          "type": "number"
+        },
+        "x": {
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "height",
+        "name",
+        "shape_type",
+        "width",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "LayoutModeDto": {
+      "enum": [
+        "absolute",
+        "stack",
+        "grid"
+      ],
+      "type": "string"
+    },
+    "PenpotOperationDto": {
+      "oneOf": [
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/definitions/CreatePagePayload"
+            },
+            "risk": {
+              "$ref": "#/definitions/RiskDto"
+            },
+            "target_ref": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "create_page"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "risk",
+            "target_ref",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/definitions/CreateFramePayload"
+            },
+            "risk": {
+              "$ref": "#/definitions/RiskDto"
+            },
+            "target_ref": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "create_frame"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "risk",
+            "target_ref",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/definitions/CreateShapePayload"
+            },
+            "risk": {
+              "$ref": "#/definitions/RiskDto"
+            },
+            "target_ref": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "create_shape"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "risk",
+            "target_ref",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "payload": {
+              "$ref": "#/definitions/SetDesignTokenPayload"
+            },
+            "risk": {
+              "$ref": "#/definitions/RiskDto"
+            },
+            "target_ref": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "set_design_token"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "risk",
+            "target_ref",
+            "type"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "operation_id": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "operation_id"
+      ],
+      "type": "object"
+    },
+    "RiskDto": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
+    },
+    "SetDesignTokenPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "token_name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "token_name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "base_snapshot_hash": {
+      "$ref": "#/definitions/Sha256"
+    },
+    "content_hash": {
+      "$ref": "#/definitions/Sha256"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/definitions/PenpotOperationDto"
+      },
+      "type": "array"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "base_snapshot_hash",
+    "content_hash",
+    "id",
+    "operations",
+    "status"
+  ],
+  "title": "ChangeSetDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

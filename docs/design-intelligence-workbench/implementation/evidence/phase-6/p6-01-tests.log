@@ -1,0 +1,15 @@
+
+
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/p6_01_handoff.rs (target/debug/build/di-handoff/65e688cff287c5d7/out/p6_01_handoff-65e688cff287c5d7)
+
+running 4 tests
+test manifest_schema_tests ... ok
+test artifact_integrity_tests ... ok
+test bundle_roundtrip ... ok
+test rights_export_tests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+

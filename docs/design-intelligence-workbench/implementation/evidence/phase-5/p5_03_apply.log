@@ -1,0 +1,12 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/p5_03_apply.rs (target/debug/build/di-penpot/e3f586e20f8c8b5a/out/p5_03_apply-e3f586e20f8c8b5a)
+
+running 4 tests
+test real_read_back_visual_structural_tests ... ok
+test approval_hash_binding_tests ... ok
+test partial_apply_recovery ... ok
+test crash_boundary_tests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+

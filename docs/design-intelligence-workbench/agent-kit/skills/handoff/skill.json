@@ -1,0 +1,42 @@
+{
+  "skill_id": "handoff",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Generate a versioned, auditable Design Handoff from an approved baseline.",
+  "inputs": [
+    "project_id",
+    "baseline_ref",
+    "handoff_options"
+  ],
+  "outputs": [
+    "handoff_ref",
+    "manifest_ref",
+    "artifact_hashes",
+    "validation_report",
+    "rights_attribution"
+  ],
+  "capability_allowlist": [
+    "project.read",
+    "design_ir.read",
+    "baseline.read",
+    "asset.export",
+    "handoff.create",
+    "handoff.read"
+  ],
+  "mutating_tools": [
+    "handoff.create"
+  ],
+  "human_approval": "Human approves baseline and exports; recheck rights at export time.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

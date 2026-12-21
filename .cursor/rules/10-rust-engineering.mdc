@@ -1,0 +1,7 @@
+---
+description: Rust implementation rules for the nested product workspace.
+globs: ["**/apps/**/*.rs", "**/crates/**/*.rs", "**/tests/**/*.rs", "**/benches/**/*.rs"]
+alwaysApply: false
+---
+
+Follow `docs/design-intelligence-workbench/quality/RUST-ENGINEERING-STYLE.md` and `docs/design-intelligence-workbench/architecture/dependency-rules.md`. Use typed errors and explicit domain types; avoid production unwrap/expect/panic/todo, needless abstractions/dependencies, blocking async/UI work, unbounded concurrency and unjustified unsafe. Run fmt, Clippy with warnings denied and relevant tests.

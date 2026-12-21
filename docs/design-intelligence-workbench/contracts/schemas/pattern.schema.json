@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/pattern.schema.json",
+  "title": "PatternDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "structure": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "maxItems": 500
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "maxItems": 200
+    },
+    "interaction_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2000
+      },
+      "maxItems": 200
+    },
+    "platform_notes": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "when_to_use": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "when_not_to_use": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "tradeoffs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 1000
+      },
+      "maxItems": 100
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "maxItems": 500
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "verified",
+        "deprecated"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "category",
+    "problem",
+    "structure",
+    "variants",
+    "interaction_notes",
+    "platform_notes",
+    "when_to_use",
+    "when_not_to_use",
+    "tradeoffs",
+    "evidence_refs",
+    "confidence",
+    "status"
+  ],
+  "x-contract-version": "1.0.0"
+}

@@ -1,0 +1,9 @@
+test_approval_escalation_tests (test_agent_kit.ApprovalEscalationTests.test_approval_escalation_tests) ... ok
+test_host_export_roundtrip (test_agent_kit.HostExportRoundtripTests.test_host_export_roundtrip) ... ok
+test_manifest_schema_tests (test_agent_kit.ManifestSchemaTests.test_manifest_schema_tests) ... ok
+test_tool_allowlist_tests (test_agent_kit.ToolAllowlistTests.test_tool_allowlist_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.085s
+
+OK

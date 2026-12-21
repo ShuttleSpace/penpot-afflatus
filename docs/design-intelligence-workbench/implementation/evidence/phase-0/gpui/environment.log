@@ -1,0 +1,40 @@
+# P0-01 environment
+
+captured_at_utc: 2026-12-20T13:48:12Z
+
+## toolchain
+rustc 1.100.1 (20ddd0171 2026-11-25)
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+## os
+ProductName:		macOS
+ProductVersion:		26.7
+BuildVersion:		25G229
+arm64
+
+## cpu
+Apple M4 Pro
+12
+25769803776
+
+## gpu
+Graphics/Displays:
+
+    Apple M4 Pro:
+
+      Chipset Model: Apple M4 Pro
+      Type: GPU
+      Bus: Built-In
+      Total Number of Cores: 16
+      Vendor: Apple (0x106b)
+      Metal Support: Metal 4
+      Displays:
+        MateView:
+          Resolution: 3840 x 2560
+          UI Looks like: 1920 x 1280 @ 60.00Hz
+
+## xcode/ld
+/Applications/Xcode.app/Contents/Developer
+@(#)PROGRAM:ld PROJECT:ld-27200
+BUILD 20:06:39 Nov 10 2026

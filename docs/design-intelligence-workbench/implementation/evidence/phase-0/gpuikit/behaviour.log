@@ -1,0 +1,46 @@
+# P0-02 GPUiKit adoption gate — behaviour log
+
+captured_at_utc: 2026-12-20T14:07:56Z
+binary: prototypes/gpuikit/target/debug/di-gpuikit-prototype
+upstream: gpuikit 0.9.0 git rev 03006cfbfacdecbc1804e09048ffcd2ecf21f09e (MIT OR Apache-2.0)
+host: macOS 26.7 arm64; window 1120x720
+
+## Components exercised
+- Button (Filled): Create ChangeSet, Preview, Apply - renders, hover/active states present in source
+- Button (Destructive): Reject - renders with destructive palette
+- Button (Disabled): Disabled - renders at 0.65 opacity, cursor_not_allowed, not_focusable
+- TextField: search field accepts click focus and typed input (see screenshots/typed-input.png)
+- List with section header: 'GPUikit components' + 5 rows, no clipping at 1120x720
+- Popover: anchored overlay opens under the trigger (screenshots/popover-open.png)
+- Sidebar + SidebarTrigger: rail trigger at 8,119 20x20; sidebar is AXLandmarkComplementary titled 'Navigation'
+
+## Resize
+- 1120x720: no clipping (screenshots/components.png)
+- 760x720: no clipping, buttons stay on one row (screenshots/narrow-760.png)
+- 560x720: sidebar overlaps content, title and toolbar clipped, text under the sidebar is cut mid-word (screenshots/narrow-560.png)
+  verdict: no responsive collapse below ~760pt; the sidebar has a fixed rems(14) width and no breakpoint
+
+## Keyboard
+- Click into the search field then type 'abc': text appears with a visible focus ring (screenshots/typed-input.png).
+  Keyboard input and focus styling work.
+- Tab: no effect. 7 presses of keycode 48 posted to the app pid, and the same via cghidEventTap after activating,
+  produced byte-identical screenshots (sha256 8c8aa98a1dde... for three consecutive captures).
+  AX focused element stays AXWindow; it never becomes a control.
+  cause: gpui has no default key binding for focus traversal - 'tab' appears in gpui-unofficial 1.18.0 only in
+  keymap tests (src/keymap.rs:833-886) and no actions!() declares a focus action. window.focus_next() exists
+  (src/window.rs:2093) but an app must call it from its own handler. The GPUiKit prototype has no on_key_down,
+  so nothing consumes Tab. The GPUI prototype (P0-01) works only because it handles keys itself.
+  consequence: every Afflatus screen must bind Tab/Shift-Tab to window.focus_next(); it is not inherited from the toolkit.
+
+## Accessibility tree
+See accessibility-tree.log and accessibility-tree-popover.log. Exposed: sidebar landmark, 7 buttons by name.
+Not exposed: the text field, the list and its rows, the popover panel and its text.
+  cause: GPUiKit announces only Button, Splitter, Command, Dialog, Sidebar, SidebarTrigger, Field, Combobox,
+  Listbox, Select, Calendar, Fieldset (grep 'impl Accessible for' src). TextField, List and Popover have no
+  impl, so they emit no node. Listbox (which does announce) is the accessible list primitive, not List.
+  consequence: a screen-reader user cannot reach search, the component list, or popover content.
+
+## AX action support
+AXPress on nav items (GPUI prototype) works; AXPress on GPUiKit 'Inspect token' returns success but opens nothing
+because the trigger is not exposed with a press action (actions=[]). Real clicks work only through a HID-tap
+event after activating the app; posting to the pid alone does not reach the GPUiKit buttons.

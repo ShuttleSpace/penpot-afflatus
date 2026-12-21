@@ -1,0 +1,369 @@
+$ cargo test --workspace
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 1 warning (run `cargo fix --lib -p di-application` to apply 1 suggestion)
+warning: `di-application` (lib test) generated 1 warning (1 duplicate)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+  --> crates/application/tests/policy.rs:96:9
+   |
+96 |     let mut store = FakeStore::default();
+   |         ----^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: `di-storage` (lib test) generated 2 warnings (2 duplicates)
+warning: `di-application` (test "policy") generated 1 warning (run `cargo fix --test "policy" -p di-application` to apply 1 suggestion)
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/lib.rs:57:4
+   |
+57 | fn parse_dt(v: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/phase3.rs:18:4
+   |
+18 | fn parse_dt(value: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+
+warning: function `escape_like` is never used
+   --> crates/retrieval/src/phase3.rs:488:4
+    |
+488 | fn escape_like(value: &str) -> String {
+    |    ^^^^^^^^^^^
+
+warning: `di-retrieval` (lib) generated 3 warnings
+warning: `di-retrieval` (lib test) generated 3 warnings (3 duplicates)
+warning: unused import: `ImportStatus`
+ --> apps/workbench/src/phase2.rs:3:69
+  |
+3 |     ImportBatch, ImportDisposition, ImportFileInput, ImportService, ImportStatus, KnowledgeService,
+  |                                                                     ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (lib) generated 1 warning (run `cargo fix --lib -p di-workbench` to apply 1 suggestion)
+warning: `di-workbench` (lib test) generated 1 warning (1 duplicate)
+warning: enum `ProviderMode` is never used
+  --> apps/workbench/tests/phase3.rs:83:6
+   |
+83 | enum ProviderMode {
+   |      ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (test "phase3") generated 1 warning
+warning: unused dependency `di-api`
+  --> apps/workbench/Cargo.toml:22:1
+   |
+22 | di-api = { path = "../../crates/api" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `di-api`
+help: to still use for development builds, move to `dev-dependencies`
+warning: unused dependency `di-jobs`
+  --> apps/workbench/Cargo.toml:20:1
+   |
+20 | di-jobs = { path = "../../crates/jobs" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `di-jobs`
+warning: `di-workbench` (manifest) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/build/di-api/9dd3ffa244ee0a3c/out/di_api-9dd3ffa244ee0a3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-application/65e67e9df66c4b14/out/di_application-65e67e9df66c4b14)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/build/di-application/7b61e79c917f3c30/out/policy-7b61e79c917f3c30)
+
+running 3 tests
+test lineage_intersection_tests ... ok
+test secret_redaction_test ... ok
+test revocation_integration ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-asset-store/a2671e7c21751759/out/di_asset_store-a2671e7c21751759)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/assets.rs (target/debug/build/di-asset-store/583753fe8ba2178f/out/assets-583753fe8ba2178f)
+
+running 4 tests
+test symlink_escape_test ... ok
+test crash_injection_recovery_and_staging_cleanup ... ok
+test mime_sniff_and_extension_dual_validation ... ok
+test hash_consistency_and_namespace_bound_dedupe ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (target/debug/build/di-contracts/f087b207ee084a41/out/di_contracts-f087b207ee084a41)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (target/debug/build/di-contracts/aab1e398b7923ebc/out/contracts-aab1e398b7923ebc)
+
+running 3 tests
+test snake_case_enum_dates_hash_confidence_validation ... ok
+test jsonschema_positive_negative_fixtures ... ok
+test schema_generation_diff ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/di-domain/22412cb94d015516/out/di_domain-22412cb94d015516)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/build/di-domain/fe733087e64cf50c/out/policy-fe733087e64cf50c)
+
+running 1 test
+test policy_matrix_tests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-embedding/063031c89f085b44/out/di_embedding-063031c89f085b44)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-ingestion/abc363cc20815b92/out/di_ingestion-abc363cc20815b92)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ingestion.rs (target/debug/build/di-ingestion/60165430440eeedb/out/ingestion-60165430440eeedb)
+
+running 4 tests
+test zip_slip_test ... ok
+test symlink_escape_test ... ok
+test large_file_quota_test ... ok
+test depth_file_count_and_extension_limits_are_enforced ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/di-intelligence/d6e7a4d23e87dc80/out/di_intelligence-d6e7a4d23e87dc80)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-jobs/b1a8845f787fec28/out/di_jobs-b1a8845f787fec28)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/jobs.rs (target/debug/build/di-jobs/b0a40493f3c36f90/out/jobs-b0a40493f3c36f90)
+
+running 5 tests
+test dag_cycle_rejection_and_unique_task_and_idempotency_keys ... ok
+test cancel_race_and_task_lease_ownership ... ok
+test dag_dependencies_and_bounded_retry_with_backoff ... ok
+test outbox_delivery_is_at_least_once_with_inbox_deduplication ... ok
+test restart_recovers_expired_lease_and_enforces_bounded_attempts ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running unittests src/lib.rs (target/debug/build/di-retrieval/aba449e97e28e317/out/di_retrieval-aba449e97e28e317)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-storage/9cae9ff9888e5b14/out/di_storage-9cae9ff9888e5b14)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/storage.rs (target/debug/build/di-storage/f84204c6fb9b66c3/out/storage-f84204c6fb9b66c3)
+
+running 7 tests
+test fresh_migration_test ... ok
+test v4_fixture_upgrades_through_003_and_004_with_legacy_lineage ... ok
+test foreign_keys_and_asset_digest_uniqueness_are_enforced ... ok
+test changed_migration_is_rejected_by_checksum ... ok
+test failed_migration_rolls_back_atomically ... ok
+test rights_lineage_intersection_and_revocation_are_atomic ... ok
+test single_writer_lock_backup_and_restore ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running unittests src/lib.rs (target/debug/build/di-vision/018bcae8eba18982/out/di_vision-018bcae8eba18982)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/di-workbench/89e40717eaedd47f/out/di_workbench-89e40717eaedd47f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/architecture.rs (target/debug/build/di-workbench/707b1521613b5a5f/out/architecture-707b1521613b5a5f)
+
+running 2 tests
+test all_transports_share_application_facade ... ok
+test dependency_architecture_test ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase2.rs (target/debug/build/di-workbench/d44e7d7d9c258d4e/out/phase2-d44e7d7d9c258d4e)
+
+running 15 tests
+test api_error_serializes_contract_fields ... ok
+test brief_version_conflict ... ok
+test quarantine_policy_tests ... ok
+test ui_cancellation_restore_tests ... ok
+test crud_integration ... ok
+test entity_lifecycle_tests ... ok
+test pagination_stable_cursor_tests ... ok
+test search_relevance_fixture ... ok
+test import_manifest_tests ... ok
+test fts_policy_filtering_tests ... ok
+test api_contract_tests ... ok
+test project_use_case_integration ... ok
+test verification_separation_tests ... ok
+test zip_safety_tests ... ok
+test large_dataset_benchmark ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+
+     Running tests/phase3.rs (target/debug/build/di-workbench/26416dc938866ec2/out/phase3-26416dc938866ec2)
+
+running 6 tests
+test phase3_domain_validation_and_coordinate_roundtrip ... ok
+test phase3_observation_regions_and_human_verification ... ok
+test phase3_research_run_resume_reference_lock_and_revocation ... ok
+test phase3_unified_retrieval_cursor_rights_embedding_rebuild ... ok
+test phase3_research_compare_evidence_gaps_and_persistence ... ok
+test phase3_provider_boundaries_policy_timeout_cancel_retry ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+   Doc-tests di_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_application
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_asset_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_contracts
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_embedding
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_ingestion
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_intelligence
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_jobs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_retrieval
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_vision
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests di_workbench
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

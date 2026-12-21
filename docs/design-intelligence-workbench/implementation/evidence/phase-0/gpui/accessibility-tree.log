@@ -1,0 +1,13 @@
+pid=54818 windows=1
+AXWindow/AXStandardWindow title=Afflatus GPUI Prototype [FOCUSED]
+  AXGroup/AXUnknown
+  AXButton/AXCloseButton
+  AXButton/AXFullScreenButton
+    AXGroup
+  AXButton/AXMinimizeButton
+  AXStaticText value=Afflatus GPUI Prototype
+--- role counts
+3	AXButton
+2	AXGroup
+1	AXStaticText
+1	AXWindow

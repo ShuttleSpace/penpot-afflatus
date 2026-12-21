@@ -1,0 +1,40 @@
+# P0-01 clean build (clean environment from documented commands)
+
+captured_at_utc: 2026-12-20T13:57:14Z
+cwd: prototypes/gpui
+command: rm -rf target && cargo build
+
+   Compiling lazy_static v1.5.1
+   Compiling pollster v0.4.0
+   Compiling inventory v0.3.27
+   Compiling float-ord v0.3.2
+   Compiling ttf-parser v0.25.1
+   Compiling raw-window-handle v0.6.2
+   Compiling accesskit_consumer v0.38.0
+   Compiling objc2-app-kit v0.2.2
+   Compiling objc2-uniform-type-identifiers v0.3.2
+   Compiling objc2-core-text v0.3.2
+   Compiling objc2-security v0.3.2
+   Compiling linktime-proc-macro v0.2.3
+   Compiling link-section v0.19.5
+   Compiling mach2 v0.6.0
+   Compiling objc2-app-kit v0.3.2
+   Compiling objc2-user-notifications v0.3.2
+   Compiling ctor v1.0.15
+   Compiling accesskit_macos v0.26.3
+   Compiling gpui-macos-gpui-unofficial v1.32.0
+   Compiling gpui-platform-gpui-unofficial v1.32.0
+   Compiling di-gpui-prototype v0.1.0 (/Users/humphrey/Project/Combine/penpot-afflatus/prototypes/gpui)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 43.15s
+real 43.18
+user 249.71
+sys 18.36
+
+EXIT=0
+
+## smoke: binary starts, opens window, quits
+command: ./target/debug/di-gpui-prototype --tab 0 & sleep 5; pgrep; pkill
+pid: 54274
+window: 10102	di-gpui-prototype	Afflatus GPUI Prototype	1100x792
+stderr/stdout of run:
+exit after SIGTERM: expected (pkill)

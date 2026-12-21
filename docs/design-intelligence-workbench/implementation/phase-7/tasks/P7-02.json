@@ -1,0 +1,38 @@
+{
+  "phase": 7,
+  "task_id": "P7-02",
+  "title": "Performance, memory and large-library hardening",
+  "objective": "对固定数据集执行启动、空闲 CPU、RSS、图库滚动、FTS、图片处理和并发基准。",
+  "dependencies": [
+    "P2-03",
+    "P3-03",
+    "P7-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/benches/**",
+    "docs/design-intelligence-workbench/performance/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/crates/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "基准记录设备、OS、Rust build profile、数据规模和命令",
+    "初始目标预算逐项给出实测值/偏差",
+    "大库查询分页和渲染虚拟化",
+    "后台任务不会阻塞 UI；缓存有上限和清理策略"
+  ],
+  "required_tests": [
+    "cold start benchmark",
+    "idle CPU/RSS sampling",
+    "large corpus FTS",
+    "gallery scroll profile",
+    "asset cache stress"
+  ],
+  "rollback": "性能优化逐项提交；回退不改变协议/数据。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

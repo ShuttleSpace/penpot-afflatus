@@ -1,0 +1,7 @@
+---
+description: Contract, Schema, migration and documentation consistency.
+globs: ["docs/design-intelligence-workbench/contracts/**", "docs/design-intelligence-workbench/database/**", "docs/design-intelligence-workbench/domain/**", "docs/design-intelligence-workbench/design-ir/**", "docs/design-intelligence-workbench/quality/**", "**/crates/contracts/**"]
+alwaysApply: false
+---
+
+Follow the canonical contracts in `docs/design-intelligence-workbench/`. Keep Rust DTOs, JSON Schemas, examples, versioning and compatibility tests synchronized. Never edit a published migration; add a forward migration and test existing data. Mark unverified integration claims honestly.

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/penpot-changeset.schema.json",
+  "title": "Penpot ChangeSet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "penpot_link_id",
+    "session_ref",
+    "file_ref",
+    "base_snapshot_hash",
+    "operations",
+    "impact_summary",
+    "requires_approval"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "penpot_link_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_snapshot_hash": {
+      "type": "string",
+      "minLength": 32
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "type",
+          "target_ref",
+          "payload",
+          "risk",
+          "expected_result"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "create_page",
+              "rename_page",
+              "create_group",
+              "create_shape",
+              "create_text",
+              "create_image",
+              "set_geometry",
+              "set_style",
+              "set_text",
+              "create_component",
+              "create_variant",
+              "create_token",
+              "apply_token",
+              "create_prototype_link"
+            ]
+          },
+          "target_ref": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "precondition": {
+            "type": "object"
+          },
+          "expected_result": {
+            "type": "object"
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "destructive"
+            ]
+          }
+        }
+      }
+    },
+    "impact_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_approval": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}

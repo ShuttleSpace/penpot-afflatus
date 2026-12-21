@@ -1,0 +1,13 @@
+[package]
+name = "di-gpui-prototype"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Phase 0 GPUI desktop feasibility prototype for design-intelligence-workbench"
+
+[dependencies]
+gpui = { package = "gpui-unofficial", version = "1.18" }
+gpui_platform = { package = "gpui-platform-gpui-unofficial", version = "1.18", features = ["font-kit"] }
+
+[profile.dev]
+opt-level = 1

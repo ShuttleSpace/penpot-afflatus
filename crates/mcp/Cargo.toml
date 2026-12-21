@@ -1,0 +1,22 @@
+[package]
+name = "di-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rmcp = { version = "3.16", default-features = false, features = ["server", "transport-io", "transport-async-rw"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "io-std", "io-util", "net", "sync", "time"] }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+sha2.workspace = true
+di-domain = { path = "../domain", features = ["serde"] }
+di-application = { path = "../application" }
+di-contracts = { path = "../contracts" }
+
+[dev-dependencies]
+tempfile.workspace = true
+di-storage = { path = "../storage" }

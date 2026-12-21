@@ -1,0 +1,34 @@
+{
+  "phase": 4,
+  "task_id": "P4-04",
+  "title": "Multi-page Screen Spec and responsive intent",
+  "objective": "实现多页面结构、viewport、状态、交互、可访问性与平台适配 Spec。",
+  "dependencies": [
+    "P4-03"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/design-ir/**",
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/tests/screen-spec/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "至少 iOS/Android 目标样例",
+    "页面状态含 loading/empty/error/permission 等可用状态",
+    "交互触发/动作/目标均可解析",
+    "推断交互/动效标记 inferred 和 confidence",
+    "缺失资源/字体/平台能力出 warning/blocker"
+  ],
+  "required_tests": [
+    "multi-page IR fixtures",
+    "interaction graph tests",
+    "accessibility field tests"
+  ],
+  "rollback": "页面 Spec 是版本化文档，可回到前一版本。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

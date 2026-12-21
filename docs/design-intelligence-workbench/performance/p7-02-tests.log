@@ -1,0 +1,93 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `set`
+   --> crates/application/src/phase4.rs:203:13
+    |
+203 |         let set = self
+    |             ^^^ help: if this is intentional, prefix it with an underscore: `_set`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 2 warnings (run `cargo fix --lib -p di-application` to apply 2 suggestions)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/lib.rs:57:4
+   |
+57 | fn parse_dt(v: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/phase3.rs:18:4
+   |
+18 | fn parse_dt(value: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+
+warning: function `escape_like` is never used
+   --> crates/retrieval/src/phase3.rs:488:4
+    |
+488 | fn escape_like(value: &str) -> String {
+    |    ^^^^^^^^^^^
+
+warning: `di-retrieval` (lib) generated 3 warnings
+warning: unused import: `ImportStatus`
+ --> apps/workbench/src/phase2.rs:3:69
+  |
+3 |     ImportBatch, ImportDisposition, ImportFileInput, ImportService, ImportStatus, KnowledgeService,
+  |                                                                     ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (lib) generated 1 warning (run `cargo fix --lib -p di-workbench` to apply 1 suggestion)
+warning: stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)
+  |
+  = note: dyld[12970]: Library not loaded: @rpath/libLLVM.dylib
+            Referenced from: <0CD2A5EB-71C0-36E9-A5D6-21645D10A1A1> /Users/humphrey/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-objcopy
+            Reason: tried: '/Users/humphrey/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/humphrey/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/humphrey/lib/libLLVM.dylib' (no such file), '/usr/local/lib/libLLVM.dylib' (no such file), '/usr/lib/libLLVM.dylib' (no such file, not in dyld cache)
+          
+
+warning: `di-workbench` (test "phase7_perf") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running tests/phase7_perf.rs (target/release/build/di-workbench/2426051cbfcedcaa/out/phase7_perf-2426051cbfcedcaa)
+
+running 5 tests
+test asset_cache_stress ... PERF asset_cache entries=70 bytes=64829 evictions=22759 purge_ok=true background_queries=39 ui_frame_p95_ms=0.0000 budget_ui_frame_ms=16
+ok
+test cold_start_benchmark ... PERF cold_start median_ms=0.935 runs_ms=[15.106625000000001, 0.934625, 0.9235, 0.851209, 0.9577500000000001] budget_ms=2000
+ok
+test gallery_scroll_profile ... PERF gallery_scroll rows=50000 frames=300 viewport_px=800 row_px=120 overscan=4 max_window_rows=15 materialized=4485 cache_entries=64 cache_bytes=65536 cache_evictions=4421 p95_ms=0.0027 budget_p95_ms=16
+ok
+test idle_cpu_rss_sampling ... PERF idle elapsed_s=1.505 cpu_seconds=0.0000 idle_cpu_percent=0.001 rss_mb=13.55 budget_rss_mb=200
+ok
+test large_corpus_fts ... PERF large_corpus_fts docs=5000 seed_ms=1780.3 queries=50 page_size=50 p95_ms=3.590 budget_p95_ms=200
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.97s
+

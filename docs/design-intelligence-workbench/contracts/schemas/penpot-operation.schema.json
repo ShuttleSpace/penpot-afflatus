@@ -1,0 +1,861 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/penpot-operation.schema.json",
+  "title": "PenpotOperationDto",
+  "x-contract-version": "1.0.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_page"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreatePagePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_frame"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateFramePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "layout_mode": {
+              "enum": [
+                "absolute",
+                "stack",
+                "grid"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "x",
+            "y",
+            "width",
+            "height",
+            "layout_mode"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_shape"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateShapePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "shape_type": {
+              "enum": [
+                "rect",
+                "ellipse"
+              ]
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fill": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "shape_type",
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_text"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateTextPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "font_family": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "font_size": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "font_weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "name",
+            "text",
+            "x",
+            "y",
+            "width",
+            "height",
+            "font_family",
+            "font_size"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_image"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateImagePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "asset_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fit": {
+              "enum": [
+                "contain",
+                "cover",
+                "fill"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "asset_ref",
+            "x",
+            "y",
+            "width",
+            "height",
+            "fit"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_component"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateComponentPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "root_node_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "component_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "root_node_ref",
+            "component_key"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "create_component_instance"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "CreateComponentInstancePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "component_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "properties": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "variant": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "component_ref",
+            "name",
+            "properties"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "set_design_token"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "SetDesignTokenPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "token_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "token_type": {
+              "enum": [
+                "color",
+                "typography",
+                "spacing",
+                "radius",
+                "shadow",
+                "opacity",
+                "border"
+              ]
+            },
+            "value": {},
+            "expected_token_hash": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "token_name",
+            "token_type",
+            "value"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "set_prototype_interaction"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "SetPrototypeInteractionPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source_node_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "trigger": {
+              "enum": [
+                "tap",
+                "long_press",
+                "hover",
+                "focus",
+                "submit",
+                "dismiss"
+              ]
+            },
+            "action": {
+              "enum": [
+                "navigate",
+                "set_state",
+                "open_overlay",
+                "close_overlay",
+                "scroll_to"
+              ]
+            },
+            "target_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "source_node_ref",
+            "trigger",
+            "action",
+            "target_ref"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "update_node"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "UpdateNodePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expected_node_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "patch": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "expected_node_hash",
+            "patch"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "delete_node"
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "title": "DeleteNodePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expected_node_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "confirmation_reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "expected_node_hash",
+            "confirmation_reason"
+          ]
+        },
+        "precondition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "operation_id",
+        "type",
+        "target_ref",
+        "payload",
+        "risk"
+      ]
+    }
+  ],
+  "description": "Typed allowlist only. No raw script, arbitrary MCP tool name or free-form code payload is accepted."
+}

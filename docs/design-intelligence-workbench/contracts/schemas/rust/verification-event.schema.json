@@ -1,0 +1,49 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/verification-event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "$ref": "#/definitions/Id"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verifier": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "created_at",
+    "decision",
+    "evidence_id",
+    "id",
+    "verifier"
+  ],
+  "title": "VerificationEventDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

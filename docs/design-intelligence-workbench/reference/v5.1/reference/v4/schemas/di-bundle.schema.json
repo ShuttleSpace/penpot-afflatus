@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-intelligence.local/schemas/di-bundle.schema.json",
+  "title": "Design Intelligence Import Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "bundle_id",
+    "created_at",
+    "rights_declaration",
+    "source",
+    "assets"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "di-bundle/v1"
+    },
+    "bundle_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rights_declaration": {
+      "type": "string",
+      "enum": [
+        "user_created",
+        "user_licensed",
+        "open_license",
+        "personal_reference_pending_review"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "source_type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "name"
+        ],
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "store_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "screen_id",
+          "app_id",
+          "name",
+          "asset_ids"
+        ],
+        "properties": {
+          "screen_id": {
+            "type": "string"
+          },
+          "app_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "screen_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "flow_id",
+          "name",
+          "steps"
+        ],
+        "properties": {
+          "flow_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "screen_id",
+                "order"
+              ],
+              "properties": {
+                "screen_id": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "action": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "response": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "path",
+          "mime_type",
+          "role"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.\\.(/|$)).+"
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "role": {
+            "type": "string"
+          },
+          "screen_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "source_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "can_discover",
+        "can_display",
+        "can_analyze_transiently",
+        "can_store_source_url",
+        "can_store_metadata",
+        "can_persist_binary",
+        "can_cache",
+        "can_store_ocr",
+        "can_store_derived_summary",
+        "can_embed",
+        "can_index",
+        "can_export",
+        "requires_attribution",
+        "retention_ttl_seconds"
+      ],
+      "properties": {
+        "can_discover": {
+          "type": "boolean"
+        },
+        "can_display": {
+          "type": "boolean"
+        },
+        "can_analyze_transiently": {
+          "type": "boolean"
+        },
+        "can_store_source_url": {
+          "type": "boolean"
+        },
+        "can_store_metadata": {
+          "type": "boolean"
+        },
+        "can_persist_binary": {
+          "type": "boolean"
+        },
+        "can_cache": {
+          "type": "boolean"
+        },
+        "can_store_ocr": {
+          "type": "boolean"
+        },
+        "can_store_derived_summary": {
+          "type": "boolean"
+        },
+        "can_embed": {
+          "type": "boolean"
+        },
+        "can_index": {
+          "type": "boolean"
+        },
+        "can_index_text": {
+          "type": "boolean",
+          "deprecated": true
+        },
+        "can_export": {
+          "type": "boolean"
+        },
+        "requires_attribution": {
+          "type": "boolean"
+        },
+        "retention_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_status": {
+          "type": "string",
+          "enum": [
+            "allowed",
+            "restricted",
+            "unknown",
+            "needs_review"
+          ]
+        },
+        "terms_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "title": "Embedded Source Policy Snapshot"
+    }
+  }
+}

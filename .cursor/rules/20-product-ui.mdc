@@ -1,0 +1,7 @@
+---
+description: Quiet Studio product UI, UX writing and visual consistency.
+globs: ["**/apps/workbench/**", "**/crates/design-ir/**", "**/crates/penpot/**"]
+alwaysApply: false
+---
+
+Follow `docs/design-intelligence-workbench/quality/PRODUCT-UX-STYLE.md`, `ANTI-AI-SLOP-DESIGN.md` and `VISUAL-REVIEW-CHECKLIST.md`. Workbench uses Quiet Studio: precise, calm, professional and content-first. Reuse semantic tokens and shared components. Do not add fake KPIs/data, decorative filler, generic AI templates, arbitrary styling systems or gratuitous motion. Review actual screenshots; otherwise record `VISUAL_REVIEW_NOT_RUN`.

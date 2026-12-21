@@ -1,0 +1,18 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Rust build outputs
+target/
+**/target/
+
+# OS files
+.DS_Store
+
+# Local databases / Penpot session artifacts
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,32 @@
+{
+  "phase": 0,
+  "task_id": "P0-02",
+  "title": "GPUiKit adoption gate",
+  "objective": "验证 gpuikit 组件适配、主题、布局、无障碍和维护风险；决定采用子集或不采用。",
+  "dependencies": [
+    "P0-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/gpuikit/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "核心目标组件至少覆盖按钮/输入/列表/弹层/导航",
+    "无不可接受的布局/焦点/缩放问题",
+    "记录上游提交、许可证、API/依赖和本地补丁",
+    "给出 adopt/limited-adopt/reject 决策及替代成本"
+  ],
+  "required_tests": [
+    "prototype component tests",
+    "license audit",
+    "manual keyboard and resize tests"
+  ],
+  "rollback": "恢复到 GPUI 基础控件原型；无产品代码迁移。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

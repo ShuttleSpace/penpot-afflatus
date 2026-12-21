@@ -1,0 +1,36 @@
+{
+  "phase": 5,
+  "task_id": "P5-02",
+  "title": "Typed ChangeSet compiler and node mapping",
+  "objective": "实现 IR 差异到 allowlisted Penpot Operation 的编译、映射、风险分级和预条件。",
+  "dependencies": [
+    "P4-04",
+    "P5-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/crates/penpot/**",
+    "{{PROJECT_ROOT}}/crates/design-ir/**",
+    "docs/design-intelligence-workbench/contracts/schemas/changeset.schema.json",
+    "{{PROJECT_ROOT}}/tests/changesets/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "每个 operation 有稳定 ID、目标、hash precondition、expected result、risk",
+    "不支持 IR 明确记录 unsupported feature",
+    "未知节点默认为 human_managed",
+    "delete/high-risk 操作默认禁止自动加入"
+  ],
+  "required_tests": [
+    "ChangeSet schema tests",
+    "IR diff tests",
+    "ownership protection tests",
+    "operation compiler fixtures"
+  ],
+  "rollback": "只丢弃 draft ChangeSet；不接触已批准/执行操作历史。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

@@ -1,0 +1,37 @@
+{
+  "phase": 2,
+  "task_id": "P2-03",
+  "title": "Reference Library browsing and FTS search",
+  "objective": "实现 App/Screen/Flow/Pattern/Style/Asset 浏览、过滤、分页和全文搜索。",
+  "dependencies": [
+    "P1-03",
+    "P1-05",
+    "P2-02"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/crates/retrieval/**",
+    "{{PROJECT_ROOT}}/crates/storage/**",
+    "{{PROJECT_ROOT}}/tests/library/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "FTS 仅索引 can_index_text=true 内容",
+    "cursor 与 filters/sort 绑定，禁止任意 offset 大扫描",
+    "详情显示 provenance/rights/confidence",
+    "性能数据包含固定样本数量和硬件"
+  ],
+  "required_tests": [
+    "FTS policy filtering tests",
+    "pagination stable cursor tests",
+    "search relevance fixture",
+    "large dataset benchmark"
+  ],
+  "rollback": "索引是可重建投影，可删除并重建，不删除事实数据。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

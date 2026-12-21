@@ -1,0 +1,31 @@
+# P0-01 degradation behaviour
+
+captured_at_utc: 2026-12-20T13:57:09Z
+
+## GPU unavailable
+gpui-apple-gpui-unofficial 1.18.0 has no software renderer: Metal is mandatory.
+source: ~/.cargo/registry/src/rsproxy.cn-e3de039b2554c837/gpui-apple-gpui-unofficial-1.18.0/src/metal_renderer.rs:204-212
+            metal::Device::system_default().unwrap_or_else(|| {
+                log::error!("unable to access a compatible graphics device");
+                std::process::exit(1);
+            })
+        }
+    }
+
+    fn new_internal(
+        device: metal::Device,
+
+consequence: on a machine with no Metal device the process logs 'unable to access a compatible graphics device' and exits(1).
+consequence: there is no documented software/CPU fallback path in this GUI stack, so the desktop shell must require Metal.
+not_verified: the exit path itself was not forced (no GPU-less macOS host available); evidence is the source path above.
+
+## Missing font
+window text is rendered with the family named by --font; an unavailable family does not abort the app.
+run: ./target/debug/di-gpui-prototype --font NoSuchFontXYZ --tab 2
+result: window opened, all text rendered with the system default face, no stderr output, exit on quit normal.
+screenshot: screenshots/font-fallback-missing.png
+
+## Metal device present on this host
+      Chipset Model: Apple M4 Pro
+      Total Number of Cores: 16
+      Metal Support: Metal 4

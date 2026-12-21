@@ -1,0 +1,43 @@
+{
+  "skill_id": "design-research",
+  "manifest_version": "1.0.0",
+  "source": "V4 skill preserved with V6 contract appendix",
+  "purpose": "Gather rights-aware, evidence-linked references and a Research Board.",
+  "inputs": [
+    "project_id",
+    "brief_ref",
+    "research_constraints",
+    "source_scope"
+  ],
+  "outputs": [
+    "research_run_ref",
+    "reference_candidates",
+    "evidence_refs",
+    "limitations",
+    "rights_summary"
+  ],
+  "capability_allowlist": [
+    "project.read",
+    "design.search",
+    "evidence.read",
+    "research.create",
+    "reference_lock.propose"
+  ],
+  "mutating_tools": [
+    "research.create",
+    "reference_lock.propose"
+  ],
+  "human_approval": "Human approves reference lock and any external source access.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

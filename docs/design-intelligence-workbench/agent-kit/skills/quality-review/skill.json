@@ -1,0 +1,47 @@
+{
+  "skill_id": "quality-review",
+  "manifest_version": "1.0.0",
+  "source": "V6.1 quality system",
+  "purpose": "Review implementation and design output against evidence-based code, UX, visual, security and acceptance standards.",
+  "inputs": [
+    "task_id",
+    "diff_ref",
+    "acceptance_criteria",
+    "screenshots_or_design_refs"
+  ],
+  "outputs": [
+    "review_status",
+    "findings",
+    "test_evidence",
+    "visual_review",
+    "security_review",
+    "known_gaps"
+  ],
+  "capability_allowlist": [
+    "project.read",
+    "task.read",
+    "repository.read",
+    "docs.read",
+    "test.run",
+    "design_ir.read",
+    "penpot.file.inspect",
+    "review_issue.create"
+  ],
+  "mutating_tools": [
+    "review_issue.create"
+  ],
+  "human_approval": "Cannot approve its own review findings, final Design Direction, Penpot ChangeSet or Handoff baseline.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "needs_reconciliation",
+    "incomplete",
+    "failed"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

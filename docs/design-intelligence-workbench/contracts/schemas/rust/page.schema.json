@@ -1,0 +1,29 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/page.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": true,
+      "type": "array"
+    },
+    "limit": {
+      "format": "uint16",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "items",
+    "limit"
+  ],
+  "title": "PageDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

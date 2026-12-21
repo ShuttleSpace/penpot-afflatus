@@ -1,0 +1,11 @@
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/p5_05_baseline.rs (target/debug/build/di-penpot/a58e7861a00b0635/out/p5_05_baseline-a58e7861a00b0635)
+
+running 3 tests
+test rights_revalidation_tests ... ok
+test baseline_uniqueness_tests ... ok
+test hash_mismatch_tests ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+

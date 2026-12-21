@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-21T12:39:45.842930+00:00",
+  "cargo_lock_sha256": "e7ee48e599523874299a077194f7e2bb98df364a0640d62ee869d680ec5e5f83",
+  "package_count": 147,
+  "license_summary": {
+    "(MIT": 2,
+    "Apache-2.0": 94,
+    "Apache-2.0 WITH LLVM-exception": 3,
+    "Apache-2.0) AND Unicode-3.0": 2,
+    "CC0-1.0": 1,
+    "LGPL-2.1-or-later": 1,
+    "MIT": 135,
+    "MIT-0": 1,
+    "MIT/Apache-2.0": 4,
+    "Unlicense": 4,
+    "Zlib": 3
+  },
+  "missing_license": [],
+  "disallowed_licenses": [],
+  "osv_queried_packages": 147,
+  "vulnerabilities": [
+    {
+      "package": "chrono@0.4.46",
+      "id": "RUSTSEC-2026-0543",
+      "aliases": [],
+      "summary": "chrono is unmaintained",
+      "details": "The chrono crate is unmaintained; all versions are affected.\n\nRecommended alternatives:\n\n- [jiff](https://crates.io/crates/jiff)\n- [time](https://crates.io/crates/time)",
+      "severity": [],
+      "fixed": []
+    }
+  ],
+  "high_or_critical": [],
+  "status": "pass"
+}

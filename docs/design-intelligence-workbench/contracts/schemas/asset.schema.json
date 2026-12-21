@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/asset.schema.json",
+  "title": "AssetDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mime_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "height": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "origin_kind": {
+      "enum": [
+        "user_owned",
+        "open_licensed",
+        "authorized_external",
+        "transient_external",
+        "unknown"
+      ]
+    },
+    "rights_state": {
+      "enum": [
+        "unknown",
+        "pending_review",
+        "eligible",
+        "restricted",
+        "expired",
+        "revoked",
+        "deletion_pending",
+        "deleted"
+      ]
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_item_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retention_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "sha256",
+    "mime_type",
+    "size_bytes",
+    "origin_kind",
+    "rights_state",
+    "created_at"
+  ],
+  "x-contract-version": "1.0.0"
+}

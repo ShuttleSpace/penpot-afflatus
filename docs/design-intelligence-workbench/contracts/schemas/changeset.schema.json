@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/changeset.schema.json",
+  "title": "ChangeSetDto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "penpot_link_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "session_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "file_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "base_snapshot_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.design-intelligence.local/v1/penpot-operation.schema.json"
+      },
+      "maxItems": 1000
+    },
+    "impact_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "awaiting_approval",
+        "approved",
+        "applying",
+        "partially_applied",
+        "applied",
+        "verified",
+        "rejected",
+        "blocked",
+        "failed",
+        "needs_reconciliation",
+        "cancelled"
+      ]
+    },
+    "approval": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "approver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approved_content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "approver",
+        "approved_at",
+        "approved_content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "penpot_link_id",
+    "session_ref",
+    "file_ref",
+    "base_snapshot_hash",
+    "content_hash",
+    "operations",
+    "impact_summary",
+    "status",
+    "created_at"
+  ],
+  "x-contract-version": "1.0.0"
+}

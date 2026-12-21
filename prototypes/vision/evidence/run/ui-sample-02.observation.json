@@ -1,0 +1,73 @@
+{
+  "confidence": 1.0,
+  "coordinate_system": "pixel-top-left-origin",
+  "image": "ui-sample-02.png",
+  "kind": "ExtractionObservation",
+  "model": "apple-vision-text-3-Version 26.7 (Build 25G229)",
+  "observation_id": "obs-753307fa6a8b",
+  "policy": {
+    "can_analyze_transiently": true,
+    "can_store_metadata": true
+  },
+  "prompt_version": "none:VNRecognizeTextRequest.accurate",
+  "regions": [
+    {
+      "confidence": 1.0,
+      "h": 24.0,
+      "text": "-Penpot Import",
+      "w": 182.0,
+      "x": 20.0,
+      "y": 28.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 16.0,
+      "text": "Connected",
+      "w": 102.0,
+      "x": 578.0,
+      "y": 30.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 20.0,
+      "text": "Pages",
+      "w": 56.0,
+      "x": 38.0,
+      "y": 110.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 18.0,
+      "text": "Home Screen",
+      "w": 120.0,
+      "x": 40.0,
+      "y": 150.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 20.0,
+      "text": "Product Detail",
+      "w": 128.0,
+      "x": 38.0,
+      "y": 188.0
+    },
+    {
+      "confidence": 1.0,
+      "h": 19.392,
+      "text": "Checkout",
+      "w": 86.281,
+      "x": 39.86,
+      "y": 229.304
+    },
+    {
+      "confidence": 1.0,
+      "h": 22.0,
+      "text": "Export Assets",
+      "w": 132.0,
+      "x": 520.0,
+      "y": 518.0
+    }
+  ],
+  "revision": 3,
+  "sha256": "b742dabb3d66db05ef427891918119481badc12f640387dc80c68fbf59cfc0b6"
+}

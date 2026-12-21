@@ -1,0 +1,40 @@
+{
+  "skill_id": "quality-preflight",
+  "manifest_version": "1.0.0",
+  "source": "V6.1 quality system",
+  "purpose": "Inspect scope, repository conventions, architecture and quality gates before implementing changes.",
+  "inputs": [
+    "task_id",
+    "repository_state",
+    "target_paths",
+    "change_request"
+  ],
+  "outputs": [
+    "preflight_report",
+    "inspected_refs",
+    "scope_plan",
+    "risk_list",
+    "verification_plan",
+    "blockers"
+  ],
+  "capability_allowlist": [
+    "project.read",
+    "task.read",
+    "docs.read",
+    "repository.read",
+    "design_ir.read"
+  ],
+  "mutating_tools": [],
+  "human_approval": "No mutation. Stop and request approval for scope, dependency, contract, architecture or source-rights changes.",
+  "failure_states": [
+    "blocked",
+    "policy_blocked",
+    "incomplete"
+  ],
+  "host_neutral": true,
+  "never_store": [
+    "hidden_reasoning",
+    "full_chat_transcript",
+    "secrets"
+  ]
+}

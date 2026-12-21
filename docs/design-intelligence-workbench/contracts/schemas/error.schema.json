@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.design-intelligence.local/v1/error.schema.json",
+  "title": "ApiErrorEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://schemas.design-intelligence.local/v1/errordto.schema.json",
+      "title": "ErrorDto",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "x-contract-version": "1.0.0"
+    },
+    "meta": {
+      "$ref": "https://schemas.design-intelligence.local/v1/meta.schema.json"
+    }
+  },
+  "required": [
+    "error",
+    "meta"
+  ],
+  "x-contract-version": "1.0.0"
+}

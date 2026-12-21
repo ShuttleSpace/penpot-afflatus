@@ -1,0 +1,156 @@
+$ cargo test -p di-workbench --test phase3 phase3_observation_regions_and_human_verification -- --nocapture
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 1 warning (run `cargo fix --lib -p di-application` to apply 1 suggestion)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/lib.rs:57:4
+   |
+57 | fn parse_dt(v: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/phase3.rs:18:4
+   |
+18 | fn parse_dt(value: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+
+warning: function `escape_like` is never used
+   --> crates/retrieval/src/phase3.rs:488:4
+    |
+488 | fn escape_like(value: &str) -> String {
+    |    ^^^^^^^^^^^
+
+warning: `di-retrieval` (lib) generated 3 warnings
+warning: unused import: `ImportStatus`
+ --> apps/workbench/src/phase2.rs:3:69
+  |
+3 |     ImportBatch, ImportDisposition, ImportFileInput, ImportService, ImportStatus, KnowledgeService,
+  |                                                                     ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (lib) generated 1 warning (run `cargo fix --lib -p di-workbench` to apply 1 suggestion)
+warning: enum `ProviderMode` is never used
+  --> apps/workbench/tests/phase3.rs:83:6
+   |
+83 | enum ProviderMode {
+   |      ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (test "phase3") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/phase3.rs (target/debug/build/di-workbench/f5a12d061862cca0/out/phase3-f5a12d061862cca0)
+
+running 1 test
+test phase3_observation_regions_and_human_verification ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s
+
+$ cargo test -p di-workbench --test phase3 phase3_domain_validation_and_coordinate_roundtrip -- --nocapture
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+warning: unused import: `VerificationStatus`
+ --> crates/application/src/phase2.rs:6:75
+  |
+6 |     ProjectId, ProjectStatus, ReferenceRecord, Sha256Digest, SubjectType, VerificationStatus,
+  |                                                                           ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-application` (lib) generated 1 warning (run `cargo fix --lib -p di-application` to apply 1 suggestion)
+warning: field `created_at` is never read
+    --> crates/storage/src/lib.rs:1167:5
+     |
+1161 | struct PolicyBundle {
+     |        ------------ field in this struct
+...
+1167 |     created_at: String,
+     |     ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `insert_outbox` is never used
+    --> crates/storage/src/lib.rs:1923:8
+     |
+1922 | impl SqliteStore {
+     | ---------------- method in this implementation
+1923 |     fn insert_outbox(
+     |        ^^^^^^^^^^^^^
+
+warning: `di-storage` (lib) generated 2 warnings
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/lib.rs:57:4
+   |
+57 | fn parse_dt(v: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parse_dt` is never used
+  --> crates/retrieval/src/phase3.rs:18:4
+   |
+18 | fn parse_dt(value: &str) -> Result<DateTime<Utc>, AppError> {
+   |    ^^^^^^^^
+
+warning: function `escape_like` is never used
+   --> crates/retrieval/src/phase3.rs:488:4
+    |
+488 | fn escape_like(value: &str) -> String {
+    |    ^^^^^^^^^^^
+
+warning: `di-retrieval` (lib) generated 3 warnings
+warning: unused import: `ImportStatus`
+ --> apps/workbench/src/phase2.rs:3:69
+  |
+3 |     ImportBatch, ImportDisposition, ImportFileInput, ImportService, ImportStatus, KnowledgeService,
+  |                                                                     ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (lib) generated 1 warning (run `cargo fix --lib -p di-workbench` to apply 1 suggestion)
+warning: enum `ProviderMode` is never used
+  --> apps/workbench/tests/phase3.rs:83:6
+   |
+83 | enum ProviderMode {
+   |      ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `di-workbench` (test "phase3") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/phase3.rs (target/debug/build/di-workbench/f5a12d061862cca0/out/phase3-f5a12d061862cca0)
+
+running 1 test
+test phase3_domain_validation_and_coordinate_roundtrip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s
+

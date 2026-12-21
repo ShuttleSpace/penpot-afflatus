@@ -1,0 +1,39 @@
+{
+  "phase": 2,
+  "task_id": "P2-02",
+  "title": "Import workflow and user-selected files UI",
+  "objective": "实现图片/目录/ZIP/Bundle 导入流程、许可确认、去重和导入异常界面。",
+  "dependencies": [
+    "P1-04",
+    "P1-05",
+    "P1-06",
+    "P2-01"
+  ],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/apps/workbench/**",
+    "{{PROJECT_ROOT}}/crates/ingestion/**",
+    "{{PROJECT_ROOT}}/crates/application/**",
+    "{{PROJECT_ROOT}}/tests/import/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "仅处理用户选择的文件；unknown rights 进入 quarantine",
+    "展示每种许可操作开关和来源证据",
+    "重复文件哈希检测；导入失败可重试/取消",
+    "ZIP 解包限制与 path traversal 防护",
+    "导入状态重启后恢复"
+  ],
+  "required_tests": [
+    "import manifest tests",
+    "quarantine policy tests",
+    "zip safety tests",
+    "UI cancellation/restore tests"
+  ],
+  "rollback": "未提交 batch 可取消并清理 staging；已提交数据走删除流程。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

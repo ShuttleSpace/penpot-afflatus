@@ -1,0 +1,31 @@
+{
+  "phase": 0,
+  "task_id": "P0-01",
+  "title": "GPUI desktop feasibility prototype",
+  "objective": "建立最小原生窗口、导航、图片预览和窗口状态原型，验证目标平台构建与输入无障碍。",
+  "dependencies": [],
+  "allowed_paths": [
+    "{{PROJECT_ROOT}}/prototypes/gpui/**",
+    "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "记录 Rust/Cargo/OS/CPU/GPU 版本、依赖与许可证",
+    "干净环境能按文档命令构建运行",
+    "窗口、导航、图片加载、键盘焦点、缩放验证有录屏/截图",
+    "GPU 不可用/字体缺失等降级行为被记录",
+    "Prototype Gate 结论为 pass/conditional/fail，附证据"
+  ],
+  "required_tests": [
+    "clean build",
+    "manual smoke test",
+    "keyboard/accessibility checklist"
+  ],
+  "rollback": "删除原型目录即可回滚，不触碰正式 app crate。",
+  "blocking_conditions": "GPUI 版本或平台 SDK 无法构建时标记 blocked，不更换 GUI。"
+}

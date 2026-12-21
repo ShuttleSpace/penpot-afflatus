@@ -1,0 +1,24 @@
+schema OK: contracts/schemas/handoff-manifest.schema.json
+platforms: ['ios', 'android', 'web']
+  design_ir          design/ir.json                             9810 bytes  sha256=9d7fea670cdfb71e…
+  screen_spec        design/screen-spec.json                    7116 bytes  sha256=d6c8339ec21e416d…
+  tokens             design/tokens.json                          193 bytes  sha256=8e1bf63ed97892a7…
+  component_catalog  design/components.json                        2 bytes  sha256=4f53cda18c2baa0c…
+  evidence_index     design/evidence.json                        235 bytes  sha256=e4d6fc13612327d8…
+  asset              assets/asset-logo-001-logo.png               67 bytes  sha256=ebf4f635a17d10d6…
+validation.status: passed_with_warnings
+  check: rights_recheck -> passed
+  check: screen_spec -> passed
+  check: platform_support -> passed_with_warnings
+limitations:
+  - font_untracked pages.page-android.children[0].style.typography.font_family: font System is not declared by a typography token
+  - font_untracked pages.page-ios.children[0].style.typography.font_family: font System is not declared by a typography token
+  - font_untracked pages.page-web.children[0].style.typography.font_family: font System is not declared by a typography token
+  - interaction android-open on page-android is inferred: the prototype is not reproduced, only described
+  - interaction ios-open on page-ios is inferred: the prototype is not reproduced, only described
+  - interaction web-open on page-web is inferred: the prototype is not reproduced, only described
+  - platform web does not declare capability haptics on page-web
+  - platform web does not declare capability share_sheet on page-web
+  - platform_capability pages.page-web.platform: no platform capability profile for web
+  - platform_capability pages.page-web: platform web does not declare capability haptics
+  - platform_capability pages.page-web: platform web does not declare capability share_sheet

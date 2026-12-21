@@ -1,0 +1,34 @@
+{
+  "phase": 6,
+  "task_id": "P6-04",
+  "title": "Agent Kit host adapters and Skill contract tests",
+  "objective": "实现十个 Skill 的 manifest 校验、Host-neutral 导出和工具权限自动测试。",
+  "dependencies": [
+    "P6-02",
+    "P6-03"
+  ],
+  "allowed_paths": [
+    "docs/design-intelligence-workbench/agent-kit/**",
+    "{{PROJECT_ROOT}}/tests/agent-kit/**"
+  ],
+  "forbidden_changes": [
+    "Unrelated product modules",
+    "Public contract changes not listed in task",
+    "Unapproved dependency or technology replacement",
+    "User data, secrets, existing manual Penpot edits"
+  ],
+  "acceptance_criteria": [
+    "10 个 Skill 都有输入/输出/能力/审批/失败边界",
+    "Host adapter 不增加权限、不变更原始 Skill 意义",
+    "Skill 工具只能在 manifest allowlist + live grant 交集内调用",
+    "测试阻止 agent self-approval"
+  ],
+  "required_tests": [
+    "manifest schema tests",
+    "tool allowlist tests",
+    "host export roundtrip",
+    "approval escalation tests"
+  ],
+  "rollback": "Host config 可单独回滚；不更改 canonical Skill。",
+  "blocking_conditions": "None beyond documented external capability gates."
+}

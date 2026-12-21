@@ -1,0 +1,404 @@
+{
+  "dataset": "vision-ui-synthetic-v1",
+  "dataset_version": "v1",
+  "limitations": [
+    "Synthetic clean UI screenshots only; no real user data.",
+    "Apple Vision on one macOS version; small sample; no cross-model comparison.",
+    "Text-line exact match with loose bbox IoU; not a full OCR benchmark."
+  ],
+  "precision": 0.9048,
+  "recall": 0.9048,
+  "sample_size": {
+    "annotations": 21,
+    "images": 3
+  },
+  "samples": [
+    {
+      "id": "ui-sample-01",
+      "metrics": {
+        "details": [
+          {
+            "expected": "Design Intelligence",
+            "matched": null
+          },
+          {
+            "expected": "Library",
+            "iou": 0.683,
+            "matched": "Library"
+          },
+          {
+            "expected": "Research Board",
+            "iou": 0.528,
+            "matched": "Research Board"
+          },
+          {
+            "expected": "Checkout Flow",
+            "iou": 0.571,
+            "matched": "Checkout Flow"
+          },
+          {
+            "expected": "Review Changes",
+            "iou": 0.732,
+            "matched": "Review Changes"
+          },
+          {
+            "expected": "Approve",
+            "iou": 0.69,
+            "matched": "Approve"
+          },
+          {
+            "expected": "Cancel",
+            "iou": 0.501,
+            "matched": "Cancel"
+          }
+        ],
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "tp": 6
+      },
+      "observation": {
+        "confidence": 1.0,
+        "coordinate_system": "pixel-top-left-origin",
+        "image": "ui-sample-01.png",
+        "kind": "ExtractionObservation",
+        "model": "apple-vision-text-3-Version 26.7 (Build 25G229)",
+        "observation_id": "obs-28f11e4c36c9",
+        "policy": {
+          "can_analyze_transiently": true,
+          "can_store_metadata": true
+        },
+        "prompt_version": "none:VNRecognizeTextRequest.accurate",
+        "regions": [
+          {
+            "confidence": 1.0,
+            "h": 28.0,
+            "text": "-Design Intelligence",
+            "w": 252.0,
+            "x": 20.0,
+            "y": 26.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 20.0,
+            "text": "Library",
+            "w": 64.0,
+            "x": 38.0,
+            "y": 100.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 20.0,
+            "text": "Research Board",
+            "w": 140.0,
+            "x": 38.0,
+            "y": 138.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.0,
+            "text": "Checkout Flow",
+            "w": 130.0,
+            "x": 218.0,
+            "y": 98.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 22.0,
+            "text": "Review Changes",
+            "w": 144.0,
+            "x": 508.0,
+            "y": 98.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 23.914,
+            "text": "Approve",
+            "w": 80.505,
+            "x": 519.747,
+            "y": 467.043
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.0,
+            "text": "Cancel",
+            "w": 66.0,
+            "x": 648.0,
+            "y": 468.0
+          }
+        ],
+        "revision": 3,
+        "sha256": "b1ae07bb9640882c513ddbf326804cb7f60d0a8a27690f333c1044964059e00b"
+      },
+      "verification_event": {
+        "decision": "accepted",
+        "event_id": "evt-bf5ab97670fa",
+        "kind": "HumanVerificationEvent",
+        "note": "self-authored synthetic fixture review",
+        "observation_id": "obs-28f11e4c36c9",
+        "verifier_id": "fixture-reviewer"
+      }
+    },
+    {
+      "id": "ui-sample-02",
+      "metrics": {
+        "details": [
+          {
+            "expected": "Penpot Import",
+            "matched": null
+          },
+          {
+            "expected": "Connected",
+            "iou": 0.623,
+            "matched": "Connected"
+          },
+          {
+            "expected": "Pages",
+            "iou": 0.777,
+            "matched": "Pages"
+          },
+          {
+            "expected": "Home Screen",
+            "iou": 0.627,
+            "matched": "Home Screen"
+          },
+          {
+            "expected": "Product Detail",
+            "iou": 0.485,
+            "matched": "Product Detail"
+          },
+          {
+            "expected": "Checkout",
+            "iou": 0.627,
+            "matched": "Checkout"
+          },
+          {
+            "expected": "Export Assets",
+            "iou": 0.609,
+            "matched": "Export Assets"
+          }
+        ],
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "tp": 6
+      },
+      "observation": {
+        "confidence": 1.0,
+        "coordinate_system": "pixel-top-left-origin",
+        "image": "ui-sample-02.png",
+        "kind": "ExtractionObservation",
+        "model": "apple-vision-text-3-Version 26.7 (Build 25G229)",
+        "observation_id": "obs-753307fa6a8b",
+        "policy": {
+          "can_analyze_transiently": true,
+          "can_store_metadata": true
+        },
+        "prompt_version": "none:VNRecognizeTextRequest.accurate",
+        "regions": [
+          {
+            "confidence": 1.0,
+            "h": 24.0,
+            "text": "-Penpot Import",
+            "w": 182.0,
+            "x": 20.0,
+            "y": 28.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 16.0,
+            "text": "Connected",
+            "w": 102.0,
+            "x": 578.0,
+            "y": 30.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 20.0,
+            "text": "Pages",
+            "w": 56.0,
+            "x": 38.0,
+            "y": 110.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.0,
+            "text": "Home Screen",
+            "w": 120.0,
+            "x": 40.0,
+            "y": 150.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 20.0,
+            "text": "Product Detail",
+            "w": 128.0,
+            "x": 38.0,
+            "y": 188.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 19.392,
+            "text": "Checkout",
+            "w": 86.281,
+            "x": 39.86,
+            "y": 229.304
+          },
+          {
+            "confidence": 1.0,
+            "h": 22.0,
+            "text": "Export Assets",
+            "w": 132.0,
+            "x": 520.0,
+            "y": 518.0
+          }
+        ],
+        "revision": 3,
+        "sha256": "b742dabb3d66db05ef427891918119481badc12f640387dc80c68fbf59cfc0b6"
+      },
+      "verification_event": {
+        "decision": "accepted",
+        "event_id": "evt-8033355601ed",
+        "kind": "HumanVerificationEvent",
+        "note": "self-authored synthetic fixture review",
+        "observation_id": "obs-753307fa6a8b",
+        "verifier_id": "fixture-reviewer"
+      }
+    },
+    {
+      "id": "ui-sample-03",
+      "metrics": {
+        "details": [
+          {
+            "expected": "Review Queue",
+            "iou": 0.583,
+            "matched": "Review Queue"
+          },
+          {
+            "expected": "3 observations pending",
+            "iou": 0.613,
+            "matched": "3 observations pending"
+          },
+          {
+            "expected": "Region: Checkout Card",
+            "iou": 0.649,
+            "matched": "Region: Checkout Card"
+          },
+          {
+            "expected": "Confidence 0.91",
+            "iou": 0.538,
+            "matched": "Confidence 0.91"
+          },
+          {
+            "expected": "Verify",
+            "iou": 0.636,
+            "matched": "Verify"
+          },
+          {
+            "expected": "Reject",
+            "iou": 0.587,
+            "matched": "Reject"
+          },
+          {
+            "expected": "Next Item",
+            "iou": 0.585,
+            "matched": "Next Item"
+          }
+        ],
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 7
+      },
+      "observation": {
+        "confidence": 1.0,
+        "coordinate_system": "pixel-top-left-origin",
+        "image": "ui-sample-03.png",
+        "kind": "ExtractionObservation",
+        "model": "apple-vision-text-3-Version 26.7 (Build 25G229)",
+        "observation_id": "obs-0544bdbca1dc",
+        "policy": {
+          "can_analyze_transiently": true,
+          "can_store_metadata": true
+        },
+        "prompt_version": "none:VNRecognizeTextRequest.accurate",
+        "regions": [
+          {
+            "confidence": 1.0,
+            "h": 24.0,
+            "text": "Review Queue",
+            "w": 168.0,
+            "x": 38.0,
+            "y": 26.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.0,
+            "text": "3 observations pending",
+            "w": 190.0,
+            "x": 40.0,
+            "y": 72.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 22.0,
+            "text": "Region: Checkout Card",
+            "w": 210.0,
+            "x": 38.0,
+            "y": 138.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.0,
+            "text": "Confidence 0.91",
+            "w": 126.0,
+            "x": 38.0,
+            "y": 178.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.801,
+            "text": "Next Item",
+            "w": 94.15,
+            "x": 37.925,
+            "y": 499.599
+          },
+          {
+            "confidence": 1.0,
+            "h": 20.0,
+            "text": "Verify",
+            "w": 54.0,
+            "x": 620.0,
+            "y": 140.0
+          },
+          {
+            "confidence": 1.0,
+            "h": 18.868,
+            "text": "Reject",
+            "w": 58.263,
+            "x": 617.868,
+            "y": 179.566
+          }
+        ],
+        "revision": 3,
+        "sha256": "90b9d83bbaea64e521c6f7609371d4d14bb2a05a742a03fa55081912bedd0ba3"
+      },
+      "verification_event": {
+        "decision": "accepted",
+        "event_id": "evt-2229d729417f",
+        "kind": "HumanVerificationEvent",
+        "note": "self-authored synthetic fixture review",
+        "observation_id": "obs-0544bdbca1dc",
+        "verifier_id": "fixture-reviewer"
+      }
+    }
+  ],
+  "totals": {
+    "fn": 2,
+    "fp": 2,
+    "tp": 19
+  }
+}

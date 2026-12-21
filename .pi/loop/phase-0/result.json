@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0",
+  "phase": 0,
+  "state": "passed",
+  "updated_at": "2026-12-20T14:43:53.516779+00:00",
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/clean-build.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots.sha256"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/clean-build.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/gallery.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/zoomed.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/keyboard-tab-focus.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/keyboard-right.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/keyboard-escape-reset.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/ax-press-zoom.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/screenshots/ax-press-inspector.png"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/degradation.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/clean-build.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/environment.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/dependencies-licenses.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "clean build",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/clean-build.log"
+        },
+        {
+          "name": "manual smoke test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/clean-build.log"
+        },
+        {
+          "name": "keyboard/accessibility checklist",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/accessibility-tree.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/accessibility-tree.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/environment.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpui/dependencies-licenses.log"
+      ],
+      "notes": "GPUI desktop prototype (vendored gpui-unofficial 1.18.0): clean debug build and real window run; navigation/image/keyboard focus/zoom verified via screenshots and AXPress; degradation (no Metal -> exit 1; missing font -> system fallback) recorded; gate verdict conditional (desktop shell workable, Metal mandatory, font fallback and lack of built-in focus traversal must be handled by the app)."
+    },
+    {
+      "task_id": "P0-02",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/components.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/typed-input.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/popover-open.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/accessibility-tree.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/narrow-760.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/narrow-560.png"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/upstream.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/upstream.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "prototype component tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log"
+        },
+        {
+          "name": "license audit",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/upstream.log"
+        },
+        {
+          "name": "manual keyboard and resize tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/behaviour.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/upstream.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gpuikit/screenshots/components.png"
+      ],
+      "notes": "GPUiKit 0.9.0 git 03006cf (MIT OR Apache-2.0) prototype: buttons/text field/list/popover/sidebar exercised; issues found: no keyboard focus traversal (must bind Tab/Shift-Tab), TextField/List/Popover missing Accessible impl, narrow 560px sidebar overlap/clipping; verdict limited-adopt (use tokens/Button/Sidebar/Dialog primitives, implement own focus/keyboard and accessibility wrappers; or keep GPUI baseline for full custom control)."
+    },
+    {
+      "task_id": "P0-03",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-capability/evidence/capability-snapshot.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-capabilities.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-capability/evidence/capability-snapshot.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-capabilities.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-capability/evidence/tests.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-capabilities.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-capability/evidence/capability-snapshot.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-capabilities.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "real Penpot integration tests",
+          "state": "passed",
+          "output": "prototypes/penpot-capability/evidence/tests.log"
+        },
+        {
+          "name": "capability snapshot tests",
+          "state": "passed",
+          "output": "prototypes/penpot-capability/evidence/tests.log"
+        },
+        {
+          "name": "credential redaction test",
+          "state": "passed",
+          "output": "prototypes/penpot-capability/evidence/tests.log"
+        }
+      ],
+      "evidence": [
+        "prototypes/penpot-capability/evidence/capability-snapshot.json",
+        "prototypes/penpot-capability/evidence/probe.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-capabilities.md"
+      ],
+      "notes": "Real Penpot 2.18.7 with official MCP bridge; 9 capabilities probed with readback, unsupported (raw execute_code exposure, currentUser/history) explicit, partial (text fontWeight, variable applyToShapes) recorded; account secrets only in /tmp, not repo; Gateway whitelist draft included."
+    },
+    {
+      "task_id": "P0-04",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-changeset/evidence/tests.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-changeset/evidence/tests.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-changeset/evidence/tests.log",
+            "prototypes/penpot-changeset/evidence/real-ledger.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-changeset/evidence/tests.log",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-changeset/evidence/real-ledger.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "stale snapshot test",
+          "state": "passed",
+          "output": "prototypes/penpot-changeset/evidence/tests.log"
+        },
+        {
+          "name": "duplicate operation test",
+          "state": "passed",
+          "output": "prototypes/penpot-changeset/evidence/tests.log"
+        },
+        {
+          "name": "crash-after-send test",
+          "state": "passed",
+          "output": "prototypes/penpot-changeset/evidence/tests.log"
+        },
+        {
+          "name": "manual-edit conflict test",
+          "state": "passed",
+          "output": "prototypes/penpot-changeset/evidence/tests.log"
+        }
+      ],
+      "evidence": [
+        "prototypes/penpot-changeset/evidence/real-ledger.json",
+        "prototypes/penpot-changeset/evidence/tests.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/penpot-safety.md"
+      ],
+      "notes": "Approval binds content_hash + base_snapshot_hash; stale/manual-edit protected; write-ahead ledger per (changeset_id, op_id) with request_hash/result; SendUncertain readback reconciliation and needs_reconciliation; 8 tests OK including real Penpot scenarios and cleanup."
+    },
+    {
+      "task_id": "P0-05",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-ir/evidence/mapping-report.json",
+            "prototypes/penpot-ir/evidence/roundtrip-readback.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-ir/evidence/roundtrip-readback.json",
+            "prototypes/penpot-ir/evidence/renders/scr-welcome.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-ir/evidence/roundtrip-readback.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-ir/evidence/render-comparison.json",
+            "prototypes/penpot-ir/evidence/renders/scr-home.png",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "prototypes/penpot-ir/evidence/tests.log",
+            "prototypes/penpot-ir/evidence/roundtrip-readback.json",
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "IR schema validation",
+          "state": "passed",
+          "output": "prototypes/penpot-ir/evidence/tests.log"
+        },
+        {
+          "name": "real Penpot roundtrip test",
+          "state": "passed",
+          "output": "prototypes/penpot-ir/evidence/tests.log"
+        },
+        {
+          "name": "render comparison checklist",
+          "state": "passed",
+          "output": "prototypes/penpot-ir/evidence/render-comparison.json"
+        }
+      ],
+      "evidence": [
+        "prototypes/penpot-ir/evidence/mapping-report.json",
+        "prototypes/penpot-ir/evidence/render-comparison.json",
+        "prototypes/penpot-ir/evidence/tests.log",
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/ir-mapping.md"
+      ],
+      "notes": "3 pages, 5 screens, 8 tokens, 2 components, same-page interactions; editable nodes; readback matches; render comparison automated checks passed; update preserves unmanaged user node; cross-page interaction destination-id limitation recorded in losses."
+    },
+    {
+      "task_id": "P0-06",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "schema validation",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+        },
+        {
+          "name": "coordinate conversion tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+        },
+        {
+          "name": "annotated evaluation",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+        },
+        {
+          "name": "rights policy tests",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/vision/run-proof.log"
+      ],
+      "notes": "Vision prototype run-proof: 4 tests OK; synthetic authorized dataset (3 images / 21 annotations) with hashes/version; coordinate conversion, confidence/model/prompt version emitted; observations isolated to ExtractionObservation and human verify events separate; precision/recall 0.9048 with sample size and limitations published."
+    },
+    {
+      "task_id": "P0-07",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "concurrent writer test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+        },
+        {
+          "name": "crash injection",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+        },
+        {
+          "name": "backup restore test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+        },
+        {
+          "name": "PRAGMA foreign_key_check",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+        },
+        {
+          "name": "asset integrity test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/storage/run-proof.log"
+      ],
+      "notes": "Storage engine prototype run-proof: 5 tests OK covering single-writer lock, temp+checksum+atomic rename, crash reconciliation, backup restore FKs/checksums/asset hashes, source revocation locating FTS/embedding/derivatives."
+    },
+    {
+      "task_id": "P0-08",
+      "state": "passed",
+      "acceptance": [
+        {
+          "index": 0,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+          ]
+        },
+        {
+          "index": 1,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+          ]
+        },
+        {
+          "index": 2,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+          ]
+        },
+        {
+          "index": 3,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+          ]
+        },
+        {
+          "index": 4,
+          "state": "passed",
+          "evidence": [
+            "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "name": "MCP contract test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+        },
+        {
+          "name": "CLI integration test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+        },
+        {
+          "name": "authorization boundary test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+        },
+        {
+          "name": "idempotency test",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+        },
+        {
+          "name": "secret scanning",
+          "state": "passed",
+          "output": "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+        }
+      ],
+      "evidence": [
+        "docs/design-intelligence-workbench/implementation/evidence/phase-0/gateway/run-proof.log"
+      ],
+      "notes": "Gateway prototype run-proof: 5 tests OK covering MCP/CLI parity, grant authorization boundary, idempotency replay/conflict, loopback+short-lived token handshake with redaction, and no arbitrary SQL/shell/path/execute_code tools."
+    }
+  ],
+  "blockers": [],
+  "phase_report": ".pi/loop/phase-0/PHASE-REPORT.md"
+}

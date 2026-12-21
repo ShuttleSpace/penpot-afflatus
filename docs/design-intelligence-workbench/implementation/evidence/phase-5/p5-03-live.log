@@ -1,0 +1,15 @@
+# P5-03 live read-back, visual + structural — real Docker stack
+# date: 2026-12-21T08:03:02Z
+
+## DIW_LIVE_PENPOT=1 cargo test -p di-penpot --test p5_03_apply -- --nocapture
+warning: both `/Users/humphrey/.cargo/config` and `/Users/humphrey/.cargo/config.toml` exist. Using `/Users/humphrey/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/p5_03_apply.rs (target/debug/build/di-penpot/e3f586e20f8c8b5a/out/p5_03_apply-e3f586e20f8c8b5a)
+running 4 tests
+test approval_hash_binding_tests ... ok
+test partial_apply_recovery ... ok
+test crash_boundary_tests ... ok
+test real_read_back_visual_structural_tests has been running for over 60 seconds
+live apply ok: frame=live-frame-24825 rect=live-rect-24825 new_frame_png=9526d0d5d7a188fd0ff772163b015ee8577966d925a6bb7992b3f3b4b64b7ab1 unrelated_png_unchanged=true
+test real_read_back_visual_structural_tests ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 72.87s

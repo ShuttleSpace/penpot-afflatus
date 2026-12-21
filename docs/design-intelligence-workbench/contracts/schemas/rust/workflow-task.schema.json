@@ -1,0 +1,76 @@
+{
+  "$id": "https://schemas.design-intelligence.local/v1/workflow-task.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "description": "Opaque validated identifier",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "WorkflowTaskStateDto": {
+      "enum": [
+        "pending",
+        "ready",
+        "running",
+        "waiting_approval",
+        "succeeded",
+        "failed",
+        "blocked",
+        "cancelled"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "attempts": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "available_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "idempotency_key": {
+      "$ref": "#/definitions/Id"
+    },
+    "max_attempts": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "state": {
+      "$ref": "#/definitions/WorkflowTaskStateDto"
+    },
+    "task_key": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "workflow_run_id": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "attempts",
+    "available_at",
+    "id",
+    "idempotency_key",
+    "max_attempts",
+    "state",
+    "task_key",
+    "task_type",
+    "workflow_run_id"
+  ],
+  "title": "WorkflowTaskDto",
+  "type": "object",
+  "x-contract-version": "1.0.0"
+}

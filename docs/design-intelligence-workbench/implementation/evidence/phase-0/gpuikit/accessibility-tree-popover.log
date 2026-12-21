@@ -1,0 +1,22 @@
+pid=55398 windows=1
+AXWindow/AXStandardWindow title=Afflatus GPUiKit Prototype [FOCUSED]
+  AXGroup/AXUnknown
+    AXGroup/AXLandmarkComplementary title=Navigation
+      AXButton/AXUnknown title=Toggle sidebar
+    AXButton/AXUnknown title=Apply
+    AXButton/AXUnknown title=Disabled
+    AXButton/AXUnknown title=Create ChangeSet
+    AXButton/AXUnknown title=Preview
+    AXButton/AXUnknown title=Reject
+    AXButton/AXUnknown title=Inspect token
+  AXButton/AXCloseButton
+  AXButton/AXFullScreenButton
+    AXGroup
+      AXGroup
+  AXButton/AXMinimizeButton
+  AXStaticText value=Afflatus GPUiKit Prototype
+--- role counts
+10	AXButton
+4	AXGroup
+1	AXStaticText
+1	AXWindow
