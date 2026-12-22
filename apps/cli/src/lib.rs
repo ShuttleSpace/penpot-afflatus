@@ -3,8 +3,9 @@
 //! API and MCP adapters.
 use chrono::Utc;
 use di_application::{
+    phase2::ImportPort,
     phase2::{ImportService, ProjectService},
-    phase2::ImportPort, FixedClock, SystemClock,
+    FixedClock, SystemClock,
 };
 use di_domain::{ProjectId, WorkflowRunId};
 use di_handoff::read_bundle;
@@ -75,9 +76,13 @@ pub fn safe_name(value: &str) -> Result<&str, CliError> {
     if value.is_empty() || value.len() > 128 {
         return Err(fail("name must be 1..128 characters"));
     }
-    if value.starts_with('-') || value.contains("..") || value == "." || !value.chars().all(|c| {
-        c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | ':')
-    }) {
+    if value.starts_with('-')
+        || value.contains("..")
+        || value == "."
+        || !value
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | ':'))
+    {
         return Err(fail("name contains unsupported characters"));
     }
     if value.split_whitespace().count() > 1 {
@@ -312,10 +317,18 @@ pub fn run(cli: &Cli, dir: &Path) -> Result<Value, CliError> {
             let service = ImportService::new(store, Box::new(SystemClock));
             if let Some(id) = import_id {
                 let safe = safe_name(id)?;
-                let batch = service.store().get_import_batch(safe).map_err(|e| fail(e.to_string()))?;
-                Ok(json!({"command": "import.validate", "batch": batch.map(|b| import_batch_json(&b))}))
+                let batch = service
+                    .store()
+                    .get_import_batch(safe)
+                    .map_err(|e| fail(e.to_string()))?;
+                Ok(
+                    json!({"command": "import.validate", "batch": batch.map(|b| import_batch_json(&b))}),
+                )
             } else {
-                let batches = service.store().list_import_batches().map_err(|e| fail(e.to_string()))?;
+                let batches = service
+                    .store()
+                    .list_import_batches()
+                    .map_err(|e| fail(e.to_string()))?;
                 let rows: Vec<Value> = batches.iter().map(import_batch_json).collect();
                 Ok(json!({"command": "import.validate", "batches": rows}))
             }
@@ -347,12 +360,8 @@ pub fn run(cli: &Cli, dir: &Path) -> Result<Value, CliError> {
             }
             recovery::restore_backup(dir, name)
         }
-        Command::Upgrade { to_version } => {
-            recovery::upgrade(dir, &migrations_dir(), *to_version)
-        }
-        Command::DataDirValidate { to } => {
-            recovery::relocate_data_dir(dir, Path::new(to), false)
-        }
+        Command::Upgrade { to_version } => recovery::upgrade(dir, &migrations_dir(), *to_version),
+        Command::DataDirValidate { to } => recovery::relocate_data_dir(dir, Path::new(to), false),
         Command::DataDirMove { to, apply } => {
             recovery::relocate_data_dir(dir, Path::new(to), *apply)
         }
@@ -399,14 +408,20 @@ pub fn format_output(value: &Value, json_mode: bool) -> String {
                 lines.push("  (none)".into());
             }
         } else if let Some(tasks) = value["tasks"].as_array() {
-            lines.push(format!("  workflow {}", value["workflow_id"].as_str().unwrap_or("")));
+            lines.push(format!(
+                "  workflow {}",
+                value["workflow_id"].as_str().unwrap_or("")
+            ));
             lines.push(format!("  tasks: {}", tasks.len()));
         } else if let Some(batches) = value["batches"].as_array() {
             lines.push(format!("  imports: {}", batches.len()));
         } else if value.get("verified").and_then(Value::as_bool) == Some(true) {
             lines.push(format!("  verified {} artifact(s)", value["artifacts"]));
         } else if value.get("restored").and_then(Value::as_bool) == Some(true) {
-            lines.push(format!("  restored {}", value["name"].as_str().unwrap_or("")));
+            lines.push(format!(
+                "  restored {}",
+                value["name"].as_str().unwrap_or("")
+            ));
         } else if value.get("upgraded").and_then(Value::as_bool) == Some(true) {
             lines.push(format!(
                 "  schema {} -> {}",
@@ -424,7 +439,10 @@ pub fn format_output(value: &Value, json_mode: bool) -> String {
                 value["data_format_version"].as_str().unwrap_or("")
             ));
         } else if value.get("path").is_some() {
-            lines.push(format!("  created {}", value["path"].as_str().unwrap_or("")));
+            lines.push(format!(
+                "  created {}",
+                value["path"].as_str().unwrap_or("")
+            ));
         }
         lines.join("\n")
     }

@@ -16,13 +16,13 @@ use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
-use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub mod phase2;
 pub mod phase3;
+pub mod phase4;
 
 const SCHEMA_MIGRATIONS: &str = "schema_migrations";
 
@@ -299,8 +299,134 @@ pub fn backup_database(conn: &Connection, destination: &Path) -> Result<(), Stor
     Ok(())
 }
 
-/// Advisory single-writer lock using `flock(LOCK_EX|LOCK_NB)`. The kernel releases the lock if
-/// the process dies, so stale owner metadata never blocks recovery.
+#[cfg(unix)]
+fn try_lock_file(file: &File) -> io::Result<bool> {
+    use std::os::unix::io::AsRawFd;
+    let rc = unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) };
+    if rc == 0 {
+        return Ok(true);
+    }
+    let err = io::Error::last_os_error();
+    if err.raw_os_error() == Some(libc::EWOULDBLOCK) || err.raw_os_error() == Some(libc::EAGAIN) {
+        return Ok(false);
+    }
+    Err(err)
+}
+
+#[cfg(unix)]
+fn unlock_file(file: &File) {
+    use std::os::unix::io::AsRawFd;
+    unsafe {
+        libc::flock(file.as_raw_fd(), libc::LOCK_UN);
+    }
+}
+
+#[cfg(windows)]
+mod windows_lock {
+    use std::ffi::c_void;
+    use std::fs::File;
+    use std::io;
+    use std::os::windows::io::AsRawHandle;
+
+    #[repr(C)]
+    struct Overlapped {
+        internal: usize,
+        internal_high: usize,
+        offset: u32,
+        offset_high: u32,
+        h_event: *mut c_void,
+    }
+
+    impl Overlapped {
+        fn zeroed() -> Self {
+            Self {
+                internal: 0,
+                internal_high: 0,
+                offset: 0,
+                offset_high: 0,
+                h_event: std::ptr::null_mut(),
+            }
+        }
+    }
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn LockFileEx(
+            file: *mut c_void,
+            flags: u32,
+            reserved: u32,
+            low: u32,
+            high: u32,
+            overlapped: *mut Overlapped,
+        ) -> i32;
+        fn UnlockFileEx(
+            file: *mut c_void,
+            reserved: u32,
+            low: u32,
+            high: u32,
+            overlapped: *mut Overlapped,
+        ) -> i32;
+    }
+
+    pub fn try_lock(file: &File) -> io::Result<bool> {
+        let mut overlapped = Overlapped::zeroed();
+        let acquired = unsafe {
+            LockFileEx(
+                file.as_raw_handle() as *mut c_void,
+                0x3, // LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY
+                0,
+                u32::MAX,
+                u32::MAX,
+                &mut overlapped,
+            )
+        };
+        if acquired != 0 {
+            return Ok(true);
+        }
+        let err = io::Error::last_os_error();
+        if err.raw_os_error() == Some(33) {
+            return Ok(false);
+        }
+        Err(err)
+    }
+
+    pub fn unlock(file: &File) {
+        let mut overlapped = Overlapped::zeroed();
+        unsafe {
+            UnlockFileEx(
+                file.as_raw_handle() as *mut c_void,
+                0,
+                u32::MAX,
+                u32::MAX,
+                &mut overlapped,
+            );
+        }
+    }
+}
+
+#[cfg(windows)]
+fn try_lock_file(file: &File) -> io::Result<bool> {
+    windows_lock::try_lock(file)
+}
+
+#[cfg(windows)]
+fn unlock_file(file: &File) {
+    windows_lock::unlock(file);
+}
+
+#[cfg(not(any(unix, windows)))]
+fn try_lock_file(_file: &File) -> io::Result<bool> {
+    Err(io::Error::new(
+        io::ErrorKind::Unsupported,
+        "single-writer lock is unsupported on this platform",
+    ))
+}
+
+#[cfg(not(any(unix, windows)))]
+fn unlock_file(_file: &File) {}
+
+/// Advisory single-writer lock using the platform's process-released lock. The kernel releases
+/// the lock if the process dies, so stale owner metadata never blocks recovery.
 pub struct SingleWriterLock {
     file: File,
     path: PathBuf,
@@ -316,15 +442,8 @@ impl SingleWriterLock {
             .create(true)
             .truncate(false)
             .open(&path)?;
-        let rc = unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) };
-        if rc != 0 {
-            let err = io::Error::last_os_error();
-            if err.raw_os_error() == Some(libc::EWOULDBLOCK)
-                || err.raw_os_error() == Some(libc::EAGAIN)
-            {
-                return Err(StorageError::Locked);
-            }
-            return Err(StorageError::Io(err));
+        if !try_lock_file(&file)? {
+            return Err(StorageError::Locked);
         }
         let nonce = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -349,9 +468,7 @@ impl SingleWriterLock {
 
 impl Drop for SingleWriterLock {
     fn drop(&mut self) {
-        unsafe {
-            libc::flock(self.file.as_raw_fd(), libc::LOCK_UN);
-        }
+        unlock_file(&self.file);
     }
 }
 

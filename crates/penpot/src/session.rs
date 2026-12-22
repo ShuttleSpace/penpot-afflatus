@@ -75,17 +75,13 @@ impl KeychainStore {
 
 impl CredentialStore for KeychainStore {
     fn get(&self, service: &str, account: &str) -> Result<String, CredentialError> {
-        Self::run(&[
-            "find-generic-password",
-            "-s",
-            service,
-            "-a",
-            account,
-            "-w",
-        ])
-        .map_err(|e| match e {
-            CredentialError::StoreUnavailable(_) => CredentialError::Missing(account.to_string()),
-            other => other,
+        Self::run(&["find-generic-password", "-s", service, "-a", account, "-w"]).map_err(|e| {
+            match e {
+                CredentialError::StoreUnavailable(_) => {
+                    CredentialError::Missing(account.to_string())
+                }
+                other => other,
+            }
         })
     }
 
@@ -154,7 +150,13 @@ pub fn redact(text: &str) -> String {
 
 fn redact_word(word: &str) -> String {
     let lower = word.to_ascii_lowercase();
-    for key in ["usertoken=", "auth-token=", "token=", "password=", "secret="] {
+    for key in [
+        "usertoken=",
+        "auth-token=",
+        "token=",
+        "password=",
+        "secret=",
+    ] {
         if let Some(pos) = lower.find(key) {
             let value_start = pos + key.len();
             if value_start < word.len() {
@@ -166,9 +168,10 @@ fn redact_word(word: &str) -> String {
     let segments: Vec<&str> = word.split('.').collect();
     if segments.len() == 3
         && segments[0].starts_with("eyJ")
-        && segments
-            .iter()
-            .all(|s| s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_')))
+        && segments.iter().all(|s| {
+            s.chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
+        })
     {
         return "[REDACTED_JWT]".to_string();
     }

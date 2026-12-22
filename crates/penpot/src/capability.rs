@@ -50,18 +50,13 @@ pub struct CapabilityMatrix {
     pub capabilities: Vec<Capability>,
 }
 
-/// Operation types the gateway may compile into Penpot calls, with the capability each needs.
+/// Operation types the gateway's compiler implements, with the capability each needs.
 /// `raw_execute_code` is deliberately absent: the raw plugin bridge is never exposed.
-pub const OPERATION_ALLOWLIST: [(&str, &str); 11] = [
+pub const OPERATION_ALLOWLIST: [(&str, &str); 6] = [
     ("create_page", "page"),
     ("create_frame", "shape"),
     ("create_shape", "shape"),
     ("create_text", "text"),
-    ("create_image", "image"),
-    ("create_component", "component"),
-    ("create_component_instance", "component"),
-    ("set_design_token", "variables"),
-    ("set_prototype_interaction", "prototype"),
     ("update_node", "shape"),
     ("delete_node", "shape"),
 ];
@@ -102,15 +97,30 @@ impl CapabilityMatrix {
                     "execute_code",
                     Some("fontWeight reads back as 400; only registry font families are accepted"),
                 ),
-                cap("image", CapabilityStatus::Supported, "execute_code", None),
-                cap("component", CapabilityStatus::Supported, "execute_code", None),
+                cap(
+                    "image",
+                    CapabilityStatus::Unsupported,
+                    "execute_code",
+                    Some("no verified operation compiler for image payloads"),
+                ),
+                cap(
+                    "component",
+                    CapabilityStatus::Unsupported,
+                    "execute_code",
+                    Some("no verified operation compiler for components or instances"),
+                ),
                 cap(
                     "variables",
-                    CapabilityStatus::Partial,
+                    CapabilityStatus::Unsupported,
                     "execute_code",
-                    Some("applyToShapes(fill) reads back unchanged: write colour values, record lost token binding"),
+                    Some("no verified operation compiler for design token bindings"),
                 ),
-                cap("prototype", CapabilityStatus::Supported, "execute_code", None),
+                cap(
+                    "prototype",
+                    CapabilityStatus::Unsupported,
+                    "execute_code",
+                    Some("no verified operation compiler for prototype interactions"),
+                ),
                 cap("export", CapabilityStatus::Supported, "export_shape", None),
                 cap(
                     "history",
@@ -147,7 +157,10 @@ impl CapabilityMatrix {
 
     /// Resolves the capability an operation type needs and refuses it when the matrix does not
     /// support it. `partial` capabilities are allowed; the caller records the degradation.
-    pub fn authorize_operation(&self, operation_type: &str) -> Result<&Capability, CapabilityError> {
+    pub fn authorize_operation(
+        &self,
+        operation_type: &str,
+    ) -> Result<&Capability, CapabilityError> {
         let capability = OPERATION_ALLOWLIST
             .iter()
             .find(|(op, _)| *op == operation_type)
@@ -163,7 +176,10 @@ impl CapabilityMatrix {
         if entry.status == CapabilityStatus::Unsupported {
             return Err(CapabilityError {
                 code: CAPABILITY_UNAVAILABLE,
-                detail: format!("capability {capability} is unsupported on Penpot {}", self.penpot_version),
+                detail: format!(
+                    "capability {capability} is unsupported on Penpot {}",
+                    self.penpot_version
+                ),
             });
         }
         Ok(entry)

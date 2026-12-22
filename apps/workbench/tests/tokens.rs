@@ -54,7 +54,15 @@ fn token_versions_are_immutable_and_approved_on_request() {
         AppError::Conflict(_)
     ));
 
-    let approved = service.approve("prj-1", 1).unwrap();
+    assert!(matches!(
+        service.approve("prj-1", 1, "agent:designer").unwrap_err(),
+        AppError::Forbidden(_)
+    ));
+    assert!(matches!(
+        service.approve("prj-1", 1, "  ").unwrap_err(),
+        AppError::Forbidden(_)
+    ));
+    let approved = service.approve("prj-1", 1, "human-owner").unwrap();
     assert!(approved.approved);
     assert!(service.version("prj-1", 1).unwrap().approved);
     // Approval records a decision on the stored version; it never adds a new one.
@@ -136,7 +144,7 @@ fn token_update_reports_diff_and_impacted_consumers() {
             approved: false,
         })
         .unwrap();
-    service.approve("prj-1", 1).unwrap();
+    service.approve("prj-1", 1, "human-owner").unwrap();
 
     let update = service
         .preview_update(

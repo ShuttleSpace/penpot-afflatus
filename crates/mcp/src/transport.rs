@@ -21,10 +21,8 @@ where
     E: crate::ToolExecutor + 'static,
 {
     auth.authenticate(token, true).map_err(io::Error::other)?;
-    let transport = AsyncRwTransport::<RoleServer, _, _>::new_server(
-        tokio_io::stdin(),
-        tokio_io::stdout(),
-    );
+    let transport =
+        AsyncRwTransport::<RoleServer, _, _>::new_server(tokio_io::stdin(), tokio_io::stdout());
     let running = server.serve(transport).await.map_err(io::Error::other)?;
     running.waiting().await.map_err(io::Error::other)?;
     Ok(())
@@ -45,7 +43,10 @@ where
     let listener = TcpListener::bind(("127.0.0.1", port)).await?;
     let (stream, peer) = listener.accept().await?;
     if !peer.ip().is_loopback() {
-        return Err(io::Error::new(io::ErrorKind::PermissionDenied, "non-loopback peer"));
+        return Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "non-loopback peer",
+        ));
     }
     serve_stream(server, auth, token, stream).await
 }

@@ -187,8 +187,25 @@ struct DocumentWrite<'a> {
 }
 
 fn upsert_retrieval_document(store: &SqliteStore, doc: &DocumentWrite<'_>) -> Result<(), AppError> {
-    let tags = serde_json::to_string(doc.tags).map_err(storage)?;
-    let evidence = serde_json::to_string(doc.evidence).map_err(storage)?;
+    let retain_text = doc.can_index_text && rights_indexable(doc.rights_state);
+    let empty_tags: &[String] = &[];
+    let empty_evidence: &[String] = &[];
+    let empty_provenance = serde_json::json!({});
+    let title = if retain_text { doc.title } else { "" };
+    let body = if retain_text { doc.body } else { "" };
+    let tags_slice = if retain_text { doc.tags } else { empty_tags };
+    let evidence_slice = if retain_text {
+        doc.evidence
+    } else {
+        empty_evidence
+    };
+    let provenance = if retain_text {
+        doc.provenance
+    } else {
+        &empty_provenance
+    };
+    let tags = serde_json::to_string(tags_slice).map_err(storage)?;
+    let evidence = serde_json::to_string(evidence_slice).map_err(storage)?;
     let mut conn = store.conn();
     let tx = conn.transaction().map_err(storage)?;
     tx.execute(
@@ -211,10 +228,10 @@ fn upsert_retrieval_document(store: &SqliteStore, doc: &DocumentWrite<'_>) -> Re
             doc.entity_id,
             doc.source_id,
             doc.policy_snapshot_id,
-            doc.title,
-            doc.body,
+            title,
+            body,
             tags,
-            doc.provenance.to_string(),
+            provenance.to_string(),
             evidence,
             doc.rights_state,
             doc.can_index_text as i64,
@@ -236,10 +253,17 @@ fn upsert_retrieval_document(store: &SqliteStore, doc: &DocumentWrite<'_>) -> Re
         params![actual_id],
     )
     .map_err(storage)?;
-    if doc.can_index_text && rights_indexable(doc.rights_state) {
+    if retain_text {
         tx.execute(
             "INSERT INTO retrieval_fts(document_id, title, body, tags) VALUES (?1,?2,?3,?4)",
-            params![actual_id, doc.title, doc.body, doc.tags.join(" ")],
+            params![actual_id, title, body, tags_slice.join(" ")],
+        )
+        .map_err(storage)?;
+    }
+    if !doc.can_embed || !rights_indexable(doc.rights_state) {
+        tx.execute(
+            "DELETE FROM retrieval_embeddings WHERE document_id = ?1",
+            params![actual_id],
         )
         .map_err(storage)?;
     }
@@ -409,7 +433,7 @@ impl SearchRequest {
             "rights_states": self.rights_states,
             "min_confidence_millionths": self.min_confidence_millionths,
             "tag": self.tag,
-            "has_embedding": self.embedding.is_some(),
+            "embedding": self.embedding,
         });
         hex_encode(&Sha256::digest(canonical.to_string().as_bytes()))
     }
@@ -771,12 +795,11 @@ pub fn search(
             None => format!("matched lexical/metadata terms ({lexical:.3})"),
         };
         let snippet = {
-            let source = if c.body.len() > 240 {
-                &c.body[..240]
-            } else {
-                &c.body
-            };
-            source.to_string()
+            let end = c.body.char_indices().nth(240).map(|(i, _)| i);
+            match end {
+                Some(i) => c.body[..i].to_string(),
+                None => c.body,
+            }
         };
         let mut limitations = Vec::new();
         if c.evidence_ids.is_empty() {

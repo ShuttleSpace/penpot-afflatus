@@ -472,9 +472,8 @@ impl<S: Phase3Store + RightsPort, P: Provider + 'static> AnalysisService<S, P> {
             metadata: task.metadata.clone(),
         };
         let provider = Arc::clone(&self.provider);
-        let provider_cancel = cancel.clone();
-        let outcome = execute_with_retry(&self.retry, cancel, move |_attempt| {
-            provider.analyze(&request, &provider_cancel)
+        let outcome = execute_with_retry(&self.retry, cancel, move |_attempt, attempt_cancel| {
+            provider.analyze(&request, attempt_cancel)
         });
 
         match outcome.and_then(|output| {
@@ -599,6 +598,29 @@ impl<S: Phase3Store + RightsPort> ResearchBoardService<S> {
     ) -> Result<ResearchResult, AppError> {
         let _run = self.get_run(run_id)?;
         let now = self.clock.now();
+        if !payload.is_object() {
+            return Err(AppError::Validation(
+                "research result payload must be a JSON object".into(),
+            ));
+        }
+        let existing = self.store.list_research_results(run_id)?;
+        if existing.iter().any(|result| {
+            result.entity_type == entity_type.as_str() && result.entity_id == entity_id.trim()
+        }) {
+            return Err(AppError::Conflict(
+                "research result for this entity already exists in the run".into(),
+            ));
+        }
+        let mut seen_evidence = std::collections::HashSet::new();
+        for evidence_id in &evidence_ids {
+            if evidence_id.trim().is_empty() || !seen_evidence.insert(evidence_id.as_str()) {
+                return Err(AppError::Validation(
+                    "research result evidence ids must be unique and non-empty".into(),
+                ));
+            }
+            self.check_evidence_policy(evidence_id, Operation::Display, now)?;
+            self.check_evidence_policy(evidence_id, Operation::AnalyzeTransiently, now)?;
+        }
         let result = ResearchResult::new(
             next_id("res", now),
             run_id,
@@ -750,14 +772,37 @@ impl<S: Phase3Store + RightsPort> ResearchBoardService<S> {
         let selected: Vec<ResearchResult> = if case_ids.is_empty() {
             results
         } else {
-            results
-                .into_iter()
-                .filter(|r| case_ids.iter().any(|id| id == &r.id || id == &r.entity_id))
-                .collect()
+            let mut seen = std::collections::HashSet::new();
+            if case_ids.iter().any(|id| !seen.insert(id.as_str())) {
+                return Err(AppError::Validation(
+                    "case comparison ids must be unique".into(),
+                ));
+            }
+            let mut selected = Vec::with_capacity(case_ids.len());
+            for requested in case_ids {
+                let matches: Vec<&ResearchResult> = results
+                    .iter()
+                    .filter(|r| r.id == *requested || r.entity_id == *requested)
+                    .collect();
+                match matches.as_slice() {
+                    [result] => selected.push((*result).clone()),
+                    [] => return Err(AppError::Validation(format!("unknown case {requested}"))),
+                    _ => return Err(AppError::Conflict(format!("ambiguous case {requested}"))),
+                }
+            }
+            selected
         };
         if selected.len() < 2 {
             return Err(AppError::Validation(
                 "case comparison requires at least two cases".into(),
+            ));
+        }
+        if selected
+            .iter()
+            .any(|r| r.entity_type != selected[0].entity_type)
+        {
+            return Err(AppError::Validation(
+                "case comparison requires a single entity type".into(),
             ));
         }
         let snapshots = selected

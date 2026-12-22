@@ -1,9 +1,7 @@
 //! Phase 4 application services: direction proposals and the project token lifecycle.
 use crate::phase2::next_id;
 use crate::{AppError, Clock};
-use di_domain::{
-    diff_token_sets, DesignToken, TokenConsumer, TokenSet, TokenSetUpdate,
-};
+use di_domain::{diff_token_sets, DesignToken, TokenConsumer, TokenSet, TokenSetUpdate};
 use di_intelligence::{DirectionProposal, DirectionStatus};
 use std::sync::Mutex;
 
@@ -76,9 +74,7 @@ impl<D: DirectionPort> DirectionService<D> {
         mix_reason: Option<String>,
         proposed_by: &str,
     ) -> Result<DirectionProposal, AppError> {
-        if proposed_by.starts_with("agent:") {
-            // Agent proposals are allowed; they simply cannot be approved by the same call path.
-        } else if proposed_by.trim().is_empty() {
+        if proposed_by.trim().is_empty() {
             return Err(AppError::Validation("proposed_by is required".into()));
         }
         let now = self.clock.now();
@@ -111,11 +107,7 @@ impl<D: DirectionPort> DirectionService<D> {
 
     /// Approval requires an explicit human actor; an agent identity is rejected.
     pub fn approve(&self, id: &str, approved_by: &str) -> Result<DirectionProposal, AppError> {
-        if approved_by.starts_with("agent:") || approved_by.trim().is_empty() {
-            return Err(AppError::Forbidden(
-                "direction approval requires a human approver".into(),
-            ));
-        }
+        require_human_approver(approved_by, "direction approval")?;
         let mut proposal = self
             .store
             .get_direction(id)?
@@ -154,6 +146,16 @@ impl<D: DirectionPort> DirectionService<D> {
             .into_iter()
             .find(|p| p.status == DirectionStatus::Approved))
     }
+}
+
+fn require_human_approver(actor: &str, action: &str) -> Result<(), AppError> {
+    let actor = actor.trim();
+    if actor.is_empty() || actor.to_ascii_lowercase().starts_with("agent:") {
+        return Err(AppError::Forbidden(format!(
+            "{action} requires a human approver"
+        )));
+    }
+    Ok(())
 }
 
 pub trait TokenPort: Send + Sync {
@@ -199,7 +201,14 @@ impl<T: TokenPort> TokenService<T> {
         Ok(set)
     }
 
-    pub fn approve(&self, project_id: &str, version: u32) -> Result<TokenSet, AppError> {
+    /// Approval is a human action; agent identities are rejected.
+    pub fn approve(
+        &self,
+        project_id: &str,
+        version: u32,
+        approved_by: &str,
+    ) -> Result<TokenSet, AppError> {
+        require_human_approver(approved_by, "token set approval")?;
         let set = self
             .store
             .get_token_set(project_id, version)?
@@ -217,7 +226,8 @@ impl<T: TokenPort> TokenService<T> {
         consumers: Vec<TokenConsumer>,
     ) -> Result<TokenSetUpdate, AppError> {
         let current = self.store.latest_token_set(project_id)?;
-        let current = current.ok_or_else(|| AppError::NotFound(format!("token set {project_id}")))?;
+        let current =
+            current.ok_or_else(|| AppError::NotFound(format!("token set {project_id}")))?;
         let next = TokenSet {
             project_id: project_id.to_string(),
             version: current.version + 1,

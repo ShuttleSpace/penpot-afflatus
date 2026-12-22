@@ -7,6 +7,9 @@ use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
 
 pub const MANIFEST_MEMBER: &str = "manifest.json";
+const MAX_BUNDLE_MEMBERS: usize = 10_000;
+const MAX_MEMBER_BYTES: u64 = 256 * 1024 * 1024;
+const MAX_TOTAL_BYTES: u64 = 512 * 1024 * 1024;
 
 #[derive(Debug)]
 pub struct BundleContents {
@@ -56,7 +59,14 @@ pub fn write_bundle(
 pub fn read_bundle(bytes: &[u8]) -> Result<BundleContents, crate::export::HandoffError> {
     let mut archive = ZipArchive::new(Cursor::new(bytes))
         .map_err(|e| crate::export::HandoffError::Bundle(e.to_string()))?;
+    if archive.len() > MAX_BUNDLE_MEMBERS {
+        return Err(crate::export::HandoffError::Bundle(format!(
+            "bundle holds {} members (limit {MAX_BUNDLE_MEMBERS})",
+            archive.len()
+        )));
+    }
     let mut members: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut total: u64 = 0;
     for index in 0..archive.len() {
         let mut entry = archive
             .by_index(index)
@@ -65,10 +75,40 @@ pub fn read_bundle(bytes: &[u8]) -> Result<BundleContents, crate::export::Handof
             .name()
             .map_err(|e| crate::export::HandoffError::Bundle(e.to_string()))?
             .to_string();
+        if name != MANIFEST_MEMBER && !safe_bundle_path(&name) {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "unsafe member path {name}"
+            )));
+        }
+        if members.iter().any(|(existing, _)| existing == &name) {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "duplicate bundle member {name}"
+            )));
+        }
+        if entry.size() > MAX_MEMBER_BYTES {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "member {name} declares {} bytes (limit {MAX_MEMBER_BYTES})",
+                entry.size()
+            )));
+        }
+        let remaining = MAX_TOTAL_BYTES.saturating_sub(total);
         let mut data = Vec::new();
         entry
+            .by_ref()
+            .take(remaining.min(MAX_MEMBER_BYTES).saturating_add(1))
             .read_to_end(&mut data)
             .map_err(|e| crate::export::HandoffError::Bundle(e.to_string()))?;
+        if data.len() as u64 > MAX_MEMBER_BYTES {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "member {name} exceeds {MAX_MEMBER_BYTES} bytes"
+            )));
+        }
+        total = total.saturating_add(data.len() as u64);
+        if total > MAX_TOTAL_BYTES {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "bundle exceeds {MAX_TOTAL_BYTES} unpacked bytes"
+            )));
+        }
         members.push((name, data));
     }
     let manifest_json = members
@@ -85,6 +125,18 @@ pub fn read_bundle(bytes: &[u8]) -> Result<BundleContents, crate::export::Handof
 
     let mut files: Vec<(String, Vec<u8>)> = Vec::new();
     for artifact in &manifest.artifacts {
+        if !safe_bundle_path(&artifact.path) || artifact.path == MANIFEST_MEMBER {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "unsafe artifact path {}",
+                artifact.path
+            )));
+        }
+        if files.iter().any(|(path, _)| path == &artifact.path) {
+            return Err(crate::export::HandoffError::Bundle(format!(
+                "duplicate artifact path {}",
+                artifact.path
+            )));
+        }
         let data = members
             .iter()
             .find(|(name, _)| name == &artifact.path)

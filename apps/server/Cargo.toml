@@ -1,0 +1,18 @@
+[package]
+name = "di-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+di-workbench = { path = "../workbench", features = ["mcp"] }
+di-mcp = { path = "../../crates/mcp" }
+di-application = { path = "../../crates/application" }
+di-domain = { path = "../../crates/domain" }
+di-retrieval = { path = "../../crates/retrieval" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+serde_json.workspace = true
+chrono.workspace = true

@@ -103,7 +103,9 @@ impl TokenValue {
     }
     pub fn number(value: f64) -> Result<Self, DomainError> {
         if !value.is_finite() {
-            return Err(DomainError::InvalidValue("token number must be finite".into()));
+            return Err(DomainError::InvalidValue(
+                "token number must be finite".into(),
+            ));
         }
         Ok(Self::Number(value))
     }
@@ -152,7 +154,9 @@ impl DesignToken {
     pub fn validate_shape(&self) -> Result<(), DomainError> {
         validate_token_id(&self.token_id)?;
         if self.name.trim().is_empty() || self.name.trim() != self.name {
-            return Err(DomainError::InvalidValue("token name must be trimmed".into()));
+            return Err(DomainError::InvalidValue(
+                "token name must be trimmed".into(),
+            ));
         }
         validate_token_value(self.token_type, &self.value)?;
         let mut platforms = HashSet::new();
@@ -217,7 +221,8 @@ pub fn validate_token_value(token_type: TokenType, value: &TokenValue) -> Result
         (TokenType::Color, _) => Err(DomainError::InvalidValue(
             "color token requires a color value".into(),
         )),
-        (TokenType::Spacing, TokenValue::Number(n)) | (TokenType::Radius, TokenValue::Number(n)) => {
+        (TokenType::Spacing, TokenValue::Number(n))
+        | (TokenType::Radius, TokenValue::Number(n)) => {
             if !n.is_finite() || *n < 0.0 {
                 return Err(DomainError::InvalidValue(
                     "spacing/radius token must be finite and non-negative".into(),
@@ -236,11 +241,15 @@ pub fn validate_token_value(token_type: TokenType, value: &TokenValue) -> Result
             }
             Ok(())
         }
-        (TokenType::Typography, TokenValue::Typography { font_family, font_size, .. }) => {
-            if font_family.trim().is_empty()
-                || !font_size.is_finite()
-                || *font_size <= 0.0
-            {
+        (
+            TokenType::Typography,
+            TokenValue::Typography {
+                font_family,
+                font_size,
+                ..
+            },
+        ) => {
+            if font_family.trim().is_empty() || !font_size.is_finite() || *font_size <= 0.0 {
                 return Err(DomainError::InvalidValue(
                     "typography token requires family and positive size".into(),
                 ));

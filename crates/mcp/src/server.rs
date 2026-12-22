@@ -3,13 +3,13 @@
 use crate::auth::{authorize_resource, authorize_tool, Caller};
 use crate::catalog::{self, Access, ToolSpec, RESOURCE_TEMPLATES};
 use crate::executor::{dispatch, ToolExecutor};
-use di_application::{AppError, Application};
 use di_application::RightsPort;
+use di_application::{AppError, Application};
 use di_domain::{AssetId, Operation};
 use rmcp::model::{
-    CallToolResponse, ReadResourceResponse,
-    CallToolRequestParams, CallToolResult, ContentBlock, ListResourcesResult, ListToolsResult,
-    ReadResourceResult, Resource, ServerConfig, ServerCapabilities, Tool, ToolAnnotations,
+    CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ListResourcesResult,
+    ListToolsResult, ReadResourceResponse, ReadResourceResult, Resource, ServerCapabilities,
+    ServerConfig, Tool, ToolAnnotations,
 };
 use rmcp::{RoleServer, ServerHandler};
 use serde_json::{Map, Value};
@@ -23,15 +23,17 @@ pub struct McpServer<S: RightsPort + 'static, E: ToolExecutor + 'static> {
 
 impl<S: RightsPort + 'static, E: ToolExecutor + 'static> McpServer<S, E> {
     pub fn new(app: Application<S>, executor: E, caller: Caller) -> Self {
-        Self { app, executor, caller }
+        Self {
+            app,
+            executor,
+            caller,
+        }
     }
 
     fn visible_tools(&self) -> Vec<ToolSpec> {
         catalog::catalog()
             .into_iter()
-            .filter(|spec| {
-                authorize_tool(&self.app, &self.caller, spec, spec.capability).is_ok()
-            })
+            .filter(|spec| authorize_tool(&self.app, &self.caller, spec, spec.capability).is_ok())
             .collect()
     }
 
@@ -47,17 +49,18 @@ impl<S: RightsPort + 'static, E: ToolExecutor + 'static> McpServer<S, E> {
     }
 
     /// Direct, transport-independent call path. Used by the CLI and by tests.
-    pub fn call(
-        &self,
-        name: &str,
-        args: Map<String, Value>,
-    ) -> Result<Value, AppError> {
+    pub fn call(&self, name: &str, args: Map<String, Value>) -> Result<Value, AppError> {
         if catalog::FORBIDDEN_TOOLS.contains(&name) {
             return Err(AppError::Forbidden("TOOL_FORBIDDEN".into()));
         }
         let spec = catalog::find(name)
             .ok_or_else(|| AppError::NotFound(format!("unknown tool {name}")))?;
-        authorize_tool(&self.app, &self.caller, &spec, self.resource_for(&spec, &args))?;
+        authorize_tool(
+            &self.app,
+            &self.caller,
+            &spec,
+            self.resource_for(&spec, &args),
+        )?;
         let result = dispatch(&self.executor, &spec, &self.caller, args)?;
         if spec.name == "di_search_design" {
             self.filter_assets_by_policy(result)
@@ -91,10 +94,56 @@ impl<S: RightsPort + 'static, E: ToolExecutor + 'static> McpServer<S, E> {
         Ok(result)
     }
 
-    fn resource_for(&self, spec: &ToolSpec, args: &Map<String, Value>) -> &str {
-        let _ = args;
+    fn resource_for<'a>(&self, spec: &'a ToolSpec, args: &'a Map<String, Value>) -> &'a str {
+        for key in [
+            "project_id",
+            "asset_id",
+            "entity_id",
+            "changeset_id",
+            "review_issue_id",
+            "workflow_id",
+            "run_id",
+        ] {
+            if let Some(value) = args.get(key).and_then(Value::as_str) {
+                return value;
+            }
+        }
         spec.capability
     }
+
+    /// Sync resource read path shared by the MCP handler and tests. The concrete URI is
+    /// matched against the capability-filtered templates before the host facade is called.
+    pub fn read_resource(&self, uri: &str) -> Result<Value, AppError> {
+        if !self
+            .visible_resources()
+            .iter()
+            .any(|template| resource_matches_template(template, uri))
+        {
+            return Err(AppError::Forbidden("RESOURCE_FORBIDDEN".into()));
+        }
+        let capability = resource_capability(uri);
+        let use_case = match capability {
+            "brief" => "brief.get",
+            "research" => "research.get",
+            "asset" => "asset.get_metadata",
+            _ => "handoff.get_manifest",
+        };
+        self.executor.execute(
+            use_case,
+            &self.caller,
+            serde_json::json!({"resource_uri": uri, "capability": capability}),
+        )
+    }
+}
+
+fn resource_matches_template(template: &str, uri: &str) -> bool {
+    let template_segments: Vec<&str> = template.split('/').collect();
+    let uri_segments: Vec<&str> = uri.split('/').collect();
+    template_segments.len() == uri_segments.len()
+        && template_segments
+            .iter()
+            .zip(&uri_segments)
+            .all(|(t, u)| (t.starts_with('{') && t.ends_with('}') && !u.is_empty()) || t == u)
 }
 
 fn resource_capability(uri: &str) -> &'static str {
@@ -148,14 +197,19 @@ impl<S: RightsPort + 'static, E: ToolExecutor + 'static> ServerHandler for McpSe
         let args = request.arguments.unwrap_or_default();
         match self.call(&request.name, args) {
             Ok(value) => {
-                let text = serde_json::to_string_pretty(&value).unwrap_or_else(|_| value.to_string());
-                Ok(CallToolResponse::Complete(CallToolResult::success(vec![ContentBlock::Text(
-                    rmcp::model::TextContent::new(text),
-                )])))
+                let text =
+                    serde_json::to_string_pretty(&value).unwrap_or_else(|_| value.to_string());
+                Ok(CallToolResponse::Complete(CallToolResult::success(vec![
+                    ContentBlock::Text(rmcp::model::TextContent::new(text)),
+                ])))
             }
-            Err(err) => Ok(CallToolResponse::Complete(CallToolResult::error(vec![ContentBlock::Text(
-                rmcp::model::TextContent::new(format!("{}: {}", err.code(), err)),
-            )])))
+            Err(err) => Ok(CallToolResponse::Complete(CallToolResult::error(vec![
+                ContentBlock::Text(rmcp::model::TextContent::new(format!(
+                    "{}: {}",
+                    err.code(),
+                    err
+                ))),
+            ]))),
         }
     }
 
@@ -180,19 +234,16 @@ impl<S: RightsPort + 'static, E: ToolExecutor + 'static> ServerHandler for McpSe
         _context: rmcp::service::RequestContext<RoleServer>,
     ) -> Result<ReadResourceResponse, rmcp::ErrorData> {
         let uri = request.uri.to_string();
-        if !self.visible_resources().contains(&uri) {
-            return Err(rmcp::ErrorData::invalid_params(
-                "resource not visible to caller",
-                None,
-            ));
-        }
-        let capability = resource_capability(&uri);
-        let payload = serde_json::json!({"uri": uri, "capability": capability});
-        Ok(ReadResourceResponse::Complete(ReadResourceResult::new(vec![rmcp::model::ResourceContents::TextResourceContents {
-            uri,
-            mime_type: Some("application/json".into()),
-            text: payload.to_string(),
-            meta: None,
-        }])))
+        let payload = self
+            .read_resource(&uri)
+            .map_err(|e| rmcp::ErrorData::internal_error(e.to_string(), None))?;
+        Ok(ReadResourceResponse::Complete(ReadResourceResult::new(
+            vec![rmcp::model::ResourceContents::TextResourceContents {
+                uri,
+                mime_type: Some("application/json".into()),
+                text: payload.to_string(),
+                meta: None,
+            }],
+        )))
     }
 }

@@ -1,5 +1,5 @@
 //! Approval binding, serial apply, unknown-outcome reconciliation and verification (P5-03).
-use crate::bridge::{BridgeError, PenpotBridge};
+use crate::bridge::PenpotBridge;
 use crate::changeset::{Approval, ChangeSet, ChangeSetStatus, Operation};
 use crate::inspect::{Gateway, GatewayError};
 use crate::snapshot::{diff, Snapshot};
@@ -64,9 +64,13 @@ pub struct ApplyReport {
 
 /// Persists a change set row. The caller must have created the `penpot_links` row first.
 pub fn save(conn: &Connection, cs: &ChangeSet) -> Result<(), ApplyError> {
-    let ops = serde_json::to_string(&cs.operations).map_err(|e| ApplyError::Storage(e.to_string()))?;
+    let ops =
+        serde_json::to_string(&cs.operations).map_err(|e| ApplyError::Storage(e.to_string()))?;
     let approval_actor = cs.approval.as_ref().map(|a| a.approver.clone());
-    let approval_hash = cs.approval.as_ref().map(|a| a.approved_content_hash.clone());
+    let approval_hash = cs
+        .approval
+        .as_ref()
+        .map(|a| a.approved_content_hash.clone());
     let approved_at = cs.approval.as_ref().map(|a| a.approved_at.to_rfc3339());
     conn.execute(
         "INSERT INTO change_sets(id, penpot_link_id, status, operations_json, impact_summary,
@@ -229,7 +233,12 @@ pub fn approve(
     Ok(cs)
 }
 
-fn log_begin(conn: &Connection, cs_id: &str, op: &Operation, index: usize) -> Result<(), ApplyError> {
+fn log_begin(
+    conn: &Connection,
+    cs_id: &str,
+    op: &Operation,
+    index: usize,
+) -> Result<(), ApplyError> {
     let request_hash = crate::changeset::ChangeSet {
         id: String::new(),
         project_id: String::new(),
@@ -292,22 +301,54 @@ fn log_finish(
 }
 
 /// Matches one operation's expected result against a read-back snapshot.
+/// Fails closed: an absent expectation, empty object, unknown field, or wrong value never counts
+/// as proof that the operation took effect.
 pub fn matches_expected(operation: &Operation, snapshot: &Snapshot) -> bool {
     let Some(expected) = &operation.expected_result else {
-        return true;
+        return false;
     };
-    if expected.get("absent").and_then(|v| v.as_bool()) == Some(true) {
-        return snapshot.by_node_id(&operation.target_ref).is_none();
+    let Some(fields) = expected.as_object() else {
+        return false;
+    };
+    if fields.is_empty() {
+        return false;
+    }
+    if fields.contains_key("absent") {
+        if fields.len() != 1 || fields.get("absent").and_then(Value::as_bool) != Some(true) {
+            return false;
+        }
+        return snapshot.by_node_id(&operation.target_ref).is_none()
+            && snapshot.shape(&operation.target_ref).is_none();
     }
     let Some(shape) = snapshot.by_node_id(&operation.target_ref) else {
         return false;
     };
-    if let Some(name) = expected.get("name").and_then(|v| v.as_str()) {
-        if shape.name != name {
+    let mut checked = false;
+    for (key, value) in fields {
+        let Some(value) = value.as_str() else {
             return false;
+        };
+        match key.as_str() {
+            "name" => {
+                if shape.name != value {
+                    return false;
+                }
+            }
+            "plugin_node_id" => {
+                if shape.node_id.as_deref() != Some(value) {
+                    return false;
+                }
+            }
+            "node_ref" => {
+                if shape.node_ref != value {
+                    return false;
+                }
+            }
+            _ => return false,
         }
+        checked = true;
     }
-    true
+    checked
 }
 
 /// Applies an approved change set one operation at a time. Each operation is logged before the
@@ -359,7 +400,15 @@ pub fn apply<B: PenpotBridge>(
         }
         match gateway.apply_operation_in_page(op, page_name) {
             Ok(result) => {
-                log_finish(conn, &cs.id, index, "succeeded", "known", Some(&result), None)?;
+                log_finish(
+                    conn,
+                    &cs.id,
+                    index,
+                    "succeeded",
+                    "known",
+                    Some(&result),
+                    None,
+                )?;
                 outcomes.push(OperationOutcome {
                     operation_id: op.operation_id.clone(),
                     index,
@@ -384,33 +433,63 @@ pub fn apply<B: PenpotBridge>(
             Err(GatewayError::Bridge(e)) => {
                 // Outcome unknown: read back before deciding anything, never retry blindly.
                 let detail = e.to_string();
-                log_finish(conn, &cs.id, index, "unknown", "unknown", None, Some(&detail))?;
-                let readback = gateway
-                    .inspect_page(page_name)
-                    .map_err(|e| ApplyError::Remote(e.to_string()))?;
-                let matched = matches_expected(op, &readback);
-                let state = if matched { "known" } else { "unknown" };
-                let status = if matched { "succeeded" } else { "unknown" };
                 log_finish(
                     conn,
                     &cs.id,
                     index,
-                    status,
-                    state,
-                    Some(&json!({ "readback_matched": matched })),
+                    "unknown",
+                    "unknown",
+                    None,
                     Some(&detail),
                 )?;
-                outcomes.push(OperationOutcome {
-                    operation_id: op.operation_id.clone(),
-                    index,
-                    status: status.into(),
-                    outcome_state: state.into(),
-                    detail: Some(detail),
-                });
-                if !matched {
-                    unknown.push(op.operation_id.clone());
+                match gateway.inspect_page(page_name) {
+                    Ok(readback) => {
+                        let matched = matches_expected(op, &readback);
+                        let state = if matched { "known" } else { "unknown" };
+                        let status = if matched { "succeeded" } else { "unknown" };
+                        log_finish(
+                            conn,
+                            &cs.id,
+                            index,
+                            status,
+                            state,
+                            Some(&json!({ "readback_matched": matched })),
+                            Some(&detail),
+                        )?;
+                        outcomes.push(OperationOutcome {
+                            operation_id: op.operation_id.clone(),
+                            index,
+                            status: status.into(),
+                            outcome_state: state.into(),
+                            detail: Some(detail),
+                        });
+                        if !matched {
+                            unknown.push(op.operation_id.clone());
+                            break;
+                        }
+                    }
+                    Err(readback_error) => {
+                        let detail = format!("{detail}; readback failed: {readback_error}");
+                        log_finish(
+                            conn,
+                            &cs.id,
+                            index,
+                            "unknown",
+                            "unknown",
+                            Some(&json!({ "readback_matched": false })),
+                            Some(&detail),
+                        )?;
+                        outcomes.push(OperationOutcome {
+                            operation_id: op.operation_id.clone(),
+                            index,
+                            status: "unknown".into(),
+                            outcome_state: "unknown".into(),
+                            detail: Some(detail),
+                        });
+                        unknown.push(op.operation_id.clone());
+                        break;
+                    }
                 }
-                let _ = matches!(e, BridgeError::Remote(_) | BridgeError::Transport(_));
             }
             Err(GatewayError::MutationInInspection(d)) => {
                 log_finish(conn, &cs.id, index, "failed", "known", None, Some(&d))?;
@@ -420,17 +499,25 @@ pub fn apply<B: PenpotBridge>(
         }
     }
 
-    let after = gateway
-        .inspect_page(page_name)
-        .map_err(|e| ApplyError::Remote(e.to_string()))?;
+    let (after, after_error) = match gateway.inspect_page(page_name) {
+        Ok(snapshot) => (snapshot, None),
+        Err(e) => (before.clone(), Some(e.to_string())),
+    };
 
-    let all_succeeded = outcomes
-        .iter()
-        .filter(|o| o.status == "succeeded")
-        .count()
-        == cs.operations.len();
+    let all_succeeded =
+        outcomes.iter().filter(|o| o.status == "succeeded").count() == cs.operations.len();
 
-    let (status, reconciliation) = if failed.is_some() || !unknown.is_empty() {
+    let (status, reconciliation) = if let Some(readback_error) = after_error {
+        (
+            ChangeSetStatus::NeedsReconciliation,
+            Some(json!({
+                "outcomes": outcomes,
+                "unknown_operations": unknown,
+                "failed": failed,
+                "readback_error": readback_error,
+            })),
+        )
+    } else if failed.is_some() || !unknown.is_empty() {
         (
             ChangeSetStatus::NeedsReconciliation,
             Some(json!({
@@ -443,7 +530,10 @@ pub fn apply<B: PenpotBridge>(
     } else if all_succeeded {
         (ChangeSetStatus::Applied, None)
     } else {
-        (ChangeSetStatus::NeedsReconciliation, Some(json!({ "outcomes": outcomes })))
+        (
+            ChangeSetStatus::NeedsReconciliation,
+            Some(json!({ "outcomes": outcomes })),
+        )
     };
 
     conn.execute(

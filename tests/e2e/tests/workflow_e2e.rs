@@ -5,7 +5,7 @@
 use chrono::{Duration, Utc};
 use di_application::phase2::{ImportFileInput, ImportStatus};
 use di_application::phase3::ObservationService;
-use di_application::phase4::{DirectionService, InMemoryPhase4Store, TokenService};
+use di_application::phase4::{DirectionService, TokenService};
 use di_application::{AppError, Application, FixedClock, RightsPort};
 use di_asset_store::{AssetStore, StoreConfig};
 use di_design_ir::{DesignIrDocument, IrStore, NodeKind};
@@ -307,8 +307,7 @@ fn full_e2e_on_clean_profile() {
     assert_eq!(fact.key, "title");
 
     // 6. Direction proposal (agent) -> human approval; token draft -> approval.
-    let phase4 = InMemoryPhase4Store::default();
-    let directions = DirectionService::new(&phase4, Box::new(FixedClock(now)));
+    let directions = DirectionService::new(ws.store(), Box::new(FixedClock(now)));
     let proposal = directions
         .propose(
             project.id.as_str(),
@@ -339,7 +338,7 @@ fn full_e2e_on_clean_profile() {
     let approved = directions.approve(&proposal.id, REVIEWER).unwrap();
     assert_eq!(approved.status.as_str(), "approved");
 
-    let tokens = TokenService::new(&phase4);
+    let tokens = TokenService::new(ws.store());
     let token = DesignToken::new(
         "color-primary",
         "color.primary",
@@ -356,7 +355,9 @@ fn full_e2e_on_clean_profile() {
         approved: false,
     };
     tokens.save_draft(set).unwrap();
-    let approved_set = tokens.approve(project.id.as_str(), 1).unwrap();
+    let approved_set = tokens
+        .approve(project.id.as_str(), 1, REVIEWER)
+        .unwrap();
     assert!(approved_set.approved);
 
     // 7. Store validated IR + record the active design baseline (service API, no SQL writes).
@@ -444,6 +445,11 @@ fn full_e2e_on_clean_profile() {
         .unwrap()
         .unwrap();
     assert_eq!(stored.origin, OriginKind::UserOwned);
+    let loaded_direction = reopened.directions().get(&proposal.id).unwrap();
+    assert_eq!(loaded_direction.status.as_str(), "approved");
+    assert_eq!(loaded_direction.approved_by.as_deref(), Some(REVIEWER));
+    let loaded_tokens = reopened.tokens().version(project.id.as_str(), 1).unwrap();
+    assert!(loaded_tokens.approved);
     assert!(outcome.bundle_path.is_file());
     let summary = serde_json::json!({
         "project": project.id.as_str(),

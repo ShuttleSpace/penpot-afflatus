@@ -453,6 +453,16 @@ fn phase3_research_run_resume_reference_lock_and_revocation() {
     let project = ws.create_project("P3 Research").unwrap();
     let policy_id = "pol-p3-research";
     seed_policy(ws.store(), policy_id, all_flags());
+    let now = Utc::now();
+    let asset = AssetId::parse("asset-p3-evidence").unwrap();
+    ws.store().insert_evidence("ev-1", &asset, now).unwrap();
+    ws.store()
+        .conn()
+        .execute(
+            "UPDATE evidence SET policy_snapshot_id=?1 WHERE id='ev-1'",
+            [policy_id],
+        )
+        .unwrap();
     let board = ResearchBoardService::new(ws.store(), awake_clock);
 
     let run = board
@@ -497,16 +507,6 @@ fn phase3_research_run_resume_reference_lock_and_revocation() {
     assert_eq!(board.list_runs(project.id.as_str()).unwrap().len(), 1);
 
     // Reference lock requires active policy and existing evidence.
-    let now = Utc::now();
-    let asset = AssetId::parse("asset-p3-evidence").unwrap();
-    ws.store().insert_evidence("ev-1", &asset, now).unwrap();
-    ws.store()
-        .conn()
-        .execute(
-            "UPDATE evidence SET policy_snapshot_id=?1 WHERE id='ev-1'",
-            [policy_id],
-        )
-        .unwrap();
     let lock_request = |evidence: Vec<String>| ReferenceLockRequest {
         project_id: project.id.to_string(),
         entity_type: EntityKind::Screen,
@@ -578,6 +578,17 @@ fn phase3_unified_retrieval_cursor_rights_embedding_rebuild() {
         )
         .unwrap();
     index_observation(ws.store(), project.id.as_str(), &obs, policy_id).unwrap();
+    let evidence_asset = AssetId::parse("asset-p3-research-evidence").unwrap();
+    ws.store()
+        .insert_evidence("ev-1", &evidence_asset, now)
+        .unwrap();
+    ws.store()
+        .conn()
+        .execute(
+            "UPDATE evidence SET policy_snapshot_id=?1 WHERE id='ev-1'",
+            [policy_id],
+        )
+        .unwrap();
     let board = ResearchBoardService::new(ws.store(), Box::new(FixedClock(now)));
     let run = board
         .start_run(project.id.as_str(), serde_json::json!({"q": "checkout"}))
@@ -926,7 +937,7 @@ fn phase3_research_compare_evidence_gaps_and_persistence() {
                 EntityKind::Screen,
                 "case-a",
                 "Case A",
-                vec!["ev-1".into()],
+                vec![],
                 0.8,
                 serde_json::json!({"score": 0.8}),
                 serde_json::json!({"layout": "grid", "cta": "blue"}),
@@ -975,4 +986,268 @@ fn phase3_research_compare_evidence_gaps_and_persistence() {
         .evidence_gaps
         .iter()
         .any(|g| g.case_id == result_b_id));
+}
+
+#[test]
+fn denied_retrieval_document_clears_text_and_embeddings() {
+    let now = Utc::now();
+    let ws = workspace();
+    let project = ws.create_project("P3 Retention").unwrap();
+    let allowed_policy = "pol-retain-allowed";
+    seed_policy(ws.store(), allowed_policy, all_flags());
+    let observation_service = ObservationService::new(ws.store(), Box::new(FixedClock(now)));
+    let obs = observation_service
+        .record_observation(
+            "screen-retain",
+            EntityKind::Screen,
+            "vision",
+            "model",
+            "asset-retain",
+            serde_json::json!({
+                "title": "Secret checkout title",
+                "body": "sensitive checkout body",
+                "tags": ["private"]
+            }),
+            0.9,
+        )
+        .unwrap();
+    index_observation(ws.store(), project.id.as_str(), &obs, allowed_policy).unwrap();
+    let doc_id = format!("obs:{}", obs.id);
+    ws.store()
+        .conn()
+        .execute(
+            "INSERT INTO retrieval_embeddings(id, document_id, model, vector_json, dim, created_at)
+             VALUES ('emb-retain', ?1, 'test', '[0.1,0.2]', 2, ?2)",
+            rusqlite::params![doc_id, now.to_rfc3339()],
+        )
+        .unwrap();
+
+    let mut denied_flags = all_flags();
+    denied_flags.can_index_text = false;
+    denied_flags.can_embed = false;
+    let denied_policy = "pol-retain-denied";
+    seed_policy(ws.store(), denied_policy, denied_flags);
+    index_observation(ws.store(), project.id.as_str(), &obs, denied_policy).unwrap();
+
+    let conn = ws.store().conn();
+    let (title, body, tags, provenance, evidence, can_index, can_embed): (
+        String,
+        String,
+        String,
+        String,
+        String,
+        i64,
+        i64,
+    ) = conn
+        .query_row(
+            "SELECT title, body, tags_json, provenance_json, evidence_json,
+                    can_index_text, can_embed
+             FROM retrieval_documents WHERE id=?1",
+            [&doc_id],
+            |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get(2)?,
+                    row.get(3)?,
+                    row.get(4)?,
+                    row.get(5)?,
+                    row.get(6)?,
+                ))
+            },
+        )
+        .unwrap();
+    assert_eq!(title, "");
+    assert_eq!(body, "");
+    assert_eq!(tags, "[]");
+    assert_eq!(provenance, "{}");
+    assert_eq!(evidence, "[]");
+    assert_eq!((can_index, can_embed), (0, 0));
+    let fts: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM retrieval_fts WHERE document_id=?1",
+            [&doc_id],
+            |row| row.get(0),
+        )
+        .unwrap();
+    let embeddings: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM retrieval_embeddings WHERE document_id=?1",
+            [&doc_id],
+            |row| row.get(0),
+        )
+        .unwrap();
+    assert_eq!((fts, embeddings), (0, 0));
+}
+
+#[test]
+fn research_domain_validation_rejects_duplicates_unknown_cases_and_bad_evidence() {
+    let now = Utc::now();
+    let ws = workspace();
+    let project = ws.create_project("P3 Research Validation").unwrap();
+    let policy_id = "pol-p3-validate";
+    seed_policy(ws.store(), policy_id, all_flags());
+    let board = ResearchBoardService::new(ws.store(), Box::new(FixedClock(now)));
+    let run = board
+        .start_run(project.id.as_str(), serde_json::json!({"q": "validate"}))
+        .unwrap();
+
+    assert!(matches!(
+        board
+            .append_result(
+                &run.id,
+                EntityKind::Screen,
+                "screen-bad-payload",
+                "Bad payload",
+                vec![],
+                0.5,
+                serde_json::json!({}),
+                serde_json::json!(["not", "an", "object"]),
+            )
+            .unwrap_err(),
+        AppError::Validation(_)
+    ));
+    assert!(matches!(
+        board
+            .append_result(
+                &run.id,
+                EntityKind::Screen,
+                "screen-missing-ev",
+                "Missing evidence",
+                vec!["ev-missing".into()],
+                0.5,
+                serde_json::json!({}),
+                serde_json::json!({"x": 1}),
+            )
+            .unwrap_err(),
+        AppError::PolicyBlocked(_)
+    ));
+
+    let asset = AssetId::parse("asset-p3-validate").unwrap();
+    ws.store().insert_evidence("ev-valid", &asset, now).unwrap();
+    ws.store()
+        .conn()
+        .execute(
+            "UPDATE evidence SET policy_snapshot_id=?1 WHERE id='ev-valid'",
+            [policy_id],
+        )
+        .unwrap();
+    let a = board
+        .append_result(
+            &run.id,
+            EntityKind::Screen,
+            "screen-a",
+            "A",
+            vec!["ev-valid".into()],
+            0.8,
+            serde_json::json!({}),
+            serde_json::json!({"layout": "grid"}),
+        )
+        .unwrap();
+    assert!(matches!(
+        board
+            .append_result(
+                &run.id,
+                EntityKind::Screen,
+                "screen-a",
+                "Duplicate A",
+                vec![],
+                0.8,
+                serde_json::json!({}),
+                serde_json::json!({"layout": "grid"}),
+            )
+            .unwrap_err(),
+        AppError::Conflict(_)
+    ));
+    let b = board
+        .append_result(
+            &run.id,
+            EntityKind::Screen,
+            "screen-b",
+            "B",
+            vec![],
+            0.7,
+            serde_json::json!({}),
+            serde_json::json!({"layout": "list"}),
+        )
+        .unwrap();
+    let c = board
+        .append_result(
+            &run.id,
+            EntityKind::App,
+            "app-c",
+            "C",
+            vec![],
+            0.6,
+            serde_json::json!({}),
+            serde_json::json!({"layout": "list"}),
+        )
+        .unwrap();
+    assert!(matches!(
+        board
+            .compare_cases(&run.id, &[a.id.clone(), "unknown".into()])
+            .unwrap_err(),
+        AppError::Validation(_)
+    ));
+    assert!(matches!(
+        board
+            .compare_cases(&run.id, &[a.id.clone(), a.id.clone()])
+            .unwrap_err(),
+        AppError::Validation(_)
+    ));
+    assert!(matches!(
+        board
+            .compare_cases(&run.id, &[a.id.clone(), c.id.clone()])
+            .unwrap_err(),
+        AppError::Validation(_)
+    ));
+    board.compare_cases(&run.id, &[a.id, b.id]).unwrap();
+}
+
+#[test]
+fn search_snippet_is_unicode_safe_and_cursor_binds_embedding_values() {
+    let ws = workspace();
+    let now = Utc::now();
+    let unicode_body = format!("checkout {}", "界".repeat(300));
+    for (id, body) in [
+        ("unicode-1", unicode_body),
+        ("unicode-2", "checkout second".into()),
+    ] {
+        upsert_document(
+            ws.store(),
+            &LibraryRecord {
+                entity_type: "screen".into(),
+                entity_id: id.into(),
+                title: "Unicode checkout".into(),
+                body,
+                tags: vec!["checkout".into()],
+                provenance: serde_json::json!({}),
+                rights_state: "user_owned".into(),
+                can_index_text: true,
+                confidence: 0.7,
+                policy_snapshot_id: None,
+                updated_at: now,
+            },
+        )
+        .unwrap();
+    }
+    let req = SearchRequest {
+        text: Some("checkout".into()),
+        embedding: Some(vec![1.0, 0.0]),
+        limit: 1,
+        ..Default::default()
+    };
+    let page = search(ws.store(), &req, now).unwrap();
+    assert_eq!(page.items.len(), 1);
+    assert_eq!(page.items[0].snippet.chars().count(), 240);
+    let cursor = page.next_cursor.unwrap();
+    let changed = SearchRequest {
+        cursor: Some(cursor),
+        embedding: Some(vec![0.0, 1.0]),
+        ..req
+    };
+    assert!(matches!(
+        search(ws.store(), &changed, now).unwrap_err(),
+        AppError::Validation(_)
+    ));
 }

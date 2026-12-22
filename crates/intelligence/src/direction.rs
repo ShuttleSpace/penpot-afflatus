@@ -196,10 +196,7 @@ impl DirectionProposal {
                 ));
             }
             let has_evidence = !decision.evidence_refs.is_empty()
-                && decision
-                    .evidence_refs
-                    .iter()
-                    .all(|e| !e.trim().is_empty());
+                && decision.evidence_refs.iter().all(|e| !e.trim().is_empty());
             let has_gap = decision
                 .evidence_gap_reason
                 .as_deref()

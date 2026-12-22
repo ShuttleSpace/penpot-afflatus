@@ -13,7 +13,7 @@ di-storage = { path = "../../crates/storage" }
 di-workbench = { path = "../../apps/workbench" }
 di-design-ir = { path = "../../crates/design-ir" }
 chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
-rusqlite = { version = "0.32.1", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 serde_json = "1.0.149"
 sha2 = "0.10.9"
 tempfile = "3.27.0"

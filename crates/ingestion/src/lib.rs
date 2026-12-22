@@ -5,6 +5,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::io::{Cursor, Read, Write};
 use std::path::{Component, Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use thiserror::Error;
 use zip::ZipArchive;
 
@@ -126,14 +127,18 @@ fn check_extension(path: &Path, limits: &ExtractLimits) -> Result<(), IngestionE
     Ok(())
 }
 
-/// Extract a ZIP into `destination`, writing each file atomically and cleaning up files written by
-/// this call if any entry fails validation.
+static STAGE_SEQ: AtomicU64 = AtomicU64::new(0);
+
+/// Extract a ZIP into `destination` through a private staging directory. Validation or extraction
+/// failures leave every pre-existing destination file untouched; commit replaces targets only after
+/// the whole archive is staged and restores backups if a commit rename fails.
 pub fn extract_zip(
     archive_bytes: &[u8],
     destination: impl AsRef<Path>,
     limits: &ExtractLimits,
 ) -> Result<ExtractReport, IngestionError> {
-    let safe_root = SafeRoot::new(destination.as_ref(), limits.max_depth)?;
+    let destination = destination.as_ref();
+    let safe_root = SafeRoot::new(destination, limits.max_depth)?;
     let mut archive = ZipArchive::new(Cursor::new(archive_bytes))?;
     if archive.len() > limits.max_files {
         return Err(IngestionError::TooManyFiles {
@@ -141,12 +146,24 @@ pub fn extract_zip(
             limit: limits.max_files,
         });
     }
-    let mut written: Vec<PathBuf> = Vec::new();
-    let mut seen: HashSet<String> = HashSet::new();
-    let mut files = Vec::new();
-    let mut total_bytes = 0u64;
 
-    let outcome = (|| -> Result<(), IngestionError> {
+    let stage_dir = loop {
+        let seq = STAGE_SEQ.fetch_add(1, Ordering::Relaxed);
+        let candidate = destination.join(format!(".extract-stage-{}-{seq}", std::process::id()));
+        match fs::create_dir(&candidate) {
+            Ok(()) => break candidate,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.into()),
+        }
+    };
+
+    let outcome = (|| -> Result<ExtractReport, IngestionError> {
+        let stage_root = SafeRoot::new(&stage_dir, limits.max_depth)?;
+        let mut staged: Vec<(String, PathBuf, PathBuf, u64)> = Vec::new();
+        let mut seen: HashSet<String> = HashSet::new();
+        let mut files = Vec::new();
+        let mut total_bytes = 0u64;
+
         for index in 0..archive.len() {
             let mut entry = archive.by_index(index)?;
             let raw_name = entry.name().map_err(IngestionError::from)?.to_string();
@@ -178,13 +195,8 @@ pub fn extract_zip(
                     limit: limits.max_total_bytes,
                 });
             }
-            let target = safe_root.resolve(&clean)?;
-            let parent = target
-                .parent()
-                .ok_or_else(|| IngestionError::ZipSlip(raw_name.clone()))?;
-            fs::create_dir_all(parent)?;
-            // Re-resolve after creating directories so a pre-existing parent symlink is caught.
-            let target = safe_root.resolve(&clean)?;
+            // Validate the final path before staging so pre-existing symlinks are caught early.
+            let _ = safe_root.resolve(&clean)?;
             let mut buffer = Vec::new();
             let read_limit = limits.max_bytes.saturating_add(1);
             entry.by_ref().take(read_limit).read_to_end(&mut buffer)?;
@@ -202,27 +214,66 @@ pub fn extract_zip(
                     limit: limits.max_total_bytes,
                 });
             }
-            let temp = parent.join(format!(".extract-{}-{}.tmp", std::process::id(), index));
+            let staged_path = stage_root.resolve(&clean)?;
+            let parent = staged_path
+                .parent()
+                .ok_or_else(|| IngestionError::ZipSlip(raw_name.clone()))?;
+            fs::create_dir_all(parent)?;
+            let staged_path = stage_root.resolve(&clean)?;
             {
-                let mut f = fs::File::create(&temp)?;
+                let mut f = fs::File::create(&staged_path)?;
                 f.write_all(&buffer)?;
                 f.sync_all()?;
             }
-            fs::rename(&temp, &target)?;
-            written.push(target);
+            staged.push((normalized.clone(), clean, staged_path, actual));
             files.push(ExtractedFile {
                 path: normalized,
                 size: actual,
             });
         }
-        Ok(())
+
+        let mut placed: Vec<(PathBuf, Option<PathBuf>)> = Vec::new();
+        let commit = (|| -> Result<(), IngestionError> {
+            for (_normalized, clean, staged_path, _size) in &staged {
+                let target = safe_root.resolve(clean)?;
+                let parent = target
+                    .parent()
+                    .ok_or_else(|| IngestionError::ZipSlip(clean.display().to_string()))?;
+                fs::create_dir_all(parent)?;
+                let target = safe_root.resolve(clean)?;
+                let backup = if target.exists() {
+                    let backup_path = stage_dir.join(".backup").join(clean);
+                    if let Some(parent) = backup_path.parent() {
+                        fs::create_dir_all(parent)?;
+                    }
+                    fs::rename(&target, &backup_path)?;
+                    Some(backup_path)
+                } else {
+                    None
+                };
+                if let Err(e) = fs::rename(staged_path, &target) {
+                    if let Some(backup_path) = &backup {
+                        let _ = fs::rename(backup_path, &target);
+                    }
+                    return Err(IngestionError::Io(e.to_string()));
+                }
+                placed.push((target, backup));
+            }
+            Ok(())
+        })();
+
+        if let Err(error) = commit {
+            for (target, backup) in placed.into_iter().rev() {
+                let _ = fs::remove_file(&target);
+                if let Some(backup_path) = backup {
+                    let _ = fs::rename(backup_path, &target);
+                }
+            }
+            return Err(error);
+        }
+        Ok(ExtractReport { files, total_bytes })
     })();
 
-    if outcome.is_err() {
-        for path in written {
-            let _ = fs::remove_file(path);
-        }
-    }
-    outcome?;
-    Ok(ExtractReport { files, total_bytes })
+    let _ = fs::remove_dir_all(&stage_dir);
+    outcome
 }

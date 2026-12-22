@@ -11,6 +11,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+static PERF_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn perf_guard() -> std::sync::MutexGuard<'static, ()> {
+    PERF_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 fn migrations_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../docs/design-intelligence-workbench/database/migrations")
@@ -42,13 +48,16 @@ fn library_record(i: usize, now: chrono::DateTime<Utc>) -> LibraryRecord {
 
 #[test]
 fn cold_start_benchmark() {
+    let _perf = perf_guard();
     let dir = tempfile::tempdir().unwrap();
     let db = dir.path().join("cold.sqlite");
     let mut runs = Vec::new();
     for _ in 0..5 {
         let start = Instant::now();
         let ws = Workspace::open(&db, &migrations_dir()).unwrap();
-        let _ = ws.library_search(&LibraryQuery::default(), None, 50).unwrap();
+        let _ = ws
+            .library_search(&LibraryQuery::default(), None, 50)
+            .unwrap();
         runs.push(start.elapsed().as_secs_f64() * 1000.0);
     }
     let median_ms = {
@@ -57,15 +66,22 @@ fn cold_start_benchmark() {
         r[r.len() / 2]
     };
     println!("PERF cold_start median_ms={median_ms:.3} runs_ms={runs:?} budget_ms=2000");
-    assert!(median_ms <= 2000.0, "cold start {median_ms:.3}ms exceeds 2s budget");
+    assert!(
+        median_ms <= 2000.0,
+        "cold start {median_ms:.3}ms exceeds 2s budget"
+    );
 }
 
+#[cfg(unix)]
 #[test]
 fn idle_cpu_rss_sampling() {
+    let _perf = perf_guard();
     let dir = tempfile::tempdir().unwrap();
     let ws = Workspace::open(&dir.path().join("idle.sqlite"), &migrations_dir()).unwrap();
     // Warm one search so the measurement is steady-state idle.
-    let _ = ws.library_search(&LibraryQuery::default(), None, 20).unwrap();
+    let _ = ws
+        .library_search(&LibraryQuery::default(), None, 20)
+        .unwrap();
 
     fn usage() -> (f64, u64) {
         let mut u: libc::rusage = unsafe { std::mem::zeroed() };
@@ -93,12 +109,19 @@ fn idle_cpu_rss_sampling() {
     println!(
         "PERF idle elapsed_s={elapsed:.3} cpu_seconds={cpu_seconds:.4} idle_cpu_percent={cpu_percent:.3} rss_mb={rss_mb:.2} budget_rss_mb=200"
     );
-    assert!(rss_mb <= 200.0, "idle RSS {rss_mb:.2}MB exceeds 200MB budget");
-    assert!(cpu_percent < 5.0, "idle CPU {cpu_percent:.3}% is not near zero");
+    assert!(
+        rss_mb <= 200.0,
+        "idle RSS {rss_mb:.2}MB exceeds 200MB budget"
+    );
+    assert!(
+        cpu_percent < 5.0,
+        "idle CPU {cpu_percent:.3}% is not near zero"
+    );
 }
 
 #[test]
 fn large_corpus_fts() {
+    let _perf = perf_guard();
     let dir = tempfile::tempdir().unwrap();
     let ws = Workspace::open(&dir.path().join("corpus.sqlite"), &migrations_dir()).unwrap();
     let now = Utc::now();
@@ -127,14 +150,22 @@ fn large_corpus_fts() {
             let cursor = page.next_cursor.clone().expect("next cursor");
             let page2 = ws.library_search(&query, Some(&cursor), 50).unwrap();
             assert_eq!(page2.items.len(), 50);
-            let first_page_ids: Vec<String> = page.items.iter().map(|r| r.entity_id.clone()).collect();
-            let second_page_ids: Vec<String> = page2.items.iter().map(|r| r.entity_id.clone()).collect();
-            assert!(first_page_ids.iter().all(|id| !second_page_ids.contains(id)));
+            let first_page_ids: Vec<String> =
+                page.items.iter().map(|r| r.entity_id.clone()).collect();
+            let second_page_ids: Vec<String> =
+                page2.items.iter().map(|r| r.entity_id.clone()).collect();
+            assert!(first_page_ids
+                .iter()
+                .all(|id| !second_page_ids.contains(id)));
             let bad = ws
-                .library_search(&LibraryQuery {
-                    text: Some("different".into()),
-                    ..LibraryQuery::default()
-                }, Some(&cursor), 50)
+                .library_search(
+                    &LibraryQuery {
+                        text: Some("different".into()),
+                        ..LibraryQuery::default()
+                    },
+                    Some(&cursor),
+                    50,
+                )
                 .unwrap_err();
             assert!(bad.to_string().contains("CURSOR_BINDING_MISMATCH"));
         }
@@ -143,11 +174,15 @@ fn large_corpus_fts() {
     println!(
         "PERF large_corpus_fts docs={total} seed_ms={seed_ms:.1} queries=50 page_size=50 p95_ms={p95_ms:.3} budget_p95_ms=200"
     );
-    assert!(p95_ms <= 200.0, "FTS p95 {p95_ms:.3}ms exceeds 200ms budget");
+    assert!(
+        p95_ms <= 200.0,
+        "FTS p95 {p95_ms:.3}ms exceeds 200ms budget"
+    );
 }
 
 #[test]
 fn gallery_scroll_profile() {
+    let _perf = perf_guard();
     let total = 50_000usize;
     let row_height: f64 = 120.0;
     let viewport_height: f64 = 800.0;
@@ -181,18 +216,28 @@ fn gallery_scroll_profile() {
         cache.evictions()
     );
     assert!(max_window_fetched <= max_fetched);
-    assert!(materialized <= 300 * max_fetched, "gallery materialized rows outside viewport");
+    assert!(
+        materialized <= 300 * max_fetched,
+        "gallery materialized rows outside viewport"
+    );
     assert!(cache.len() <= 64 && cache.bytes() <= 256 * 1024);
     assert!(cache.evictions() > 0, "stress expected cache evictions");
-    assert!(p95_ms < 16.0, "scroll frame p95 {p95_ms:.4}ms exceeds 16ms budget");
+    assert!(
+        p95_ms < 16.0,
+        "scroll frame p95 {p95_ms:.4}ms exceeds 16ms budget"
+    );
 }
 
 #[test]
 fn asset_cache_stress() {
+    let _perf = perf_guard();
     // Bounded cache under insertion/update/remove/purge pressure.
     let mut cache = BoundedAssetCache::new(128, 64 * 1024);
     for i in 0..20_000usize {
-        cache.insert(format!("asset-{i}"), vec![(i % 251) as u8; 512 + (i % 1024)]);
+        cache.insert(
+            format!("asset-{i}"),
+            vec![(i % 251) as u8; 512 + (i % 1024)],
+        );
         if i % 7 == 0 {
             cache.insert(format!("asset-{}", i / 2), vec![0u8; 256]);
         }

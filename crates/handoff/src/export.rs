@@ -163,7 +163,9 @@ impl<'a> HandoffExporter<'a> {
             )));
         };
         if project != req.project_id {
-            return Err(HandoffError::ProjectMismatch(baseline.ir_document_id.clone()));
+            return Err(HandoffError::ProjectMismatch(
+                baseline.ir_document_id.clone(),
+            ));
         }
         // IrStore::get re-derives the content hash, so a tampered document cannot be exported.
         let version: i64 = conn.query_row(
@@ -176,9 +178,7 @@ impl<'a> HandoffExporter<'a> {
         IrStore::new(conn)
             .get(&req.project_id, version)
             .map_err(|e| HandoffError::Storage(e.to_string()))?
-            .ok_or_else(|| {
-                HandoffError::NotFound(format!("IR {} v{version}", req.project_id))
-            })
+            .ok_or_else(|| HandoffError::NotFound(format!("IR {} v{version}", req.project_id)))
     }
 
     /// Re-checks one asset against its source policy for `export` at `now`. Returns the
@@ -196,11 +196,7 @@ impl<'a> HandoffExporter<'a> {
         if rights.policy_invalidated_at.is_some() {
             return Err(format!("{asset_id}: POLICY_INVALIDATED"));
         }
-        if rights
-            .retention_until
-            .map(|t| t <= now)
-            .unwrap_or(false)
-        {
+        if rights.retention_until.map(|t| t <= now).unwrap_or(false) {
             return Err(format!("{asset_id}: RETENTION_EXPIRED"));
         }
         let policy_id = rights
@@ -261,8 +257,8 @@ impl<'a> HandoffExporter<'a> {
         let mut checks: Vec<Value> = Vec::new();
 
         // Design IR and its derived handoff views, each a content-addressed artifact.
-        let ir_json = serde_json::to_vec_pretty(doc)
-            .map_err(|e| HandoffError::Bundle(e.to_string()))?;
+        let ir_json =
+            serde_json::to_vec_pretty(doc).map_err(|e| HandoffError::Bundle(e.to_string()))?;
         push_artifact(
             &mut artifacts,
             &mut files,
@@ -273,8 +269,8 @@ impl<'a> HandoffExporter<'a> {
             ir_json,
             None,
         )?;
-        let specs_json = serde_json::to_vec_pretty(&specs)
-            .map_err(|e| HandoffError::Bundle(e.to_string()))?;
+        let specs_json =
+            serde_json::to_vec_pretty(&specs).map_err(|e| HandoffError::Bundle(e.to_string()))?;
         push_artifact(
             &mut artifacts,
             &mut files,

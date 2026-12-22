@@ -61,5 +61,11 @@ impl<S: RightsPort> Workbench<S> {
     }
 }
 
+pub mod competitor;
+pub mod extraction_provider;
+#[cfg(feature = "mcp")]
+pub mod mcp_executor;
 pub mod phase2;
+#[cfg(feature = "mcp")]
+pub mod penpot_settings;
 pub mod phase7;

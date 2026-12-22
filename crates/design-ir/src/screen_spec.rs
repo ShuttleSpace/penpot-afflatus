@@ -1,8 +1,8 @@
 //! Screen Spec: the per-page handoff view derived from a Design IR document. Multi-page, viewport
 //! and state aware, with resolvable interactions, accessibility fields and platform adaptation.
 use crate::{
-    valid_id, Action, DesignIrDocument, EvidenceStatus, IrIssue, IrValidator, Node,
-    NodeKind, Severity,
+    valid_id, Action, DesignIrDocument, EvidenceStatus, IrIssue, IrValidator, Node, NodeKind,
+    Severity,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
@@ -99,8 +99,14 @@ impl ScreenSpecSet {
 /// Platform capabilities the handoff declares. A page may state a capability it needs; one that is
 /// not declared for its platform becomes a blocker rather than a silent fallback.
 pub const DEFAULT_PLATFORMS: [(&str, &[&str]); 2] = [
-    ("ios", &["safe_area", "dynamic_type", "haptics", "share_sheet"]),
-    ("android", &["edge_to_edge", "dynamic_color", "haptics", "share_sheet"]),
+    (
+        "ios",
+        &["safe_area", "dynamic_type", "haptics", "share_sheet"],
+    ),
+    (
+        "android",
+        &["edge_to_edge", "dynamic_color", "haptics", "share_sheet"],
+    ),
 ];
 
 fn declared_capabilities(platform: &str) -> Vec<&'static str> {
@@ -120,7 +126,10 @@ pub fn build_screen_specs(doc: &DesignIrDocument) -> ScreenSpecSet {
         version: doc.version,
         platform_targets: doc.platform_targets.clone(),
         screens: Vec::new(),
-        issues: IrValidator::validate(doc).iter().map(SpecIssue::from).collect(),
+        issues: IrValidator::validate(doc)
+            .iter()
+            .map(SpecIssue::from)
+            .collect(),
     };
     let page_ids: HashSet<&str> = doc.pages.iter().map(|p| p.page_id.as_str()).collect();
     let token_fonts: HashSet<&str> = doc
@@ -164,7 +173,10 @@ pub fn build_screen_specs(doc: &DesignIrDocument) -> ScreenSpecSet {
                     target_page_id: interaction.target_page_id.clone(),
                     target_node_id: interaction.target_node_id.clone(),
                     target_state: interaction.target_state.clone(),
-                    platforms: interaction.platforms.clone().unwrap_or_else(|| vec![page.platform.clone()]),
+                    platforms: interaction
+                        .platforms
+                        .clone()
+                        .unwrap_or_else(|| vec![page.platform.clone()]),
                     evidence_status: node
                         .motion
                         .as_ref()

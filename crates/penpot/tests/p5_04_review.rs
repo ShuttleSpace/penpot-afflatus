@@ -70,6 +70,7 @@ fn shape(node_ref: &str, node_id: &str, name: &str, x: f64) -> SnapshotShape {
         parent_ref: None,
         node_id: Some(node_id.into()),
         text: None,
+        ..Default::default()
     }
 }
 
@@ -109,7 +110,10 @@ fn review_workflow_e2e() {
         now() + Duration::seconds(2),
     )
     .unwrap();
-    assert_eq!(interpreted.agent_interpretation.as_deref(), Some("Move the button down by 24px"));
+    assert_eq!(
+        interpreted.agent_interpretation.as_deref(),
+        Some("Move the button down by 24px")
+    );
     assert_eq!(interpreted.status, "in_review");
     assert!(matches!(
         set_interpretation(&conn, "issue-1", " ", now()).unwrap_err(),
@@ -198,7 +202,9 @@ fn review_workflow_e2e() {
     assert_eq!(closed2.status, "closed");
 
     let events: Vec<String> = conn
-        .prepare("SELECT event_type FROM review_events WHERE review_issue_id='issue-1' ORDER BY rowid")
+        .prepare(
+            "SELECT event_type FROM review_events WHERE review_issue_id='issue-1' ORDER BY rowid",
+        )
         .unwrap()
         .query_map([], |r| r.get(0))
         .unwrap()
@@ -271,11 +277,11 @@ fn manual_edit_conflict_tests() {
 }
 
 fn example_ir() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     serde_json::from_str(&raw).unwrap()
 }
 
@@ -313,20 +319,26 @@ fn localized_update_test() {
 
     let update = localize(&cs, &["title-dashboard".into()], &ir);
     assert_eq!(update.change_set.operations.len(), 1);
-    assert_eq!(update.change_set.operations[0].target_ref, "title-dashboard");
+    assert_eq!(
+        update.change_set.operations[0].target_ref,
+        "title-dashboard"
+    );
     assert_eq!(update.excluded.len(), 2);
     assert!(update.excluded.contains(&"root-dashboard".to_string()));
     assert!(update.excluded.contains(&"subtitle-dashboard".to_string()));
     assert_eq!(update.side_effects.len(), 1);
     assert_eq!(update.side_effects[0].node_id, "subtitle-dashboard");
-    assert!(update.side_effects[0].reason.contains("sibling of title-dashboard"));
+    assert!(update.side_effects[0]
+        .reason
+        .contains("sibling of title-dashboard"));
 
     // The localized change set is a fresh draft: no approval, recomputed content hash.
     assert!(update.change_set.approval.is_none());
     assert_eq!(update.change_set.status, ChangeSetStatus::Draft);
     assert_ne!(update.change_set.content_hash, cs.content_hash);
     assert!(update.change_set.content_hash == update.change_set.compute_content_hash());
-    let stored: ChangeSet = serde_json::from_str(&serde_json::to_string(&update.change_set).unwrap()).unwrap();
+    let stored: ChangeSet =
+        serde_json::from_str(&serde_json::to_string(&update.change_set).unwrap()).unwrap();
     assert_eq!(stored.operations.len(), 1);
 
     // Selecting a node with no siblings yields no side effects; selecting all keeps all.

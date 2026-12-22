@@ -3,6 +3,7 @@
 //! `revn` is not usable as a version signal (Phase 0 probe: it stayed 0 across writes), so the
 //! snapshot hash is derived from the read-back shapes themselves, canonically ordered.
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -21,6 +22,54 @@ pub struct SnapshotShape {
     pub node_id: Option<String>,
     #[serde(default)]
     pub text: Option<String>,
+    #[serde(default)]
+    pub fills: Value,
+    #[serde(default)]
+    pub strokes: Value,
+    #[serde(default = "one")]
+    pub opacity: f64,
+    #[serde(default)]
+    pub effects: Value,
+    #[serde(default)]
+    pub rotation: f64,
+    #[serde(default)]
+    pub font_family: Option<String>,
+    #[serde(default)]
+    pub font_size: Option<f64>,
+    #[serde(default)]
+    pub font_weight: Option<String>,
+    #[serde(default)]
+    pub radius: Value,
+}
+
+fn one() -> f64 {
+    1.0
+}
+
+impl Default for SnapshotShape {
+    fn default() -> Self {
+        Self {
+            node_ref: String::new(),
+            name: String::new(),
+            shape_type: String::new(),
+            x: 0.0,
+            y: 0.0,
+            width: 0.0,
+            height: 0.0,
+            parent_ref: None,
+            node_id: None,
+            text: None,
+            fills: Value::Array(Vec::new()),
+            strokes: Value::Array(Vec::new()),
+            opacity: 1.0,
+            effects: Value::Array(Vec::new()),
+            rotation: 0.0,
+            font_family: None,
+            font_size: None,
+            font_weight: None,
+            radius: Value::Null,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -47,6 +96,11 @@ impl Snapshot {
             s.y = round3(s.y);
             s.width = round3(s.width);
             s.height = round3(s.height);
+            s.opacity = round3(s.opacity);
+            s.rotation = round3(s.rotation);
+            if let Some(size) = s.font_size.as_mut() {
+                *size = round3(*size);
+            }
         }
         let hash = Self::hash_of(&shapes);
         Self {
@@ -115,6 +169,27 @@ pub fn diff(before: &Snapshot, after: &Snapshot) -> Vec<ShapeChange> {
                     ("width", b.width.to_string(), a.width.to_string()),
                     ("height", b.height.to_string(), a.height.to_string()),
                     ("text", json_or_empty(&b.text), json_or_empty(&a.text)),
+                    ("fills", b.fills.to_string(), a.fills.to_string()),
+                    ("strokes", b.strokes.to_string(), a.strokes.to_string()),
+                    ("opacity", b.opacity.to_string(), a.opacity.to_string()),
+                    ("effects", b.effects.to_string(), a.effects.to_string()),
+                    ("rotation", b.rotation.to_string(), a.rotation.to_string()),
+                    (
+                        "font_family",
+                        b.font_family.clone().unwrap_or_default(),
+                        a.font_family.clone().unwrap_or_default(),
+                    ),
+                    (
+                        "font_size",
+                        b.font_size.map(|v| v.to_string()).unwrap_or_default(),
+                        a.font_size.map(|v| v.to_string()).unwrap_or_default(),
+                    ),
+                    (
+                        "font_weight",
+                        b.font_weight.clone().unwrap_or_default(),
+                        a.font_weight.clone().unwrap_or_default(),
+                    ),
+                    ("radius", b.radius.to_string(), a.radius.to_string()),
                 ] {
                     if x != y {
                         out.push(ShapeChange {

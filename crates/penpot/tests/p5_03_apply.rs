@@ -11,7 +11,8 @@ use serde_json::json;
 use std::path::PathBuf;
 
 fn migrations() -> Vec<PathBuf> {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/design-intelligence-workbench");
+    let root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/design-intelligence-workbench");
     let mut files: Vec<PathBuf> = std::fs::read_dir(root.join("database/migrations"))
         .unwrap()
         .map(|e| e.unwrap().path())
@@ -59,7 +60,13 @@ fn sess() -> di_penpot::session::SessionRef {
     )
 }
 
-fn op(id: &str, op_type: &str, target: &str, payload: serde_json::Value, expected: serde_json::Value) -> changeset::Operation {
+fn op(
+    id: &str,
+    op_type: &str,
+    target: &str,
+    payload: serde_json::Value,
+    expected: serde_json::Value,
+) -> changeset::Operation {
     changeset::Operation {
         operation_id: id.into(),
         op_type: op_type.into(),
@@ -116,7 +123,142 @@ fn shape(node_ref: &str, node_id: &str, name: &str, x: f64) -> SnapshotShape {
         parent_ref: None,
         node_id: Some(node_id.into()),
         text: None,
+        ..Default::default()
     }
+}
+
+#[test]
+fn matches_expected_fails_closed() {
+    let snapshot = Snapshot::from_shapes("file-1", "Page 1", vec![shape("n1", "f1", "Frame", 0.0)]);
+    let make = |expected: Option<serde_json::Value>| {
+        let mut operation = op("op", "create_frame", "f1", json!({}), json!({}));
+        operation.expected_result = expected;
+        operation
+    };
+    assert!(!apply::matches_expected(&make(None), &snapshot));
+    assert!(!apply::matches_expected(&make(Some(json!({}))), &snapshot));
+    assert!(!apply::matches_expected(
+        &make(Some(json!({"unknown": true}))),
+        &snapshot
+    ));
+    assert!(!apply::matches_expected(
+        &make(Some(json!({"name": "Wrong", "plugin_node_id": "f1"}))),
+        &snapshot
+    ));
+    assert!(!apply::matches_expected(
+        &make(Some(json!({"name": "Frame", "plugin_node_id": "other"}))),
+        &snapshot
+    ));
+    assert!(!apply::matches_expected(
+        &make(Some(json!({"absent": true}))),
+        &snapshot
+    ));
+    assert!(apply::matches_expected(
+        &make(Some(json!({"name": "Frame", "plugin_node_id": "f1"}))),
+        &snapshot
+    ));
+
+    let mut update = make(Some(json!({"node_ref": "n1"})));
+    update.op_type = "update_node".into();
+    assert!(apply::matches_expected(&update, &snapshot));
+    update.expected_result = Some(json!({"node_ref": "wrong"}));
+    assert!(!apply::matches_expected(&update, &snapshot));
+
+    let empty = Snapshot::from_shapes("file-1", "Page 1", vec![]);
+    assert!(apply::matches_expected(
+        &make(Some(json!({"absent": true}))),
+        &empty
+    ));
+    assert!(!apply::matches_expected(
+        &make(Some(json!({"absent": true, "name": "Frame"}))),
+        &empty
+    ));
+}
+
+#[test]
+fn unknown_outcome_stops_before_next_operation_and_bad_readback_needs_reconciliation() {
+    let conn = db();
+    let base = Snapshot::from_shapes("file-1", "Page 1", vec![]);
+    let frame_op = op(
+        "create_frame.f1",
+        "create_frame",
+        "f1",
+        json!({"name": "Frame", "x": 0, "y": 0, "width": 10, "height": 10}),
+        json!({"name": "Frame", "plugin_node_id": "f1"}),
+    );
+    let rect_op = op(
+        "create_shape.r1",
+        "create_shape",
+        "r1",
+        json!({"name": "Rect", "shape_type": "rect", "x": 0, "y": 0, "width": 10, "height": 10}),
+        json!({"name": "Rect", "plugin_node_id": "r1"}),
+    );
+    let cs = change_set(&base, vec![frame_op.clone(), rect_op.clone()]);
+    apply::save(&conn, &cs).unwrap();
+    apply::approve(&conn, "cs-1", "human", now()).unwrap();
+    let gw = Gateway::connect(
+        RecordedBridge::new(
+            "2.18.7",
+            vec![
+                snapshot_reply("Page 1", &[]),
+                Err("remote timeout after request was sent".into()),
+                snapshot_reply("Page 1", &[]),
+                snapshot_reply("Page 1", &[]),
+            ],
+        ),
+        sess(),
+    )
+    .unwrap();
+    let report = apply::apply(&conn, &gw, "cs-1", None).unwrap();
+    assert_eq!(
+        report.change_set.status,
+        ChangeSetStatus::NeedsReconciliation
+    );
+    assert_eq!(report.outcomes.len(), 1);
+    assert_eq!(report.outcomes[0].status, "unknown");
+    let reconciliation: serde_json::Value = conn
+        .query_row(
+            "SELECT reconciliation_json FROM change_sets WHERE id='cs-1'",
+            [],
+            |r| r.get::<_, String>(0),
+        )
+        .map(|s| serde_json::from_str(&s).unwrap())
+        .unwrap();
+    assert_eq!(
+        reconciliation["unknown_operations"],
+        json!(["create_frame.f1"])
+    );
+
+    // A failing read-back still settles the change set into reconciliation instead of leaving
+    // it stuck in `applying`.
+    let conn2 = db();
+    let cs2 = change_set(&base, vec![frame_op]);
+    apply::save(&conn2, &cs2).unwrap();
+    apply::approve(&conn2, "cs-1", "human", now()).unwrap();
+    let gw2 = Gateway::connect(
+        RecordedBridge::new(
+            "2.18.7",
+            vec![
+                snapshot_reply("Page 1", &[]),
+                Err("remote timeout".into()),
+                Err("readback failed".into()),
+                Err("after failed".into()),
+            ],
+        ),
+        sess(),
+    )
+    .unwrap();
+    let report2 = apply::apply(&conn2, &gw2, "cs-1", None).unwrap();
+    assert_eq!(
+        report2.change_set.status,
+        ChangeSetStatus::NeedsReconciliation
+    );
+    assert_eq!(report2.outcomes.len(), 1);
+    assert_eq!(report2.outcomes[0].status, "unknown");
+    assert_eq!(
+        apply::load(&conn2, "cs-1").unwrap().status,
+        ChangeSetStatus::NeedsReconciliation
+    );
 }
 
 #[test]
@@ -190,7 +332,9 @@ fn approval_hash_binding_tests() {
         sess(),
     )
     .unwrap();
-    let err = apply::apply(&conn, &gw_changed, "cs-1", None).err().unwrap();
+    let err = apply::apply(&conn, &gw_changed, "cs-1", None)
+        .err()
+        .unwrap();
     assert!(matches!(err, ApplyError::BaseChanged(_)));
 }
 
@@ -229,7 +373,10 @@ fn crash_boundary_tests() {
 
     // Reconcile reads back, matches the expected result and settles the operation as succeeded.
     let gw = Gateway::connect(
-        RecordedBridge::new("2.18.7", vec![snapshot_reply("Page 1", &[expected_shape.clone()])]),
+        RecordedBridge::new(
+            "2.18.7",
+            vec![snapshot_reply("Page 1", &[expected_shape.clone()])],
+        ),
         sess(),
     )
     .unwrap();
@@ -246,7 +393,9 @@ fn crash_boundary_tests() {
         .unwrap();
     assert_eq!(status, "succeeded");
     let cs_status: String = conn
-        .query_row("SELECT status FROM change_sets WHERE id='cs-1'", [], |r| r.get(0))
+        .query_row("SELECT status FROM change_sets WHERE id='cs-1'", [], |r| {
+            r.get(0)
+        })
         .unwrap();
     assert_eq!(cs_status, "applied");
 
@@ -332,14 +481,17 @@ fn partial_apply_recovery() {
     let rect = shape("n2", "r1", "Rect", 0.0);
     let answers = vec![
         snapshot_reply("Page 1", &[]),                       // before
-        RecordedBridge::reply(json!({"node_ref": "n1"})),   // op1 succeeds
+        RecordedBridge::reply(json!({"node_ref": "n1"})),    // op1 succeeds
         Err("remote timeout after request was sent".into()), // op2 outcome unknown
-        snapshot_reply("Page 1", &[frame.clone()]),         // readback: op1 yes, op2 no
-        snapshot_reply("Page 1", &[frame.clone()]),         // after
+        snapshot_reply("Page 1", &[frame.clone()]),          // readback: op1 yes, op2 no
+        snapshot_reply("Page 1", &[frame.clone()]),          // after
     ];
     let gw = Gateway::connect(RecordedBridge::new("2.18.7", answers), sess()).unwrap();
     let report: ApplyReport = apply::apply(&conn, &gw, "cs-1", None).unwrap();
-    assert_eq!(report.change_set.status, ChangeSetStatus::NeedsReconciliation);
+    assert_eq!(
+        report.change_set.status,
+        ChangeSetStatus::NeedsReconciliation
+    );
     assert!(!report.remote_call_in_transaction);
     assert_eq!(report.outcomes.len(), 2);
     assert_eq!(report.outcomes[0].status, "succeeded");
@@ -405,7 +557,9 @@ fn partial_apply_recovery() {
         sess(),
     )
     .unwrap();
-    let err = apply::verify(&conn3, &gw_missing, "cs-1", None).err().unwrap();
+    let err = apply::verify(&conn3, &gw_missing, "cs-1", None)
+        .err()
+        .unwrap();
     assert!(matches!(err, ApplyError::NeedsReconciliation(_)));
     assert_eq!(
         apply::load(&conn3, "cs-1").unwrap().status,
@@ -414,11 +568,11 @@ fn partial_apply_recovery() {
 }
 
 fn example_ir() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     serde_json::from_str(&raw).unwrap()
 }
 
@@ -509,7 +663,11 @@ fn real_read_back_visual_structural_tests() {
         .operations
         .iter()
         .all(|o| o.op_type.starts_with("create_")));
-    assert!(compiled.unsupported.is_empty(), "{:?}", compiled.unsupported);
+    assert!(
+        compiled.unsupported.is_empty(),
+        "{:?}",
+        compiled.unsupported
+    );
 
     if let Ok(conn) = Connection::open(format!("/tmp/diw-penpot/p5-live-{pid}.sqlite")) {
         for path in migrations() {

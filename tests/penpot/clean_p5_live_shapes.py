@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Removes the shapes the Phase 5 live tests leave behind on page `DIW P5`.
 
-The live apply test creates `live-frame-<pid>` / `live-rect-<pid>` nodes every run
+The live apply tests create `live-frame-<pid>` / `live-rect-<pid>` and `mcp-live-frame-<pid>` / `mcp-live-rect-<pid>` nodes every run
 (they are matched by process id, so leftovers never break the assertions). This
 script deletes them so the page stays at its three seeded fixtures. Idempotent.
 """
@@ -22,7 +22,7 @@ return (async () => {
   const removed = [];
   for (const s of page.findShapes({})) {
     const nid = s.getPluginData ? s.getPluginData("diw_node_id") : null;
-    if (nid && (nid.startsWith("live-frame-") || nid.startsWith("live-rect-"))) {
+    if (nid && (nid.startsWith("live-frame-") || nid.startsWith("live-rect-") || nid.startsWith("mcp-live-frame-") || nid.startsWith("mcp-live-rect-"))) {
       removed.push(nid);
       s.remove();
     }

@@ -1,8 +1,10 @@
 //! Local deterministic embedding provider and an explicit no-key fallback.
 use di_domain::AnalysisCapability;
 use di_vision::{
-    CancelToken, Provider, ProviderError, ProviderOutput, ProviderRequest, RetryPolicy,
+    execute_with_retry, CancelToken, Provider, ProviderError, ProviderOutput, ProviderRequest,
+    RetryPolicy,
 };
+use std::sync::Arc;
 
 pub const EMBEDDING_DIM: usize = 16;
 
@@ -47,18 +49,15 @@ impl Provider for NoEmbeddingProvider {
     }
 }
 
-/// Convenience helper that wraps `NoEmbeddingProvider` with the shared retry runner. The missing
-/// provider is permanent, so it returns immediately without retrying or sleeping.
+/// Convenience helper that runs the provider with the shared retry/cancel/timeout policy.
 pub fn embed_or_skip(
-    provider: &dyn Provider,
-    request: &ProviderRequest,
+    provider: Arc<dyn Provider>,
+    request: ProviderRequest,
     policy: &RetryPolicy,
 ) -> Result<ProviderOutput, ProviderError> {
-    let cancel = CancelToken::new();
-    let name = provider.name().to_string();
-    let output = provider.analyze(request, &cancel)?;
-    let _ = (name, policy);
-    Ok(output)
+    execute_with_retry(policy, &CancelToken::new(), move |_, cancel| {
+        provider.analyze(&request, cancel)
+    })
 }
 
 pub struct HashEmbeddingProvider;
@@ -101,5 +100,112 @@ impl Provider for HashEmbeddingProvider {
             confidence: 1.0,
             regions: Vec::new(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use di_domain::AnalysisCapability;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::{Duration, Instant};
+
+    fn request() -> ProviderRequest {
+        ProviderRequest {
+            task_id: "task-1".into(),
+            capability: AnalysisCapability::Embedding,
+            input_ref: "input-1".into(),
+            source_ref: "source-1".into(),
+            asset_id: None,
+            project_id: "project-1".into(),
+            metadata: serde_json::json!({"text": "quiet grid"}),
+        }
+    }
+
+    struct FlakyProvider {
+        calls: Arc<AtomicUsize>,
+    }
+
+    impl Provider for FlakyProvider {
+        fn name(&self) -> &str {
+            "flaky"
+        }
+        fn capability(&self) -> AnalysisCapability {
+            AnalysisCapability::Embedding
+        }
+        fn analyze(
+            &self,
+            _request: &ProviderRequest,
+            _cancel: &CancelToken,
+        ) -> Result<ProviderOutput, ProviderError> {
+            if self.calls.fetch_add(1, Ordering::SeqCst) == 0 {
+                return Err(ProviderError::Transient("try again".into()));
+            }
+            Ok(ProviderOutput {
+                model: "test-provider".into(),
+                payload: serde_json::json!({"vector": [1.0, 0.0]}),
+                confidence: 0.9,
+                regions: Vec::new(),
+            })
+        }
+    }
+
+    struct SlowProvider;
+
+    impl Provider for SlowProvider {
+        fn name(&self) -> &str {
+            "slow"
+        }
+        fn capability(&self) -> AnalysisCapability {
+            AnalysisCapability::Embedding
+        }
+        fn analyze(
+            &self,
+            _request: &ProviderRequest,
+            _cancel: &CancelToken,
+        ) -> Result<ProviderOutput, ProviderError> {
+            std::thread::sleep(Duration::from_millis(300));
+            Ok(ProviderOutput {
+                model: "slow-provider".into(),
+                payload: serde_json::json!({}),
+                confidence: 0.5,
+                regions: Vec::new(),
+            })
+        }
+    }
+
+    #[test]
+    fn embed_or_skip_retries_transient_errors() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let provider: Arc<dyn Provider> = Arc::new(FlakyProvider {
+            calls: Arc::clone(&calls),
+        });
+        let output = embed_or_skip(provider, request(), &RetryPolicy::new(200, 2, 0)).unwrap();
+        assert_eq!(output.model, "test-provider");
+        assert_eq!(calls.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn embed_or_skip_enforces_timeout() {
+        let started = Instant::now();
+        let result = embed_or_skip(
+            Arc::new(SlowProvider),
+            request(),
+            &RetryPolicy::new(20, 1, 0),
+        );
+        assert_eq!(result.unwrap_err(), ProviderError::Timeout);
+        assert!(started.elapsed() < Duration::from_millis(200));
+    }
+
+    #[test]
+    fn missing_provider_does_not_retry() {
+        let started = Instant::now();
+        let result = embed_or_skip(
+            Arc::new(NoEmbeddingProvider),
+            request(),
+            &RetryPolicy::new(500, 3, 100),
+        );
+        assert_eq!(result.unwrap_err(), ProviderError::NotConfigured);
+        assert!(started.elapsed() < Duration::from_millis(100));
     }
 }

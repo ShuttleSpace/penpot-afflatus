@@ -8,8 +8,8 @@ use rusqlite::Connection;
 use std::path::PathBuf;
 
 fn migration_files() -> Vec<PathBuf> {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../docs/design-intelligence-workbench");
+    let root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/design-intelligence-workbench");
     let mut files: Vec<PathBuf> = ["reference/v4/database/migrations", "database/migrations"]
         .iter()
         .flat_map(|dir| std::fs::read_dir(root.join(dir)).unwrap())
@@ -38,11 +38,11 @@ fn conn() -> Connection {
 }
 
 fn example_document() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     serde_json::from_str(&raw).unwrap()
 }
 
@@ -82,7 +82,10 @@ fn document() -> DesignIrDocument {
 }
 
 fn codes(doc: &DesignIrDocument) -> Vec<&'static str> {
-    IrValidator::validate(doc).into_iter().map(|i| i.code).collect()
+    IrValidator::validate(doc)
+        .into_iter()
+        .map(|i| i.code)
+        .collect()
 }
 
 #[test]
@@ -123,10 +126,7 @@ fn negative_fixtures_are_rejected() {
 fn duplicate_node_and_page_ids_are_rejected() {
     let mut duplicate = document();
     let root_id = duplicate.pages[0].root.node_id.clone();
-    duplicate.pages[0]
-        .root
-        .children
-        .push(text_node(&root_id));
+    duplicate.pages[0].root.children.push(text_node(&root_id));
     assert!(codes(&duplicate).contains(&"duplicate_id"));
 
     let mut page = document();
@@ -245,7 +245,10 @@ fn persistence_versions_and_rejects_stale_or_identical_documents() {
     let doc = document();
     let record = store.insert(&doc).unwrap();
     assert_eq!(record.version, 1);
-    assert_eq!(store.latest("project-demo-001").unwrap().unwrap().version, 1);
+    assert_eq!(
+        store.latest("project-demo-001").unwrap().unwrap().version,
+        1
+    );
 
     let mut stale = doc.clone();
     stale.document_id = "doc-2".into();
@@ -261,10 +264,18 @@ fn persistence_versions_and_rejects_stale_or_identical_documents() {
     next.title = "Second".into();
     assert_eq!(store.insert(&next).unwrap().version, 2);
     assert_eq!(
-        store.get("project-demo-001", 1).unwrap().unwrap().document.title,
+        store
+            .get("project-demo-001", 1)
+            .unwrap()
+            .unwrap()
+            .document
+            .title,
         doc.title
     );
-    assert_eq!(store.latest("project-demo-001").unwrap().unwrap().version, 2);
+    assert_eq!(
+        store.latest("project-demo-001").unwrap().unwrap().version,
+        2
+    );
 }
 
 #[test]

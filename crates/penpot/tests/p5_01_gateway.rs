@@ -1,5 +1,5 @@
 //! P5-01: capability matrix, version gating, session/secret handling and live Penpot contract.
-use di_penpot::bridge::{RecordedBridge, ScriptBridge};
+use di_penpot::bridge::{BridgeError, PenpotBridge, RecordedBridge, ScriptBridge};
 use di_penpot::capability::{CapabilityMatrix, CapabilityStatus, CAPABILITY_UNAVAILABLE};
 use di_penpot::inspect::{has_mutation, session_ref, Gateway};
 use di_penpot::session::{assert_redacted, redact, CredentialStore, MemoryStore, SessionRef};
@@ -13,6 +13,21 @@ fn ref_() -> SessionRef {
         "project-1",
         "diw.penpot.session.sess-1",
     )
+}
+
+#[test]
+fn bridge_timeout_kills_helper_and_returns_transport_error() {
+    #[cfg(unix)]
+    {
+        let mut bridge =
+            ScriptBridge::new(vec!["sh".into(), "-c".into(), "sleep 5".into()], "file-1");
+        bridge.timeout_ms = 80;
+        let started = std::time::Instant::now();
+        let error = bridge.version().unwrap_err();
+        assert!(matches!(error, BridgeError::Transport(_)));
+        assert!(error.to_string().contains("timed out"));
+        assert!(started.elapsed() < std::time::Duration::from_secs(2));
+    }
 }
 
 #[test]
@@ -44,10 +59,19 @@ fn capability_version_fixture() {
             .code,
         CAPABILITY_UNAVAILABLE
     );
-    assert_eq!(
-        matrix.authorize_operation("set_design_token").unwrap().name,
-        "variables"
-    );
+    for operation in [
+        "create_image",
+        "create_component",
+        "create_component_instance",
+        "set_design_token",
+        "set_prototype_interaction",
+    ] {
+        assert_eq!(
+            matrix.authorize_operation(operation).unwrap_err().code,
+            CAPABILITY_UNAVAILABLE,
+            "{operation} has no verified compiler and must not be authorized"
+        );
+    }
 
     // A supported version connects; an unsupported version is refused before any call.
     let ok = Gateway::connect(RecordedBridge::new("2.18.7", vec![]), ref_()).unwrap();
@@ -68,9 +92,7 @@ fn secret_storage_redaction_tests() {
     store.delete("svc", "acct").unwrap();
     assert!(store.get("svc", "acct").is_err());
 
-    let red = redact(
-        "url?userToken=abc123&x=1 auth-token=zzz eyJhbGciOiJIUzI1.eyJzdWIiOiIx.sig",
-    );
+    let red = redact("url?userToken=abc123&x=1 auth-token=zzz eyJhbGciOiJIUzI1.eyJzdWIiOiIx.sig");
     assert!(!red.contains("abc123"));
     assert!(!red.contains("zzz"));
     assert!(!red.contains("eyJhbGciOiJIUzI1"));
@@ -118,7 +140,9 @@ fn real_penpot_contract_tests() {
     assert!(!has_mutation("const out = []; return out;"));
     assert!(has_mutation("const b = penpot.createBoard();"));
     let before = gateway.inspect_page(Some("DIW P5")).expect("inspect page");
-    let again = gateway.inspect_page(Some("DIW P5")).expect("inspect page again");
+    let again = gateway
+        .inspect_page(Some("DIW P5"))
+        .expect("inspect page again");
     assert_eq!(
         before.snapshot_hash, again.snapshot_hash,
         "inspection must not write"
@@ -162,6 +186,7 @@ fn real_penpot_contract_tests() {
         parent_ref: None,
         node_id: Some("frame-1".into()),
         text: None,
+        ..Default::default()
     }];
     let snap = Snapshot::from_shapes(&file, "DIW P5", shapes);
     assert_eq!(snap.shapes.len(), 1);

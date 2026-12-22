@@ -466,7 +466,11 @@ impl IrValidator {
             }
         }
         if doc.version == 0 {
-            issues.push(IrIssue::blocker("version", "version", "version must be positive"));
+            issues.push(IrIssue::blocker(
+                "version",
+                "version",
+                "version must be positive",
+            ));
         }
         if doc.title.trim().is_empty() || doc.title.trim() != doc.title {
             issues.push(IrIssue::blocker("title", "title", "title must be trimmed"));
@@ -488,8 +492,14 @@ impl IrValidator {
         for (field, value) in [
             ("canvas.width", doc.canvas.width),
             ("canvas.height", doc.canvas.height),
-            ("canvas.reference_viewport.width", doc.canvas.reference_viewport.width),
-            ("canvas.reference_viewport.height", doc.canvas.reference_viewport.height),
+            (
+                "canvas.reference_viewport.width",
+                doc.canvas.reference_viewport.width,
+            ),
+            (
+                "canvas.reference_viewport.height",
+                doc.canvas.reference_viewport.height,
+            ),
         ] {
             if !finite(value) || value <= 0.0 {
                 issues.push(IrIssue::blocker(
@@ -506,7 +516,11 @@ impl IrValidator {
         for (index, token) in doc.tokens.iter().enumerate() {
             let path = format!("tokens[{index}]");
             if !valid_id(&token.token_id) {
-                issues.push(IrIssue::blocker("invalid_id", format!("{path}.token_id"), "invalid token id"));
+                issues.push(IrIssue::blocker(
+                    "invalid_id",
+                    format!("{path}.token_id"),
+                    "invalid token id",
+                ));
             }
             if token_ids.insert(token.token_id.as_str(), token).is_some() {
                 issues.push(IrIssue::blocker(
@@ -524,7 +538,14 @@ impl IrValidator {
             }
             if !matches!(
                 token.token_type.as_str(),
-                "color" | "typography" | "spacing" | "radius" | "shadow" | "opacity" | "border" | "other"
+                "color"
+                    | "typography"
+                    | "spacing"
+                    | "radius"
+                    | "shadow"
+                    | "opacity"
+                    | "border"
+                    | "other"
             ) {
                 issues.push(IrIssue::blocker(
                     "token_type",
@@ -552,16 +573,16 @@ impl IrValidator {
                         path,
                         format!("alias target {alias} does not exist"),
                     )),
-                    Some(target) if target.token_type != token.token_type => issues.push(
-                        IrIssue::blocker(
+                    Some(target) if target.token_type != token.token_type => {
+                        issues.push(IrIssue::blocker(
                             "alias_type",
                             path,
                             format!(
                                 "alias target {alias} has type {} but the token is {}",
                                 target.token_type, token.token_type
                             ),
-                        ),
-                    ),
+                        ))
+                    }
                     Some(_) => {}
                 }
             }
@@ -674,108 +695,119 @@ impl IrValidator {
                 (format!("{path}.viewport.height"), page.viewport.height),
             ] {
                 if !finite(value) || value <= 0.0 {
-                    issues.push(IrIssue::blocker("geometry", field, "viewport must be finite and positive"));
-                }
-            }
-            walk_node(&page.root, &format!("{path}.root"), &mut |node, node_path| {
-                if !valid_id(&node.node_id) {
-                    issues.push(IrIssue::blocker(
-                        "invalid_id",
-                        format!("{node_path}.node_id"),
-                        "invalid node id",
-                    ));
-                }
-                if let Some(previous) = node_ids.insert(node.node_id.clone(), node_path.to_string()) {
-                    issues.push(IrIssue::blocker(
-                        "duplicate_id",
-                        format!("{node_path}.node_id"),
-                        format!("node id {} already used at {previous}", node.node_id),
-                    ));
-                }
-                let geometry = &node.geometry;
-                for (field, value) in [
-                    ("x", geometry.x),
-                    ("y", geometry.y),
-                    ("width", geometry.width),
-                    ("height", geometry.height),
-                ] {
-                    if !finite(value) {
-                        issues.push(IrIssue::blocker(
-                            "geometry",
-                            format!("{node_path}.geometry.{field}"),
-                            "geometry must be finite",
-                        ));
-                    }
-                }
-                if geometry.width < 0.0 || geometry.height < 0.0 {
                     issues.push(IrIssue::blocker(
                         "geometry",
-                        format!("{node_path}.geometry"),
-                        "width and height must be non-negative",
+                        field,
+                        "viewport must be finite and positive",
                     ));
                 }
-                if let Some(opacity) = node.style.as_ref().and_then(|s| s.opacity) {
-                    if !finite(opacity) || !(0.0..=1.0).contains(&opacity) {
+            }
+            walk_node(
+                &page.root,
+                &format!("{path}.root"),
+                &mut |node, node_path| {
+                    if !valid_id(&node.node_id) {
                         issues.push(IrIssue::blocker(
-                            "style",
-                            format!("{node_path}.style.opacity"),
-                            "opacity must be within 0..=1",
+                            "invalid_id",
+                            format!("{node_path}.node_id"),
+                            "invalid node id",
                         ));
                     }
-                }
-                for (style_path, value) in token_refs(&node.style) {
-                    let reference = value.as_str().unwrap_or_default();
-                    match doc.tokens.iter().find(|t| t.token_id == reference) {
-                        None => issues.push(IrIssue::blocker(
-                            "token_ref",
-                            format!("{node_path}.{style_path}"),
-                            format!("token {reference} does not exist"),
-                        )),
-                        Some(token) => {
-                            let expected = expected_token_type(&style_path);
-                            if token.token_type != expected {
-                                issues.push(IrIssue::blocker(
-                                    "token_type",
-                                    format!("{node_path}.{style_path}"),
-                                    format!(
+                    if let Some(previous) =
+                        node_ids.insert(node.node_id.clone(), node_path.to_string())
+                    {
+                        issues.push(IrIssue::blocker(
+                            "duplicate_id",
+                            format!("{node_path}.node_id"),
+                            format!("node id {} already used at {previous}", node.node_id),
+                        ));
+                    }
+                    let geometry = &node.geometry;
+                    for (field, value) in [
+                        ("x", geometry.x),
+                        ("y", geometry.y),
+                        ("width", geometry.width),
+                        ("height", geometry.height),
+                    ] {
+                        if !finite(value) {
+                            issues.push(IrIssue::blocker(
+                                "geometry",
+                                format!("{node_path}.geometry.{field}"),
+                                "geometry must be finite",
+                            ));
+                        }
+                    }
+                    if geometry.width < 0.0 || geometry.height < 0.0 {
+                        issues.push(IrIssue::blocker(
+                            "geometry",
+                            format!("{node_path}.geometry"),
+                            "width and height must be non-negative",
+                        ));
+                    }
+                    if let Some(opacity) = node.style.as_ref().and_then(|s| s.opacity) {
+                        if !finite(opacity) || !(0.0..=1.0).contains(&opacity) {
+                            issues.push(IrIssue::blocker(
+                                "style",
+                                format!("{node_path}.style.opacity"),
+                                "opacity must be within 0..=1",
+                            ));
+                        }
+                    }
+                    for (style_path, value) in token_refs(&node.style) {
+                        let reference = value.as_str().unwrap_or_default();
+                        match doc.tokens.iter().find(|t| t.token_id == reference) {
+                            None => issues.push(IrIssue::blocker(
+                                "token_ref",
+                                format!("{node_path}.{style_path}"),
+                                format!("token {reference} does not exist"),
+                            )),
+                            Some(token) => {
+                                let expected = expected_token_type(&style_path);
+                                if token.token_type != expected {
+                                    issues.push(IrIssue::blocker(
+                                        "token_type",
+                                        format!("{node_path}.{style_path}"),
+                                        format!(
                                         "token {reference} is {} but {style_path} needs {expected}",
                                         token.token_type
                                     ),
-                                ));
+                                    ));
+                                }
                             }
                         }
                     }
-                }
-                if node.kind == NodeKind::Text && node.text_content.is_none() {
-                    issues.push(IrIssue::warning(
-                        "text_content",
-                        format!("{node_path}.text_content"),
-                        "text node has no text content",
-                    ));
-                }
-                for (state_index, state) in node.states.iter().enumerate() {
-                    if state.state.trim().is_empty() {
-                        issues.push(IrIssue::blocker(
-                            "state",
-                            format!("{node_path}.states[{state_index}]"),
-                            "state name is required",
+                    if node.kind == NodeKind::Text && node.text_content.is_none() {
+                        issues.push(IrIssue::warning(
+                            "text_content",
+                            format!("{node_path}.text_content"),
+                            "text node has no text content",
                         ));
                     }
-                }
-                for interaction in &node.interactions {
-                    interactions.push((node_path.to_string(), interaction.clone()));
-                }
-                if let Some(motion) = &node.motion {
-                    if motion.evidence_status != EvidenceStatus::Observed && motion.confidence.is_none()
-                    {
-                        issues.push(IrIssue::blocker(
-                            "motion_confidence",
-                            format!("{node_path}.motion"),
-                            "inferred or unknown motion must carry a confidence",
-                        ));
+                    for (state_index, state) in node.states.iter().enumerate() {
+                        if state.state.trim().is_empty() {
+                            issues.push(IrIssue::blocker(
+                                "state",
+                                format!("{node_path}.states[{state_index}]"),
+                                "state name is required",
+                            ));
+                        }
                     }
-                }
-            });
+                    for interaction in &node.interactions {
+                        interactions.push((node_path.to_string(), interaction.clone()));
+                    }
+                    if let Some(motion) = &node.motion {
+                        if motion.evidence_status != EvidenceStatus::Observed
+                            && motion.confidence.is_none()
+                        {
+                            issues.push(IrIssue::blocker(
+                                "motion_confidence",
+                                format!("{node_path}.motion"),
+                                "inferred or unknown motion must carry a confidence",
+                            ));
+                        }
+                    }
+                },
+            );
         }
 
         // Interaction references resolve inside the document.
@@ -783,7 +815,11 @@ impl IrValidator {
         for (owner, interaction) in &interactions {
             let path = format!("{owner}.interactions.{}", interaction.interaction_id);
             if !valid_id(&interaction.interaction_id) {
-                issues.push(IrIssue::blocker("invalid_id", format!("{path}.interaction_id"), "invalid interaction id"));
+                issues.push(IrIssue::blocker(
+                    "invalid_id",
+                    format!("{path}.interaction_id"),
+                    "invalid interaction id",
+                ));
             }
             if !interaction_ids.insert(interaction.interaction_id.as_str()) {
                 issues.push(IrIssue::blocker(
@@ -887,7 +923,11 @@ fn token_refs(style: &Option<Style>) -> Vec<(String, Value)> {
         collect("style.fill", fill, &mut found);
     }
     if let Some(stroke) = &style.stroke {
-        collect("style.stroke.paint", stroke.get("paint").unwrap_or(stroke), &mut found);
+        collect(
+            "style.stroke.paint",
+            stroke.get("paint").unwrap_or(stroke),
+            &mut found,
+        );
     }
     if let Some(radius) = &style.radius {
         collect("style.radius", radius, &mut found);
@@ -1063,11 +1103,22 @@ impl<'a> IrStore<'a> {
             )
             .optional()
             .map_err(|e| IrError(e.to_string()))?;
-        let Some((id, project_id, version, schema_version, hash, json, status, created_by, created_at)) = row
+        let Some((
+            id,
+            project_id,
+            version,
+            schema_version,
+            hash,
+            json,
+            status,
+            created_by,
+            created_at,
+        )) = row
         else {
             return Ok(None);
         };
-        let document: DesignIrDocument = serde_json::from_str(&json).map_err(|e| IrError(e.to_string()))?;
+        let document: DesignIrDocument =
+            serde_json::from_str(&json).map_err(|e| IrError(e.to_string()))?;
         let recomputed = content_hash(&document)?;
         if recomputed != hash {
             return err(format!(

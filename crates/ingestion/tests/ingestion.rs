@@ -105,6 +105,25 @@ fn large_file_quota_test() {
 }
 
 #[test]
+fn failed_extract_preserves_existing_files_and_stages_cleanly() {
+    let dest = tempfile::tempdir().unwrap();
+    fs::write(dest.path().join("a.txt"), b"original").unwrap();
+    let limits = ExtractLimits::new(16, 24, 8, 16);
+    let archive = zip_with(&[("a.txt", b"new", None), ("big.txt", &[b'x'; 20], None)]);
+    let result = extract_zip(&archive, dest.path(), &limits);
+    assert!(matches!(result, Err(IngestionError::QuotaExceeded { .. })));
+    assert_eq!(fs::read(dest.path().join("a.txt")).unwrap(), b"original");
+    assert_eq!(fs::read_dir(dest.path()).unwrap().count(), 1);
+
+    // A successful commit replaces an existing file and removes the staging directory.
+    let limits = ExtractLimits::new(16, 24, 8, 16);
+    let archive = zip_with(&[("a.txt", b"new", None)]);
+    extract_zip(&archive, dest.path(), &limits).unwrap();
+    assert_eq!(fs::read(dest.path().join("a.txt")).unwrap(), b"new");
+    assert_eq!(fs::read_dir(dest.path()).unwrap().count(), 1);
+}
+
+#[test]
 fn depth_file_count_and_extension_limits_are_enforced() {
     let dest = tempfile::tempdir().unwrap();
     let limits = ExtractLimits::new(1024, 4096, 2, 1);

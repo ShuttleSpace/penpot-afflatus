@@ -86,6 +86,10 @@ pub struct AnalysisArgs {
     pub input_ref: String,
     pub source_ref: String,
     pub policy_snapshot_id: IdDto,
+    #[serde(default)]
+    pub payload: serde_json::Value,
+    #[serde(default)]
+    pub confidence: Option<f64>,
 }
 
 #[derive(Debug, Clone, Deserialize, JsonSchema)]
@@ -148,4 +152,69 @@ pub struct ExportHandoffArgs {
     pub project_id: IdDto,
     pub baseline_id: IdDto,
     pub idempotency_key: String,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SessionArgs {
+    pub session_ref: String,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct InspectFileArgs {
+    pub session_ref: String,
+    #[serde(default)]
+    pub file_ref: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct InspectPageArgs {
+    pub session_ref: String,
+    pub page_ref: String,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct DesignSystemArgs {
+    pub session_ref: String,
+    #[serde(default)]
+    pub page_ref: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ExportPreviewArgs {
+    pub session_ref: String,
+    pub target_ref: String,
+    pub format: String,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CreateChangeSetArgs {
+    pub input: serde_json::Value,
+    #[serde(default)]
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ChangeSetArgs {
+    pub changeset_id: String,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ApproveChangeSetArgs {
+    pub changeset_id: String,
+    pub approval_context: serde_json::Value,
+}
+
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ReviewContextArgs {
+    pub project_id: IdDto,
+    pub review_issue_id: IdDto,
 }

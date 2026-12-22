@@ -13,8 +13,7 @@ pub const DATA_FORMAT_VERSION: &str = "6.5";
 pub const MIN_SCHEMA_VERSION: u32 = 1;
 
 fn integrity_ok(path: &Path) -> Result<(), CliError> {
-    let conn = Connection::open(path)
-        .map_err(|e| fail(format!("backup unreadable: {e}")))?;
+    let conn = Connection::open(path).map_err(|e| fail(format!("backup unreadable: {e}")))?;
     let check: String = conn
         .query_row("PRAGMA integrity_check", [], |r| r.get(0))
         .map_err(|e| fail(format!("backup integrity_check failed: {e}")))?;
@@ -84,8 +83,8 @@ pub fn create_backup(dir: &Path, name: &str) -> Result<Value, CliError> {
     let db_path = dir.join("diw.sqlite");
     if db_path.exists() {
         // Back up the on-disk schema as-is so upgrade can roll back before any migration runs.
-        let conn = rusqlite::Connection::open(&db_path)
-            .map_err(|e| fail(format!("backup: {e}")))?;
+        let conn =
+            rusqlite::Connection::open(&db_path).map_err(|e| fail(format!("backup: {e}")))?;
         backup_database(&conn, &sqlite).map_err(|e| fail(format!("backup: {e}")))?;
     } else {
         let store = open_store(dir)?;
@@ -180,7 +179,9 @@ pub fn verify_backup(dir: &Path, name: &str) -> Result<Value, CliError> {
     integrity_ok(&db_path)?;
     let files = manifest["files"].as_array().cloned().unwrap_or_default();
     for file in &files {
-        let rel = file["path"].as_str().ok_or_else(|| fail("manifest file path"))?;
+        let rel = file["path"]
+            .as_str()
+            .ok_or_else(|| fail("manifest file path"))?;
         validate_relative(rel)?;
         let bytes = fs::read(backup_root.join("files").join(rel))
             .map_err(|e| fail(format!("backup file {rel}: {e}")))?;
@@ -220,7 +221,9 @@ pub fn restore_backup(dir: &Path, name: &str) -> Result<Value, CliError> {
         .map_err(|e| fail(format!("manifest: {e}")))?;
         // Copy payload files through a staging tree first; only commit after every file verified.
         for file in manifest["files"].as_array().cloned().unwrap_or_default() {
-            let rel = file["path"].as_str().ok_or_else(|| fail("manifest file path"))?;
+            let rel = file["path"]
+                .as_str()
+                .ok_or_else(|| fail("manifest file path"))?;
             validate_relative(rel)?;
             let source = backup_root.join("files").join(rel);
             let staged = dir.join(format!("{rel}.restore.tmp"));
@@ -230,7 +233,9 @@ pub fn restore_backup(dir: &Path, name: &str) -> Result<Value, CliError> {
             fs::copy(&source, &staged).map_err(|e| fail(format!("restore: {e}")))?;
         }
         for file in manifest["files"].as_array().cloned().unwrap_or_default() {
-            let rel = file["path"].as_str().ok_or_else(|| fail("manifest file path"))?;
+            let rel = file["path"]
+                .as_str()
+                .ok_or_else(|| fail("manifest file path"))?;
             let destination = dir.join(rel);
             if let Some(parent) = destination.parent() {
                 fs::create_dir_all(parent).map_err(|e| fail(format!("restore: {e}")))?;
@@ -357,8 +362,8 @@ fn validate_destination(from: &Path, to: &Path) -> Result<(), CliError> {
     let parent = to_abs
         .parent()
         .ok_or_else(|| fail("destination needs a parent directory"))?;
-    let parent_canon = fs::canonicalize(parent)
-        .map_err(|e| fail(format!("destination parent invalid: {e}")))?;
+    let parent_canon =
+        fs::canonicalize(parent).map_err(|e| fail(format!("destination parent invalid: {e}")))?;
     let destination_canon = parent_canon.join(
         to_abs
             .file_name()
@@ -386,7 +391,11 @@ fn validate_destination(from: &Path, to: &Path) -> Result<(), CliError> {
 }
 
 fn tree_entries(root: &Path) -> Result<Vec<(String, u64, String)>, CliError> {
-    fn walk(root: &Path, current: &Path, out: &mut Vec<(String, u64, String)>) -> Result<(), CliError> {
+    fn walk(
+        root: &Path,
+        current: &Path,
+        out: &mut Vec<(String, u64, String)>,
+    ) -> Result<(), CliError> {
         for entry in fs::read_dir(current).map_err(|e| fail(format!("walk: {e}")))? {
             let entry = entry.map_err(|e| fail(format!("walk: {e}")))?;
             let path = entry.path();
@@ -431,7 +440,9 @@ pub fn relocate_data_dir(from: &Path, to: &Path, apply: bool) -> Result<Value, C
     let to_abs = if to.is_absolute() {
         to.to_path_buf()
     } else {
-        std::env::current_dir().map_err(|e| fail(format!("cwd: {e}")))?.join(to)
+        std::env::current_dir()
+            .map_err(|e| fail(format!("cwd: {e}")))?
+            .join(to)
     };
     fs::create_dir_all(&to_abs).map_err(|e| fail(format!("destination create: {e}")))?;
     for (rel, _, _) in &entries {

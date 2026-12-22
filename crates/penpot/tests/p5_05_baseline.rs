@@ -44,11 +44,11 @@ fn sha(c: char) -> String {
 }
 
 fn ir_doc(version: u32) -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     let mut doc: DesignIrDocument = serde_json::from_str(&raw).unwrap();
     doc.version = version;
     doc.document_id = format!("doc-demo-v{version}");
@@ -113,7 +113,11 @@ fn baseline_uniqueness_tests() {
     assert_eq!(
         all,
         vec![
-            ("baseline-1".into(), "doc-demo-v1".into(), "superseded".into()),
+            (
+                "baseline-1".into(),
+                "doc-demo-v1".into(),
+                "superseded".into()
+            ),
             ("baseline-2".into(), "doc-demo-v2".into(), "active".into()),
         ]
     );
@@ -197,7 +201,10 @@ fn hash_mismatch_tests() {
         .unwrap();
     let payload: serde_json::Value = serde_json::from_str(&payload).unwrap();
     assert_eq!(payload["penpot_snapshot_hash"], serde_json::json!(sha('a')));
-    assert_eq!(payload["freeze_hash"], serde_json::json!(frozen.freeze_hash));
+    assert_eq!(
+        payload["freeze_hash"],
+        serde_json::json!(frozen.freeze_hash)
+    );
     assert_eq!(payload["ir_hash"], serde_json::json!(frozen.ir_hash));
 
     // The freeze hash is stable for the same inputs and changes with the snapshot.

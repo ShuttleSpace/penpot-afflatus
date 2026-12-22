@@ -5,8 +5,12 @@
 //! Python helper ([`ScriptBridge`]) that owns the browser session and the MCP connection, and
 //! exchanges one JSON request/response per call. Tests use [`RecordedBridge`] instead.
 use serde::{Deserialize, Serialize};
-use std::io::Write;
-use std::process::{Command, Stdio};
+use std::io::{Read, Write};
+use std::process::{Child, Command, Stdio};
+use std::time::{Duration, Instant};
+
+const DEFAULT_TIMEOUT_MS: u64 = 30_000;
+const MAX_OUTPUT_BYTES: u64 = 1024 * 1024;
 
 #[derive(Debug)]
 pub enum BridgeError {
@@ -67,10 +71,37 @@ struct Response {
     error: String,
 }
 
+fn read_limited<R: Read>(mut reader: R) -> Result<Vec<u8>, String> {
+    let mut out = Vec::new();
+    reader
+        .by_ref()
+        .take(MAX_OUTPUT_BYTES.saturating_add(1))
+        .read_to_end(&mut out)
+        .map_err(|e| e.to_string())?;
+    if out.len() as u64 > MAX_OUTPUT_BYTES {
+        return Err(format!("helper output exceeds {MAX_OUTPUT_BYTES} bytes"));
+    }
+    Ok(out)
+}
+
+fn kill_child_tree(child: &mut Child) {
+    #[cfg(unix)]
+    {
+        let pid = child.id() as i32;
+        // The helper is spawned as its own process group; kill any descendants it left behind.
+        unsafe {
+            libc::kill(-pid, libc::SIGKILL);
+        }
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
 /// Runs each call as `argv…` with a JSON request on stdin, reading one JSON answer from stdout.
 pub struct ScriptBridge {
     pub argv: Vec<String>,
     pub file_ref: String,
+    pub timeout_ms: u64,
 }
 
 impl ScriptBridge {
@@ -78,6 +109,7 @@ impl ScriptBridge {
         Self {
             argv,
             file_ref: file_ref.into(),
+            timeout_ms: DEFAULT_TIMEOUT_MS,
         }
     }
 
@@ -90,11 +122,18 @@ impl ScriptBridge {
             .argv
             .split_first()
             .ok_or_else(|| BridgeError::Transport("empty helper argv".into()))?;
-        let mut child = Command::new(program)
+        let mut command = Command::new(program);
+        command
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
+            .stderr(Stdio::piped());
+        #[cfg(unix)]
+        {
+            use std::os::unix::process::CommandExt;
+            command.process_group(0);
+        }
+        let mut child = command
             .spawn()
             .map_err(|e| BridgeError::Transport(format!("{}: {e}", self.argv[0])))?;
         let body = serde_json::to_vec(&Request {
@@ -104,30 +143,69 @@ impl ScriptBridge {
             arg,
         })
         .map_err(|e| BridgeError::Malformed(e.to_string()))?;
-        child
+        let stdin = child
             .stdin
-            .as_mut()
-            .ok_or_else(|| BridgeError::Transport("helper stdin closed".into()))?
-            .write_all(&body)
-            .map_err(|e| BridgeError::Transport(e.to_string()))?;
-        let out = child
-            .wait_with_output()
-            .map_err(|e| BridgeError::Transport(e.to_string()))?;
-        if !out.status.success() {
-            let stderr = String::from_utf8_lossy(&out.stderr);
+            .take()
+            .ok_or_else(|| BridgeError::Transport("helper stdin closed".into()))?;
+        let stdout = child
+            .stdout
+            .take()
+            .ok_or_else(|| BridgeError::Transport("helper stdout closed".into()))?;
+        let stderr = child
+            .stderr
+            .take()
+            .ok_or_else(|| BridgeError::Transport("helper stderr closed".into()))?;
+        let writer = std::thread::spawn(move || -> Result<(), String> {
+            let mut stdin = stdin;
+            stdin.write_all(&body).map_err(|e| e.to_string())?;
+            stdin.flush().map_err(|e| e.to_string())
+        });
+        let stdout_reader = std::thread::spawn(move || read_limited(stdout));
+        let stderr_reader = std::thread::spawn(move || read_limited(stderr));
+
+        let deadline = Instant::now() + Duration::from_millis(self.timeout_ms.max(1));
+        let status = loop {
+            match child.try_wait() {
+                Ok(Some(status)) => break Ok(status),
+                Ok(None) if Instant::now() >= deadline => {
+                    kill_child_tree(&mut child);
+                    break Err(BridgeError::Transport(format!(
+                        "helper timed out after {}ms",
+                        self.timeout_ms
+                    )));
+                }
+                Ok(None) => std::thread::sleep(Duration::from_millis(10)),
+                Err(e) => {
+                    kill_child_tree(&mut child);
+                    break Err(BridgeError::Transport(e.to_string()));
+                }
+            }
+        };
+        let _ = writer.join();
+        let stdout = stdout_reader
+            .join()
+            .map_err(|_| BridgeError::Transport("stdout reader panicked".into()))?
+            .map_err(|e| BridgeError::Transport(format!("stdout: {e}")))?;
+        let stderr = stderr_reader
+            .join()
+            .map_err(|_| BridgeError::Transport("stderr reader panicked".into()))?
+            .map_err(|e| BridgeError::Transport(format!("stderr: {e}")))?;
+        let status = status?;
+        if !status.success() {
+            let stderr = String::from_utf8_lossy(&stderr);
             return Err(BridgeError::Transport(format!(
                 "helper exited {}: {}",
-                out.status,
+                status,
                 crate::session::redact(stderr.trim())
             )));
         }
-        let text = String::from_utf8_lossy(&out.stdout);
+        let text = String::from_utf8_lossy(&stdout);
         let text = text.trim();
         if text.is_empty() {
             return Err(BridgeError::Malformed("helper printed nothing".into()));
         }
-        serde_json::from_str(text)
-            .map_err(|e| BridgeError::Malformed(format!("{e}: {}", &text[..text.len().min(200)])))
+        let preview: String = text.chars().take(200).collect();
+        serde_json::from_str(text).map_err(|e| BridgeError::Malformed(format!("{e}: {preview}")))
     }
 }
 

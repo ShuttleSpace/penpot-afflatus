@@ -75,7 +75,13 @@ pub fn create_issue(conn: &Connection, issue: &ReviewIssue) -> Result<(), Review
             issue.updated_at.to_rfc3339(),
         ],
     )?;
-    record_event(conn, &issue.id, "created", json!({ "title": issue.title }), issue.created_at)
+    record_event(
+        conn,
+        &issue.id,
+        "created",
+        json!({ "title": issue.title }),
+        issue.created_at,
+    )
 }
 
 pub fn load_issue(conn: &Connection, id: &str) -> Result<ReviewIssue, ReviewError> {
@@ -117,11 +123,21 @@ pub fn record_event(
     payload: Value,
     now: DateTime<Utc>,
 ) -> Result<(), ReviewError> {
-    let event_id = format!("evt-{}-{}", issue_id, now.timestamp_nanos_opt().unwrap_or(0));
+    let event_id = format!(
+        "evt-{}-{}",
+        issue_id,
+        now.timestamp_nanos_opt().unwrap_or(0)
+    );
     conn.execute(
         "INSERT INTO review_events(id, review_issue_id, event_type, payload_json, created_at)
          VALUES (?1,?2,?3,?4,?5)",
-        params![event_id, issue_id, event_type, payload.to_string(), now.to_rfc3339()],
+        params![
+            event_id,
+            issue_id,
+            event_type,
+            payload.to_string(),
+            now.to_rfc3339()
+        ],
     )?;
     Ok(())
 }
@@ -274,7 +290,9 @@ pub fn localize(
     for node in &selected {
         if let Some((_, parent)) = parent_of.iter().find(|(id, _)| *id == node.node_id) {
             for sibling in &parent.children {
-                if sibling.node_id != node.node_id && !selected_ids.contains(&sibling.node_id.as_str()) {
+                if sibling.node_id != node.node_id
+                    && !selected_ids.contains(&sibling.node_id.as_str())
+                {
                     side_effects.push(SideEffect {
                         node_id: sibling.node_id.clone(),
                         reason: format!("sibling of {} under {}", node.node_id, parent.node_id),

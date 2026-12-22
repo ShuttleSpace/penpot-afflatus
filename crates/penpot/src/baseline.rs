@@ -196,7 +196,10 @@ pub fn freeze(conn: &Connection, req: &FreezeRequest) -> Result<BaselineRecord, 
     })
 }
 
-pub fn baselines(conn: &Connection, project_id: &str) -> Result<Vec<(String, String, String)>, BaselineError> {
+pub fn baselines(
+    conn: &Connection,
+    project_id: &str,
+) -> Result<Vec<(String, String, String)>, BaselineError> {
     let mut stmt = conn.prepare(
         "SELECT id, design_ir_document_id, status FROM design_baselines
          WHERE project_id = ?1 ORDER BY created_at, id",

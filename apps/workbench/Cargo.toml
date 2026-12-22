@@ -10,7 +10,7 @@ default = []
 desktop = []
 cli = []
 api = []
-mcp = []
+mcp = ["dep:di-design-ir", "dep:di-mcp", "dep:di-handoff", "di-domain/serde"]
 
 [dependencies]
 di-domain = { path = "../../crates/domain" }
@@ -20,14 +20,21 @@ di-storage = { path = "../../crates/storage" }
 di-jobs = { path = "../../crates/jobs" }
 di-retrieval = { path = "../../crates/retrieval" }
 di-api = { path = "../../crates/api" }
+di-mcp = { path = "../../crates/mcp", optional = true }
+di-design-ir = { path = "../../crates/design-ir", optional = true }
+di-handoff = { path = "../../crates/handoff", optional = true }
+di-asset-store = { path = "../../crates/asset-store" }
+di-vision = { path = "../../crates/vision" }
+di-penpot = { path = "../../crates/penpot" }
+reqwest.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
-rusqlite.workspace = true
-di-vision = { path = "../../crates/vision" }
+di-asset-store = { path = "../../crates/asset-store" }
 di-embedding = { path = "../../crates/embedding" }
 di-intelligence = { path = "../../crates/intelligence" }
-di-asset-store = { path = "../../crates/asset-store" }
 libc.workspace = true

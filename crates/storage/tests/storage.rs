@@ -68,7 +68,7 @@ fn v4_fixture_upgrades_through_003_and_004_with_legacy_lineage() {
 
     let applied = apply_migrations(&mut conn, &migrations_dir()).unwrap();
     let versions: Vec<u32> = applied.iter().map(|m| m.version).collect();
-    assert_eq!(versions, vec![3, 4, 6, 7]);
+    assert_eq!(versions, vec![3, 4, 6, 7, 8, 9, 10]);
 
     let (origin, rights_state, legacy, policy_status): (String, String, Option<String>, String) =
         conn.query_row(

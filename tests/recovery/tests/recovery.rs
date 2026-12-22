@@ -226,10 +226,22 @@ fn upgrade_integration() {
         .unwrap()
         .filter_map(|e| e.ok())
         .map(|e| e.path())
-        .filter(|p| p.file_name().and_then(|n| n.to_str()).map(|n| n.starts_with("pre-upgrade-")).unwrap_or(false))
+        .filter(|p| {
+            p.is_dir()
+                && p.extension().and_then(|n| n.to_str()) == Some("backup")
+                && p.file_name()
+                    .and_then(|n| n.to_str())
+                    .map(|n| n.starts_with("pre-upgrade-"))
+                    .unwrap_or(false)
+        })
         .collect();
     assert!(!backups.is_empty(), "pre-upgrade backup must exist");
-    let backup_name = backups[0].file_name().unwrap().to_string_lossy().replace(".backup", "");
+    let backup_name = backups[0]
+        .file_name()
+        .unwrap()
+        .to_string_lossy()
+        .trim_end_matches(".backup")
+        .to_string();
     let verified = verify_backup(root, &backup_name).unwrap();
     assert_eq!(verified["verified"], true);
 

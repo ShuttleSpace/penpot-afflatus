@@ -89,6 +89,9 @@ impl<B: PenpotBridge> Gateway<B> {
 const out = { page: null, shapes: [] };
 const page = penpot.currentPage;
 out.page = page.name;
+const num = (v) => (typeof v === "number" ? v : null);
+const str = (v) => (typeof v === "string" ? v : null);
+const safe = (fn, fallback) => { try { return fn(); } catch (_e) { return fallback; } };
 for (const s of page.findShapes({})) {
   out.shapes.push({
     node_ref: s.id,
@@ -98,7 +101,27 @@ for (const s of page.findShapes({})) {
     width: s.width || 0, height: s.height || 0,
     parent_ref: s.parent && s.parent.id ? s.parent.id : null,
     node_id: s.getPluginData ? (s.getPluginData("diw_node_id") || null) : null,
-    text: (s.type === "text" && typeof s.characters === "string") ? s.characters : null
+    text: (s.type === "text" && typeof s.characters === "string") ? s.characters : null,
+    fills: safe(() => Array.isArray(s.fills) ? s.fills.map(f => ({
+      fillColor: str(f.fillColor), fillOpacity: num(f.fillOpacity), fillType: str(f.fillType)
+    })) : [], []),
+    strokes: safe(() => Array.isArray(s.strokes) ? s.strokes.map(st => ({
+      strokeColor: str(st.strokeColor), strokeOpacity: num(st.strokeOpacity),
+      strokeWidth: num(st.strokeWidth), strokeStyle: str(st.strokeStyle),
+      strokeAlignment: str(st.strokeAlignment)
+    })) : [], []),
+    opacity: typeof s.opacity === "number" ? s.opacity : 1,
+    effects: safe(() => Array.isArray(s.effects) ? s.effects.map(e => ({
+      effectType: str(e.effectType), radius: num(e.radius), offsetX: num(e.offsetX),
+      offsetY: num(e.offsetY), spread: num(e.spread), color: str(e.color), opacity: num(e.opacity)
+    })) : [], []),
+    rotation: typeof s.rotation === "number" ? s.rotation : 0,
+    font_family: str(s.fontFamily),
+    font_size: num(s.fontSize),
+    font_weight: s.fontWeight != null ? String(s.fontWeight) : null,
+    radius: typeof s.borderRadius === "number" ? s.borderRadius
+      : (Array.isArray(s.borderRadius) ? s.borderRadius.filter(v => typeof v === "number")
+      : (typeof s.radius === "number" ? s.radius : null))
   });
 }
 return out;
@@ -145,21 +168,53 @@ return out;
                 y: num_field(&item, "y"),
                 width: num_field(&item, "width"),
                 height: num_field(&item, "height"),
-                parent_ref: item.get("parent_ref").and_then(|v| v.as_str()).map(str::to_string),
-                node_id: item.get("node_id").and_then(|v| v.as_str()).map(str::to_string),
-                text: item.get("text").and_then(|v| v.as_str()).map(str::to_string),
+                parent_ref: item
+                    .get("parent_ref")
+                    .and_then(|v| v.as_str())
+                    .map(str::to_string),
+                node_id: item
+                    .get("node_id")
+                    .and_then(|v| v.as_str())
+                    .map(str::to_string),
+                text: item
+                    .get("text")
+                    .and_then(|v| v.as_str())
+                    .map(str::to_string),
+                fills: item
+                    .get("fills")
+                    .cloned()
+                    .unwrap_or_else(|| Value::Array(Vec::new())),
+                strokes: item
+                    .get("strokes")
+                    .cloned()
+                    .unwrap_or_else(|| Value::Array(Vec::new())),
+                opacity: item.get("opacity").and_then(Value::as_f64).unwrap_or(1.0),
+                effects: item
+                    .get("effects")
+                    .cloned()
+                    .unwrap_or_else(|| Value::Array(Vec::new())),
+                rotation: item.get("rotation").and_then(Value::as_f64).unwrap_or(0.0),
+                font_family: item
+                    .get("font_family")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
+                font_size: item.get("font_size").and_then(Value::as_f64),
+                font_weight: item
+                    .get("font_weight")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
+                radius: item.get("radius").cloned().unwrap_or(Value::Null),
             });
         }
-        Ok(Snapshot::from_shapes(
-            &self.session.file_ref,
-            &page,
-            shapes,
-        ))
+        Ok(Snapshot::from_shapes(&self.session.file_ref, &page, shapes))
     }
 
     /// Runs one already-compiled operation, gated by the capability matrix. This is the single
     /// mutation entry point.
-    pub fn apply_operation(&self, operation: &crate::changeset::Operation) -> Result<Value, GatewayError> {
+    pub fn apply_operation(
+        &self,
+        operation: &crate::changeset::Operation,
+    ) -> Result<Value, GatewayError> {
         self.matrix
             .authorize_operation(operation.op_type.as_str())?;
         let js = operation.to_js();

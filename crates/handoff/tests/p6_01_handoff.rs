@@ -15,6 +15,7 @@ use di_handoff::{
 };
 use di_storage::{AssetRow, SqliteStore};
 use rusqlite::Connection;
+use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 const PROJECT: &str = "project-demo-001";
@@ -53,7 +54,8 @@ fn fixture() -> Fixture {
     let db = root.path().join("workbench.db");
     let store = SqliteStore::open(&db, &migrations_dir()).unwrap();
     store.insert_project(PROJECT, "Demo", now()).unwrap();
-    let assets = AssetStore::open(root.path().join("objects"), StoreConfig::new(NAMESPACE)).unwrap();
+    let assets =
+        AssetStore::open(root.path().join("objects"), StoreConfig::new(NAMESPACE)).unwrap();
     Fixture {
         store,
         assets,
@@ -96,7 +98,13 @@ fn seed_asset(fx: &Fixture, policy_row: &SourcePolicy) {
     let stored = fx.assets.put(NAMESPACE, "logo.png", PNG).unwrap();
     // source_policies.source_id is a foreign key, so the source exists first.
     fx.store
-        .insert_source(&policy_row.source_id, "Demo source", "penpot", "read", now())
+        .insert_source(
+            &policy_row.source_id,
+            "Demo source",
+            "penpot",
+            "read",
+            now(),
+        )
         .unwrap();
     fx.store.insert_policy(policy_row).unwrap();
     fx.store
@@ -159,10 +167,8 @@ fn required_states() -> Vec<NodeState> {
 /// A document that exercises every handoff path: three platform pages, an image with an asset,
 /// an inferred (not observed) interaction and a platform that lacks a required capability.
 fn document() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        spec_root().join("examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw = std::fs::read_to_string(spec_root().join("examples/design-ir-minimal.example.json"))
+        .unwrap();
     let mut doc: DesignIrDocument = serde_json::from_str(&raw).unwrap();
     doc.platform_targets = vec!["ios".into(), "android".into(), "web".into()];
     doc.version = 1;
@@ -290,11 +296,7 @@ fn manifest_schema_tests() {
         .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()));
     assert_eq!(manifest.platforms, vec!["ios", "android", "web"]);
 
-    let roles: Vec<&str> = manifest
-        .artifacts
-        .iter()
-        .map(|a| a.role.as_str())
-        .collect();
+    let roles: Vec<&str> = manifest.artifacts.iter().map(|a| a.role.as_str()).collect();
     for role in [
         "design_ir",
         "screen_spec",
@@ -391,7 +393,12 @@ fn rights_export_tests() {
         .unwrap_err();
     match err {
         HandoffError::RightsDenied(items) => {
-            assert!(items.iter().any(|i| i.contains("POLICY_PERMISSION_NOT_GRANTED")), "{items:?}");
+            assert!(
+                items
+                    .iter()
+                    .any(|i| i.contains("POLICY_PERMISSION_NOT_GRANTED")),
+                "{items:?}"
+            );
         }
         other => panic!("expected RightsDenied, got {other:?}"),
     }
@@ -447,7 +454,10 @@ fn rights_export_tests() {
     seed_asset(&fx, &policy(true, false));
     fx.store
         .conn()
-        .execute("UPDATE assets SET deleted_at = ?1", rusqlite::params![now().to_rfc3339()])
+        .execute(
+            "UPDATE assets SET deleted_at = ?1",
+            rusqlite::params![now().to_rfc3339()],
+        )
         .unwrap();
     freeze_baseline(&fx);
     let out_root = tempfile::tempdir().unwrap();
@@ -528,7 +538,28 @@ fn artifact_integrity_tests() {
     missing.retain(|(path, _)| path != "design/tokens.json");
     let (without, _) = write_bundle(&outcome.manifest_json, &missing).unwrap();
     let err = read_bundle(&without).unwrap_err();
-    assert!(format!("{err:?}").contains("is not in the bundle"), "{err:?}");
+    assert!(
+        format!("{err:?}").contains("is not in the bundle"),
+        "{err:?}"
+    );
+
+    // Unsafe raw zip members are refused before manifest verification.
+    let mut unsafe_member = Cursor::new(Vec::new());
+    {
+        let mut writer = zip::ZipWriter::new(&mut unsafe_member);
+        let opts = zip::write::SimpleFileOptions::default();
+        writer.start_file("manifest.json", opts).unwrap();
+        writer.write_all(outcome.manifest_json.as_bytes()).unwrap();
+        for (path, data) in &contents.files {
+            writer.start_file(path.as_str(), opts).unwrap();
+            writer.write_all(data).unwrap();
+        }
+        writer.start_file("../escape.json", opts).unwrap();
+        writer.write_all(b"{}").unwrap();
+        writer.finish().unwrap();
+    }
+    let err = read_bundle(&unsafe_member.into_inner()).unwrap_err();
+    assert!(format!("{err:?}").contains("unsafe member path"), "{err:?}");
 
     // The manifest is canonical: re-serializing it does not change its hash.
     let value: serde_json::Value = serde_json::from_str(&outcome.manifest_json).unwrap();
@@ -629,5 +660,7 @@ fn bundle_roundtrip() {
 /// The rights port the exporter reads: the fixture store itself.
 #[allow(dead_code)]
 fn rights_of(fx: &Fixture) -> Option<di_application::AssetRightsRecord> {
-    fx.store.get_asset_rights(&AssetId::parse(ASSET).unwrap()).unwrap()
+    fx.store
+        .get_asset_rights(&AssetId::parse(ASSET).unwrap())
+        .unwrap()
 }

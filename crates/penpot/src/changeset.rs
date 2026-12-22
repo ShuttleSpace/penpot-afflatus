@@ -33,7 +33,11 @@ impl Operation {
     /// every branch is derived from the typed payload, and string values are JSON-encoded.
     pub fn to_js(&self) -> String {
         let j = |v: &str| serde_json::to_string(v).unwrap_or_else(|_| "\"\"".into());
-        let name = self.payload.get("name").and_then(|v| v.as_str()).unwrap_or("");
+        let name = self
+            .payload
+            .get("name")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
         let nid = j(&self.target_ref);
         let num = |k: &str| self.payload.get(k).and_then(|v| v.as_f64()).unwrap_or(0.0);
         let base = match self.op_type.as_str() {
@@ -326,7 +330,8 @@ pub fn compile(req: CompileRequest<'_>) -> CompileOutput {
         }
     }
 
-    let impact_summary = format!(
+    let impact_summary =
+        format!(
         "{} operation(s): {} create, {} update; {} withheld (delete/high-risk); {} unsupported.",
         operations.len() + withheld.len(),
         operations.iter().filter(|o| o.op_type.starts_with("create_")).count(),

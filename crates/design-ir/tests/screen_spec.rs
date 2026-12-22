@@ -4,11 +4,11 @@ use di_design_ir::{
 };
 
 fn example_document() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     serde_json::from_str(&raw).unwrap()
 }
 
@@ -101,7 +101,10 @@ fn screen_specs_cover_required_states_and_platforms() {
     assert_eq!(set.blockers().count(), 0, "{:?}", set.issues);
     assert_eq!(set.screens.len(), 2);
     assert_eq!(set.screen("page-dashboard").unwrap().platform, "ios");
-    assert_eq!(set.screen("page-dashboard-android").unwrap().platform, "android");
+    assert_eq!(
+        set.screen("page-dashboard-android").unwrap().platform,
+        "android"
+    );
     let ios = set.screen("page-dashboard").unwrap();
     assert_eq!(ios.states.len(), 4);
     assert!(ios
@@ -109,7 +112,8 @@ fn screen_specs_cover_required_states_and_platforms() {
         .get("safe_area")
         .map(|v| v == "available")
         .unwrap_or(false));
-    assert!(!set.screen("page-dashboard-android")
+    assert!(!set
+        .screen("page-dashboard-android")
         .unwrap()
         .platform_capabilities
         .contains_key("safe_area"));
@@ -163,7 +167,10 @@ fn screen_spec_interactions_and_accessibility_are_resolved() {
     assert_eq!(interaction.source_node_id, "title-dashboard");
     assert_eq!(interaction.target_page_id.as_deref(), Some("page-detail"));
     assert_eq!(interaction.target_node_id.as_deref(), Some("root-detail"));
-    assert_eq!(interaction.evidence_status, di_design_ir::EvidenceStatus::Inferred);
+    assert_eq!(
+        interaction.evidence_status,
+        di_design_ir::EvidenceStatus::Inferred
+    );
     assert_eq!(interaction.confidence, Some(0.4));
     let a11y = &screen.accessibility[0];
     assert_eq!(a11y.role.as_deref(), Some("button"));
@@ -228,5 +235,8 @@ fn missing_assets_fonts_and_platform_capabilities_are_reported() {
     // The screen keeps its own issues so one page can be read alone.
     let ios = set.screen("page-dashboard").unwrap();
     assert!(ios.issues.iter().any(|i| i.code == "font_untracked"));
-    assert!(ios.issues.iter().all(|i| i.path.starts_with("pages.page-dashboard")));
+    assert!(ios
+        .issues
+        .iter()
+        .all(|i| i.path.starts_with("pages.page-dashboard")));
 }

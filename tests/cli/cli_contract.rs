@@ -13,7 +13,10 @@ fn data_dir() -> tempfile::TempDir {
 }
 
 fn cli(command: Command) -> Cli {
-    Cli { command, json: true }
+    Cli {
+        command,
+        json: true,
+    }
 }
 
 #[test]
@@ -26,7 +29,8 @@ fn cli_integration_tests() {
     assert_eq!(value["projects"].as_array().unwrap().len(), 0);
     assert!(format_output(&value, true).starts_with('{'));
 
-    let value = run(&cli(Command::ImportValidate { import_id: None }), root).expect("import validate");
+    let value =
+        run(&cli(Command::ImportValidate { import_id: None }), root).expect("import validate");
     assert_eq!(value["command"], "import.validate");
     assert_eq!(value["batches"].as_array().unwrap().len(), 0);
 
@@ -66,18 +70,27 @@ fn help_parse_snapshot() {
     assert!(HELP.contains("backup restore --name NAME --confirm"));
     assert!(HELP.contains("--json     machine-readable output"));
 
-    let parsed = parse(&args(&["--json", "project", "list"])).expect("parse").expect("cli");
+    let parsed = parse(&args(&["--json", "project", "list"]))
+        .expect("parse")
+        .expect("cli");
     assert!(parsed.json);
     assert_eq!(parsed.command, Command::ProjectList);
 
     let parsed = parse(&args(&[
-        "backup", "restore", "--name", "nightly", "--confirm",
+        "backup",
+        "restore",
+        "--name",
+        "nightly",
+        "--confirm",
     ]))
     .expect("parse")
     .expect("cli");
     assert_eq!(
         parsed.command,
-        Command::BackupRestore { name: "nightly".into(), confirm: true }
+        Command::BackupRestore {
+            name: "nightly".into(),
+            confirm: true
+        }
     );
 
     assert!(parse(&args(&[])).is_err());
@@ -89,7 +102,15 @@ fn help_parse_snapshot() {
 
 #[test]
 fn path_safety() {
-    for bad in ["../secrets", "/etc/passwd", "a/b", "a\\b", "", "--token", "a b"] {
+    for bad in [
+        "../secrets",
+        "/etc/passwd",
+        "a/b",
+        "a\\b",
+        "",
+        "--token",
+        "a b",
+    ] {
         assert!(safe_name(bad).is_err(), "accepted {bad}");
     }
     assert!(safe_name("nightly-2026.12").is_ok());
@@ -98,7 +119,9 @@ fn path_safety() {
     // and run rejects path separators before touching the filesystem.
     let dir = data_dir();
     let bad = Cli {
-        command: Command::BackupCreate { name: "../escape".into() },
+        command: Command::BackupCreate {
+            name: "../escape".into(),
+        },
         json: true,
     };
     assert!(run(&bad, dir.path()).is_err());
@@ -116,18 +139,30 @@ fn backup_restore_command_tests() {
 
     // Restore without explicit confirmation is refused, with no file changes.
     let no_confirm = Cli {
-        command: Command::BackupRestore { name: "nightly".into(), confirm: false },
+        command: Command::BackupRestore {
+            name: "nightly".into(),
+            confirm: false,
+        },
         json: true,
     };
     let error = run(&no_confirm, root).expect_err("confirmation required");
     assert!(error.0.contains("--confirm"));
 
-    let value = run(&cli(Command::BackupCreate { name: "nightly".into() }), root).expect("backup");
+    let value = run(
+        &cli(Command::BackupCreate {
+            name: "nightly".into(),
+        }),
+        root,
+    )
+    .expect("backup");
     assert_eq!(value["command"], "backup.create");
     assert!(root.join("nightly.sqlite").exists());
 
     let value = run(
-        &cli(Command::BackupRestore { name: "nightly".into(), confirm: true }),
+        &cli(Command::BackupRestore {
+            name: "nightly".into(),
+            confirm: true,
+        }),
         root,
     )
     .expect("restore");

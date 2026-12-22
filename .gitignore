@@ -16,3 +16,8 @@ target/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+
+# Local workbench data and web build artifacts
+diw-data/
+web/node_modules/
+web/dist/

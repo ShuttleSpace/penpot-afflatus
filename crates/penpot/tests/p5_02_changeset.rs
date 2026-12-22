@@ -4,15 +4,15 @@ use di_design_ir::DesignIrDocument;
 use di_penpot::changeset::{
     compile, ChangeSet, ChangeSetStatus, CompileRequest, Operation, Ownership, Risk,
 };
-use di_penpot::snapshot::{Snapshot, SnapshotShape};
+use di_penpot::snapshot::{diff, Snapshot, SnapshotShape};
 use serde_json::json;
 
 fn example_ir() -> DesignIrDocument {
-    let raw = std::fs::read_to_string(
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json"),
-    )
-    .unwrap();
+    let raw =
+        std::fs::read_to_string(std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+            "../../docs/design-intelligence-workbench/examples/design-ir-minimal.example.json",
+        ))
+        .unwrap();
     serde_json::from_str(&raw).unwrap()
 }
 
@@ -28,6 +28,7 @@ fn shape(node_ref: &str, node_id: Option<&str>, name: &str, x: f64) -> SnapshotS
         parent_ref: None,
         node_id: node_id.map(str::to_string),
         text: None,
+        ..Default::default()
     }
 }
 
@@ -121,9 +122,13 @@ fn ir_diff_tests() {
     // Empty base: nodes become create operations at low risk with base-snapshot precondition.
     let empty = Snapshot::from_shapes("file-1", "Page 1", vec![]);
     let created = compile(request(&empty, &ir, &all_engine));
-    assert!(created.change_set.operations.iter().any(|o| o.op_type == "create_frame"
-        && o.risk == Risk::Low
-        && o.precondition.as_ref().unwrap()["base_snapshot_hash"] == empty.snapshot_hash));
+    assert!(created
+        .change_set
+        .operations
+        .iter()
+        .any(|o| o.op_type == "create_frame"
+            && o.risk == Risk::Low
+            && o.precondition.as_ref().unwrap()["base_snapshot_hash"] == empty.snapshot_hash));
     assert!(created
         .change_set
         .operations
@@ -144,6 +149,7 @@ fn ir_diff_tests() {
             parent_ref: None,
             node_id: Some(node.node_id.clone()),
             text: node.text_content.clone(),
+            ..Default::default()
         });
         for c in &node.children {
             collect(c, out);
@@ -189,13 +195,15 @@ fn ir_diff_tests() {
 
     // Unsupported IR features are reported, not silently dropped.
     let mut with_slot = example_ir();
-    with_slot.pages[0].root.motion = Some(serde_json::from_value(json!({
-        "motion_type": "fade",
-        "duration_ms": 200,
-        "easing": "ease-out",
-        "evidence_status": "observed"
-    }))
-    .unwrap());
+    with_slot.pages[0].root.motion = Some(
+        serde_json::from_value(json!({
+            "motion_type": "fade",
+            "duration_ms": 200,
+            "easing": "ease-out",
+            "evidence_status": "observed"
+        }))
+        .unwrap(),
+    );
     let out = compile(request(&empty, &with_slot, &all_engine));
     assert!(out.unsupported.iter().any(|u| u.feature == "motion"));
 }
@@ -216,6 +224,7 @@ fn ownership_protection_tests() {
             parent_ref: None,
             node_id: Some(node.node_id.clone()),
             text: node.text_content.clone(),
+            ..Default::default()
         });
         for c in &node.children {
             collect(c, out);
@@ -237,7 +246,11 @@ fn ownership_protection_tests() {
     moved_shapes[idx].x = 99.0;
     let moved = Snapshot::from_shapes("file-1", "Page 1", moved_shapes);
     let out = compile(request(&moved, &ir, &all_human));
-    assert!(!out.change_set.operations.iter().any(|o| o.op_type == "update_node"));
+    assert!(!out
+        .change_set
+        .operations
+        .iter()
+        .any(|o| o.op_type == "update_node"));
     assert!(out
         .unsupported
         .iter()
@@ -245,7 +258,10 @@ fn ownership_protection_tests() {
 
     // Engine-owned node absent from the IR is withheld as a high-risk delete.
     let mut ir_missing = example_ir();
-    ir_missing.pages[0].root.children.retain(|n| n.node_id != "title-dashboard");
+    ir_missing.pages[0]
+        .root
+        .children
+        .retain(|n| n.node_id != "title-dashboard");
     let removed = compile(request(&base, &ir_missing, &all_engine));
     let del = removed
         .withheld
@@ -357,4 +373,29 @@ fn operation_compiler_fixtures() {
     .to_js();
     assert!(js.contains(&serde_json::to_string(evil).unwrap()));
     assert!(!js.contains("process.exit(1))`"));
+}
+
+#[test]
+fn visual_style_changes_hash_and_diff() {
+    let mut base = shape("ref-1", Some("n1"), "Frame", 0.0);
+    base.fills = json!([{"fillColor": "#ffffff", "fillOpacity": 1.0}]);
+    base.opacity = 1.0;
+    let before = Snapshot::from_shapes("file-1", "Page 1", vec![base.clone()]);
+
+    let mut recolored = base.clone();
+    recolored.fills = json!([{"fillColor": "#000000", "fillOpacity": 0.4}]);
+    let after = Snapshot::from_shapes("file-1", "Page 1", vec![recolored]);
+    assert_ne!(before.snapshot_hash, after.snapshot_hash);
+    assert_ne!(before.node_hash("ref-1"), after.node_hash("ref-1"));
+    assert!(diff(&before, &after)
+        .iter()
+        .any(|change| change.field == "fills"));
+
+    let mut faded = base.clone();
+    faded.opacity = 0.5;
+    let faded_snapshot = Snapshot::from_shapes("file-1", "Page 1", vec![faded]);
+    assert_ne!(before.snapshot_hash, faded_snapshot.snapshot_hash);
+    assert!(diff(&before, &faded_snapshot)
+        .iter()
+        .any(|change| change.field == "opacity"));
 }
